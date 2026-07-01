@@ -53,7 +53,7 @@ export function WhoItFor() {
           return (
             <div
               key={index}
-              className="group relative p-8 rounded-3xl bg-white border border-[#16382D]/10 shadow-sm hover:shadow-[0_10px_40px_rgba(190,242,100,0.2)] hover:-translate-y-1 transition-all duration-300 animate-slide-up-scroll"
+              className="group relative p-6 sm:p-8 rounded-3xl bg-white border border-[#16382D]/10 shadow-sm hover:shadow-[0_10px_40px_rgba(190,242,100,0.2)] hover:-translate-y-1 transition-all duration-300 animate-slide-up-scroll"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="mb-6 inline-flex p-3 rounded-2xl bg-[#F4F9F6] border border-[#16382D]/10 group-hover:bg-primary-300/10 group-hover:scale-110 transition-all duration-300">

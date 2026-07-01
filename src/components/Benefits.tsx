@@ -48,11 +48,11 @@ export function Benefits() {
           {benefits.map((benefit, index) => (
             <div 
               key={index} 
-              className="group relative p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary-500/50 transition-all duration-500 hover:bg-white/10 overflow-hidden"
+              className="group relative p-6 sm:p-8 rounded-3xl bg-white/5 border border-white/10 hover:border-primary-500/50 transition-all duration-500 hover:bg-white/10 overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-32 h-32 bg-primary-500/10 rounded-bl-full -mr-16 -mt-16 transition-transform duration-500 group-hover:scale-150" />
               
-              <div className="relative flex items-start gap-6">
+              <div className="relative flex flex-col sm:flex-row items-start gap-4 sm:gap-6">
                 <div className="flex-shrink-0 w-16 h-16 rounded-2xl bg-primary-900/40 border border-primary-500/20 flex items-center justify-center">
                   {benefit.icon}
                 </div>

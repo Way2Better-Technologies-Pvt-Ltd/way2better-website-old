@@ -34,10 +34,11 @@
   </script>
 
   <style>
-    body {
+    html, body {
       margin: 0;
       font-family: 'Roboto', sans-serif;
       overflow-x: hidden;
+      max-width: 100%;
       background-color: #050805;
       color: #e5e7eb;
     }
@@ -183,9 +184,11 @@
 
     #scene {
       height: 100vh;
-      width: 100vw;
+      width: 100%;
+      max-width: 100vw;
       transform-origin: center;
       will-change: transform;
+      overflow-x: hidden;
     }
 
     /* ================= CARD ================= */
@@ -434,11 +437,6 @@
         <a href="about.html" class="text-slate-300 hover:text-primary-300 transition">About Us</a>
       </nav>
       <div class="mt-auto space-y-4">
-        <!-- Install PWA Button -->
-        <button id="pwa-install-btn" onclick="installApp()"
-          class="flex w-full items-center justify-center gap-2 bg-white/5 border border-white/10 text-white py-4 rounded-2xl font-bold hover:bg-white/10 transition-colors">
-          <i class="fas fa-download text-primary-300"></i> Install App
-        </button>
         <a href="signup.html"
           class="flex items-center justify-center gap-2 w-full bg-white text-slate-950 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
           Get Started
@@ -450,31 +448,46 @@
   <div id="scene">
 
     <main
-      class="relative flex min-h-screen w-full items-center justify-center px-6 md:px-32 pt-32 pb-20 md:pt-0 md:pb-0">
+      class="relative flex min-h-screen w-full justify-center px-6 md:px-32 pt-36 pb-20">
 
       <!-- ================= HERO ================= -->
       <div class="z-20 max-w-4xl mx-auto text-center flex flex-col items-center">
-        <div class="hero-animate hero-delay-1">
+
+        <!-- Tab Toggle Switch (Positioned above the badge with controlled gap) -->
+        <div class="hero-animate hero-delay-1 mb-10 flex justify-center z-30 relative">
+          <div class="relative bg-white/5 p-1 rounded-full border border-white/10 flex items-center w-[300px] shadow-2xl backdrop-blur-md">
+            <div id="active-tab-indicator" class="absolute top-[3px] bottom-[3px] left-[3px] w-[145px] bg-gradient-to-r from-primary-300 to-emerald-400 rounded-full transition-all duration-300 ease-out z-0"></div>
+            <button onclick="switchTab('students')" id="tab-students" class="relative z-10 w-[147px] py-2.5 rounded-full text-sm font-bold text-slate-950 transition-colors duration-300 focus:outline-none">
+              Students
+            </button>
+            <button onclick="switchTab('institutions')" id="tab-institutions" class="relative z-10 w-[147px] py-2.5 rounded-full text-sm font-bold text-slate-400 hover:text-white transition-colors duration-300 focus:outline-none">
+              Institutions
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-animate hero-delay-2">
           <div
             class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
             Integrated Ecosystem
           </div>
         </div>
-        <h1 class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] hero-animate hero-delay-2">
+        <h1 id="hero-title" class="text-5xl md:text-7xl font-extrabold text-white leading-[1.1] hero-animate hero-delay-2">
           One Platform.<br>
           <span class="gradient-text">Complete Growth.</span>
         </h1>
-        <p class="mt-6 text-xl text-slate-400 leading-relaxed max-w-3xl hero-animate hero-delay-3">
+        <p id="hero-subtitle" class="mt-6 text-xl text-slate-400 leading-relaxed max-w-3xl hero-animate hero-delay-3">
           We have integrated one powerful engine that connects all the basic needs to be a perfect student and
           professional. Explore the tools that will redefine your journey.
         </p>
+
         <div class="mt-10 flex flex-col md:flex-row items-center justify-center gap-5 hero-animate hero-delay-4">
-          <a href="signup.html"
+          <a id="hero-cta-primary" href="signup.html"
             class="btn-glow w-full md:w-auto bg-primary-300 text-slate-950 px-8 py-4 rounded-full font-semibold hover:scale-105 transition text-center">
             Sign Up Now
           </a>
-          <a href="#integrated-ecosystem"
-            class="w-full md:w-auto px-8 py-4 rounded-full border border-white/10 text-primary-300 font-semibold hover:bg-transparent border border-white/5/5 transition text-center">
+          <a id="hero-cta-secondary" href="#integrated-ecosystem"
+            class="w-full md:w-auto px-8 py-4 rounded-full border border-white/10 text-primary-300 font-semibold hover:bg-transparent transition text-center">
             Explore Features
           </a>
         </div>
@@ -491,8 +504,10 @@
 
   </div>
 
+  <div id="students-view">
+
   <!-- ================= AGENT KNOTT ================= -->
-  <section class="py-24 px-6 md:px-20 border-t border-white/5">
+  <section id="integrated-ecosystem" class="py-24 px-6 md:px-20 border-t border-white/5">
     <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
 
       <!-- Visual -->
@@ -1255,152 +1270,7 @@
     </div>
   </section>
 
-  <!-- ================= INSTITUTIONAL COMMAND CENTER ================= -->
-  <section class="py-24 px-6 md:px-20 border-t border-white/5">
-    <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-      <!-- Visual -->
-      <div class="relative">
-        <div class="absolute inset-0 bg-cyan-500 rounded-full blur-3xl opacity-10"></div>
-        <div class="glass-card rounded-[2.5rem] p-8 border border-cyan-500/15 relative z-10 overflow-hidden">
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <h4 class="font-bold text-white">College Admin</h4>
-              <p class="text-xs text-slate-400">Dashboard View</p>
-            </div>
-            <div class="flex gap-2">
-              <div
-                class="w-8 h-8 rounded-lg bg-slate-800 border border-white/10 flex items-center justify-center text-slate-400">
-                <i class="fas fa-bell text-xs"></i>
-              </div>
-              <div
-                class="w-8 h-8 rounded-lg bg-primary-300/20 border border-primary-300/30 flex items-center justify-center text-primary-300">
-                <i class="fas fa-plus text-xs"></i>
-              </div>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-4 mb-5">
-            <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
-              <div class="text-xs text-slate-400 mb-1">Total Students</div>
-              <div class="text-2xl font-bold text-white">12,450</div>
-              <div class="text-[10px] text-primary-300 font-bold mt-1">▲ 12% vs last sem</div>
-            </div>
-            <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
-              <div class="text-xs text-slate-400 mb-1">Avg Skill Score</div>
-              <div class="text-2xl font-bold text-white">88.4</div>
-              <div class="text-[10px] text-primary-300 font-bold mt-1">▲ 5.2% improvement</div>
-            </div>
-          </div>
-          <div class="bg-white/5 border border-white/10 rounded-xl overflow-hidden">
-            <div class="p-3 border-b border-white/10 bg-white/5 text-xs font-bold text-slate-400 flex justify-between">
-              <span>Top Performers</span><span>Status</span>
-            </div>
-            <div class="p-3 flex items-center justify-between border-b border-white/5">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-slate-800"></div>
-                <div>
-                  <div class="text-sm font-bold text-white">Alex M.</div>
-                  <div class="text-[10px] text-slate-400">Computer Science</div>
-                </div>
-              </div>
-              <span
-                class="px-2 py-1 rounded-full bg-primary-300/20 text-primary-300 text-[10px] font-bold border border-primary-300/20">Ready</span>
-            </div>
-            <div class="p-3 flex items-center justify-between border-b border-white/5">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-slate-800"></div>
-                <div>
-                  <div class="text-sm font-bold text-white">Sarah J.</div>
-                  <div class="text-[10px] text-slate-400">Data Science</div>
-                </div>
-              </div>
-              <span
-                class="px-2 py-1 rounded-full bg-primary-300/20 text-primary-300 text-[10px] font-bold border border-primary-300/20">Ready</span>
-            </div>
-            <div class="p-3 flex items-center justify-between">
-              <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-slate-800"></div>
-                <div>
-                  <div class="text-sm font-bold text-white">Mike T.</div>
-                  <div class="text-[10px] text-slate-400">Engineering</div>
-                </div>
-              </div>
-              <span
-                class="px-2 py-1 rounded-full bg-amber-500/20 text-amber-400 text-[10px] font-bold border border-amber-500/20">Focus
-                Needed</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Content -->
-      <div>
-        <div
-          class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-wide uppercase">
-          For Institutions</div>
-        <h2 class="text-4xl font-bold text-white mb-6">Institutional <span class="text-cyan-400">Command Center</span>
-        </h2>
-        <p class="text-lg text-slate-400 mb-8 leading-relaxed">Administer your entire college from a single, powerful
-          platform. Identify potential, track performance, and drive career outcomes at scale.</p>
-        <div class="grid sm:grid-cols-2 gap-y-8 gap-x-6">
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-network-wired"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Unified Campus Control</h4>
-              <p class="text-slate-400 mt-1 text-sm">Control entire college operations under one centralized platform.
-              </p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-stopwatch"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Real-Time Scorecard</h4>
-              <p class="text-slate-400 mt-1 text-sm">Identify every user's potential instantly with live scoring and
-                analytics.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-chart-line"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Performance Tracking</h4>
-              <p class="text-slate-400 mt-1 text-sm">Monitor academic and skill-based performance trends across
-                departments.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-crosshairs"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Targeted Focus</h4>
-              <p class="text-slate-400 mt-1 text-sm">Identify at-risk students and provide additional focus to boost
-                their growth.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-rocket"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Placement Accelerator</h4>
-              <p class="text-slate-400 mt-1 text-sm">Ensure students are trained on industry-demand roles to meet market
-                needs.</p>
-            </div>
-          </div>
-          <div class="flex items-start gap-4">
-            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20"><i
-                class="fas fa-route"></i></div>
-            <div>
-              <h4 class="font-bold text-white text-base">Transition Analytics</h4>
-              <p class="text-slate-400 mt-1 text-sm">Track end-to-end user transitions from student to employed
-                professional.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= STATS CTA ================= -->
+  <!-- ================= STATS CTA (STUDENTS) ================= -->
   <section class="py-20 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
     <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/30 via-slate-950 to-emerald-900/20"></div>
     <div class="max-w-7xl mx-auto relative z-10 text-center">
@@ -1432,6 +1302,1066 @@
     </div>
   </section>
 
+  </div> <!-- End #students-view -->
+
+
+  <!-- ========================================================================= -->
+  <!-- ======================== INSTITUTIONS VIEW ============================= -->
+  <!-- ========================================================================= -->
+  <div id="institutions-view" class="hidden">
+
+  <!-- ================= SECTION 1: INSTITUTIONAL COMMAND CENTER & CAREER INTELLIGENCE AGENT ================= -->
+  <section id="institutional-overview" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-950/20 via-slate-950 to-slate-950 pointer-events-none"></div>
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Visual Column (CSS Dashboard Mockup) -->
+      <div class="relative">
+        <div class="absolute inset-0 bg-cyan-500 rounded-full blur-3xl opacity-10"></div>
+        <div class="glass-card rounded-[2.5rem] p-4 border border-cyan-500/15 relative z-10 shadow-[0_0_50px_rgba(6,182,212,0.15)]">
+          <div class="bg-slate-900 rounded-2xl overflow-hidden border border-white/5 shadow-2xl relative p-4 font-sans text-xs">
+            <!-- Simulated Browser Header -->
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <div class="w-2.5 h-2.5 rounded-full bg-red-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-yellow-500/80"></div>
+                <div class="w-2.5 h-2.5 rounded-full bg-green-500/80"></div>
+                <span class="ml-2 text-[10px] text-slate-500 font-mono">intelligence-agent.way2better.com</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                <span class="text-[9px] text-cyan-400">Agent Active</span>
+              </div>
+            </div>
+
+            <!-- Mini Dashboard Layout -->
+            <div class="grid grid-cols-3 gap-3 mb-4">
+              <!-- KPI Card 1 -->
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
+                <div class="text-[9px] text-slate-400 uppercase font-semibold">Placement Rate</div>
+                <div class="text-xl font-bold text-white mt-1 flex items-baseline gap-1">
+                  84.2% <span class="text-[9px] text-emerald-400 font-normal">+5.1%</span>
+                </div>
+              </div>
+              <!-- KPI Card 2 -->
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
+                <div class="text-[9px] text-slate-400 uppercase font-semibold">Active Agents</div>
+                <div class="text-xl font-bold text-white mt-1 flex items-baseline gap-1 text-cyan-400">
+                  9 Live <span class="text-[9px] text-cyan-400 font-normal">100% Up</span>
+                </div>
+              </div>
+              <!-- KPI Card 3 -->
+              <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
+                <div class="text-[9px] text-slate-400 uppercase font-semibold">Ready Students</div>
+                <div class="text-xl font-bold text-white mt-1 flex items-baseline gap-1">
+                  1,480 <span class="text-[9px] text-emerald-400 font-normal">80.4%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Main Dashboard Body -->
+            <div class="grid grid-cols-2 gap-4">
+              <!-- Department Progress -->
+              <div class="bg-black/30 p-3 rounded-xl border border-white/5">
+                <h5 class="text-[10px] font-bold text-white mb-2 uppercase tracking-wide">Ready Index (CSE)</h5>
+                <div class="space-y-2">
+                  <div>
+                    <div class="flex justify-between text-[9px] text-slate-400 mb-0.5">
+                      <span>Technical Aptitude</span>
+                      <span class="font-bold text-white">88%</span>
+                    </div>
+                    <div class="w-full bg-white/10 h-1 rounded-full overflow-hidden">
+                      <div class="bg-cyan-400 h-full w-[88%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[9px] text-slate-400 mb-0.5">
+                      <span>Coding Foundations</span>
+                      <span class="font-bold text-white">92%</span>
+                    </div>
+                    <div class="w-full bg-white/10 h-1 rounded-full overflow-hidden">
+                      <div class="bg-emerald-400 h-full w-[92%]"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-[9px] text-slate-400 mb-0.5">
+                      <span>Communication Skill</span>
+                      <span class="font-bold text-white">79%</span>
+                    </div>
+                    <div class="w-full bg-white/10 h-1 rounded-full overflow-hidden">
+                      <div class="bg-indigo-400 h-full w-[79%]"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Active Agents Status Log -->
+              <div class="bg-black/30 p-3 rounded-xl border border-white/5 flex flex-col justify-between">
+                <h5 class="text-[10px] font-bold text-white mb-2 uppercase tracking-wide">Live Agent Feeds</h5>
+                <div class="space-y-2 text-[9px] leading-tight">
+                  <div class="flex gap-1.5 items-start">
+                    <span class="text-cyan-400 font-bold">● Student Success:</span>
+                    <span class="text-slate-400">Scanned CSE records.</span>
+                  </div>
+                  <div class="flex gap-1.5 items-start">
+                    <span class="text-emerald-400 font-bold">● Intervention:</span>
+                    <span class="text-slate-400">Auto-sent SQL bootcamp alert.</span>
+                  </div>
+                  <div class="flex gap-1.5 items-start">
+                    <span class="text-indigo-400 font-bold">● Recruitment:</span>
+                    <span class="text-slate-400">Synced Amazon shortlist drive.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div>
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+          AI-Native Career Intelligence
+        </div>
+        <h2 class="text-4xl font-bold text-white mb-6">
+          The Institutional <span class="text-cyan-400">Career Intelligence Agent</span>
+        </h2>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+          Way2Better is not a static dashboard. It is an <strong>AI-powered Career Intelligence Platform</strong> driven by specialized, autonomous agents that orchestrate training, track outcomes, and manage industry connections.
+        </p>
+
+        <!-- Standard 2-column feature list -->
+        <div class="grid sm:grid-cols-2 gap-y-8 gap-x-6">
+          <!-- 1 -->
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Autonomous Coordination</h4>
+              <p class="text-slate-400 mt-1 text-sm">Specialized agents operate in the background to handle data ingestion, reporting, and student outreach.</p>
+            </div>
+          </div>
+
+          <!-- 2 -->
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-project-diagram"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Recruitment Intelligence</h4>
+              <p class="text-slate-400 mt-1 text-sm">The <strong>Recruitment Intelligence Agent</strong> matches qualified candidate profiles with corporate partner job descriptions automatically.</p>
+            </div>
+          </div>
+
+          <!-- 3 -->
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-bolt"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Continuous Optimizations</h4>
+              <p class="text-slate-400 mt-1 text-sm">Agents adapt recommendations by studying ongoing selection ratios, salary packages, and test scores.</p>
+            </div>
+          </div>
+
+          <!-- 4 -->
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Enterprise Scalability</h4>
+              <p class="text-slate-400 mt-1 text-sm">Ingest and process datasets for large multi-campus institutions with sub-second retrieval times.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION: ECOSYSTEM & STUDENT LIFECYCLE VALUE PROPOSITION ================= -->
+  <section id="institutional-ecosystem" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden bg-slate-950">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-cyan-950/10 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+
+      <!-- Section Title -->
+      <div class="text-center max-w-4xl mx-auto mb-10 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-6 py-2 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+          Way2Better Advantage
+        </div>
+        <h2 class="text-3xl md:text-5xl font-black text-white leading-tight mt-6">
+          Built for Students. Designed for Institutions. Powered by <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 bg-clip-text text-transparent">AI Agents.</span>
+        </h2>
+        <p class="text-sm md:text-base text-slate-400 mt-4 leading-relaxed font-sans max-w-3xl mx-auto">
+          Way2Better brings together intelligent AI Agents, powerful analytics, and automation to drive student success and simplify institutional operations at scale.
+        </p>
+      </div>
+
+      <!-- Top Metrics Pill Row -->
+      <div class="flex flex-wrap md:flex-nowrap justify-center items-center gap-4 md:gap-6 mb-20 border border-white/10 rounded-[2rem] md:rounded-full py-4 px-6 md:px-8 max-w-6xl mx-auto shadow-lg backdrop-blur-md bg-white/5 select-none reveal-on-scroll">
+        <!-- Item 1 -->
+        <div class="flex items-center gap-3 px-2 border-b border-white/5 md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0 shrink-0 w-full md:w-auto justify-center">
+          <div class="text-blue-400 text-lg"><i class="fas fa-users"></i></div>
+          <div>
+            <div class="text-xs font-black text-white">10K+ Students</div>
+            <div class="text-[10px] text-slate-400">Seamlessly Managed</div>
+          </div>
+        </div>
+        <!-- Item 2 -->
+        <div class="flex items-center gap-3 px-2 border-b border-white/5 md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0 shrink-0 w-full md:w-auto justify-center">
+          <div class="text-emerald-400 text-lg"><i class="fas fa-shield-halved"></i></div>
+          <div>
+            <div class="text-xs font-black text-white">Enterprise Grade</div>
+            <div class="text-[10px] text-slate-400">Secure & Scalable</div>
+          </div>
+        </div>
+        <!-- Item 3 -->
+        <div class="flex items-center gap-3 px-2 border-b border-white/5 md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0 shrink-0 w-full md:w-auto justify-center">
+          <div class="text-cyan-400 text-lg"><i class="fas fa-bolt"></i></div>
+          <div>
+            <div class="text-xs font-black text-white">Real-time Insights</div>
+            <div class="text-[10px] text-slate-400">Actionable & Instant</div>
+          </div>
+        </div>
+        <!-- Item 4 -->
+        <div class="flex items-center gap-3 px-2 border-b border-white/5 md:border-b-0 md:border-r border-white/10 pb-3 md:pb-0 shrink-0 w-full md:w-auto justify-center">
+          <div class="text-purple-400 text-lg"><i class="fas fa-robot"></i></div>
+          <div>
+            <div class="text-xs font-black text-white">AI Agents</div>
+            <div class="text-[10px] text-slate-400">Always Working for You</div>
+          </div>
+        </div>
+        <!-- Item 5 -->
+        <div class="flex items-center gap-3 px-2 shrink-0 w-full md:w-auto justify-center">
+          <div class="text-pink-400 text-lg"><i class="fas fa-chart-line"></i></div>
+          <div>
+            <div class="text-xs font-black text-white">Better Outcomes</div>
+            <div class="text-[10px] text-slate-400">Placements & Beyond</div>
+          </div>
+        </div>
+      </div>
+          
+            <!-- The Three Pillars Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-24 reveal-on-scroll">
+        <!-- 1. The Student Loop -->
+        <div class="glass-card p-8 rounded-3xl border border-blue-500/20 hover:border-blue-500/50 hover:shadow-[0_0_30px_rgba(59,130,246,0.15)] transition duration-300 relative group overflow-hidden bg-[#0A0D14]/95 flex flex-col justify-between min-h-[700px]">
+          <div class="absolute -right-16 -top-16 w-32 h-32 rounded-full bg-blue-500/5 blur-[20px] group-hover:bg-blue-500/10 transition"></div>
+          
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500/25 to-blue-500/5 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xl shadow-inner shrink-0">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">1. Student Career Growth</h3>
+            </div>
+            <div class="text-blue-400 text-xs font-bold uppercase tracking-wider mb-5">Personalized. Practical. Future-ready.</div>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 pr-12">
+              Students get AI-powered guidance, skill development, and real-world exposure to become career ready.
+            </p>
+
+            <ul class="text-sm text-slate-200 space-y-4 pr-12">
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>AI Tutor – Agent Knott for 1-on-1 doubt solving</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>AI Roadmap Agent for personalized career path</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>Skill Gap Analysis &amp; Smart Recommendations</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>Mock Interviews with AI Feedback</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>Certifications, Projects &amp; Portfolio Builder</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-blue-400 mt-1 shrink-0 text-base"></i> <span>Internships &amp; Placement Opportunities</span></li>
+            </ul>
+          </div>
+
+          <!-- Graphic generated image overlay -->
+          <div class="absolute bottom-28 -right-6 w-36 h-36 pointer-events-none opacity-30 group-hover:opacity-85 transition-opacity duration-300 hidden md:block rounded-2xl overflow-hidden border border-blue-500/20 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+            <img src="/images/student_career_growth.jpg" alt="Student Career Growth" class="w-full h-full object-cover">
+          </div>
+
+          <div class="relative mt-8">
+            <!-- Center pill -->
+            <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-[10px] font-black uppercase tracking-wider backdrop-blur-md shadow-md text-center whitespace-nowrap">
+              Outcome for Students
+            </div>
+            <!-- Bottom metrics -->
+            <div class="grid grid-cols-3 gap-2 mt-8 pt-6 border-t border-white/5 text-center text-xs text-slate-400">
+              <div class="space-y-1">
+                <div class="font-extrabold text-white text-xs sm:text-sm flex items-center justify-center gap-1.5"><i class="fas fa-chart-line text-blue-400 text-xs"></i> Higher Skills</div>
+                <div>In-demand skills</div>
+              </div>
+              <div class="space-y-1 border-x border-white/5">
+                <div class="font-extrabold text-white text-xs sm:text-sm flex items-center justify-center gap-1.5"><i class="fas fa-id-card text-blue-400 text-xs"></i> Stronger Profiles</div>
+                <div>Industry ready</div>
+              </div>
+              <div class="space-y-1">
+                <div class="font-extrabold text-white text-xs sm:text-sm flex items-center justify-center gap-1.5"><i class="fas fa-briefcase text-blue-400 text-xs"></i> Better Placements</div>
+                <div>More opportunities</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. The Institution Loop -->
+        <div class="glass-card p-8 rounded-3xl border border-emerald-500/20 hover:border-emerald-500/50 hover:shadow-[0_0_30px_rgba(16,185,129,0.15)] transition duration-300 relative group overflow-hidden bg-[#0A100E]/95 flex flex-col justify-between min-h-[700px]">
+          <div class="absolute -right-16 -top-16 w-32 h-32 rounded-full bg-emerald-500/5 blur-[20px] group-hover:bg-emerald-500/10 transition"></div>
+          
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-emerald-500/5 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl shadow-inner shrink-0">
+                <i class="fas fa-university"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">2. Administrative Control</h3>
+            </div>
+            <div class="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-5">One Dashboard. Complete Visibility.</div>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 pr-12">
+              Institutional leaders get a 360° view to monitor, analyze and proactively improve student outcomes.
+            </p>
+
+            <ul class="text-sm text-slate-200 space-y-4 pr-12">
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>Real-time Student Progress &amp; Engagement</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>Placement Tracking &amp; Performance Analytics</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>At-Risk Student Identification &amp; Alerts</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>Custom Reports (NIRF, NAAC, NBA &amp; more)</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>Communication Hub with Students</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-emerald-400 mt-1 shrink-0 text-base"></i> <span>Role-based Access for Staff &amp; Departments</span></li>
+            </ul>
+          </div>
+
+          <!-- Graphic generated image overlay -->
+          <div class="absolute bottom-28 -right-12 w-52 h-36 pointer-events-none opacity-30 group-hover:opacity-85 transition-opacity duration-300 hidden xl:block rounded-2xl overflow-hidden border border-emerald-500/20 shadow-[0_0_20px_rgba(16,185,129,0.15)]">
+            <img src="/images/admin_dashboard_mock.jpg" alt="Administrative Dashboard" class="w-full h-full object-cover">
+          </div>
+
+          <div class="relative mt-8">
+            <!-- Center pill -->
+            <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-black uppercase tracking-wider backdrop-blur-md shadow-md text-center whitespace-nowrap">
+              Outcome for Institutions
+            </div>
+            <!-- Bottom metrics -->
+            <div class="grid grid-cols-4 gap-1 mt-8 pt-6 border-t border-white/5 text-center text-[10px] sm:text-xs text-slate-400 leading-tight">
+              <div class="space-y-1">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-database text-emerald-400 text-xs"></i>Data-driven</div>
+                <div>Decisions</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-bell text-emerald-400 text-xs"></i>Proactive</div>
+                <div>Interventions</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-chart-bar text-emerald-400 text-xs"></i>Improved</div>
+                <div>Performance</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-users-cog text-emerald-400 text-xs"></i>Greater</div>
+                <div>Accountability</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. The Autonomous AI Pipeline -->
+        <div class="glass-card p-8 rounded-3xl border border-purple-500/20 hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.15)] transition duration-300 relative group overflow-hidden bg-[#0D0A14]/95 flex flex-col justify-between min-h-[700px]">
+          <div class="absolute -right-16 -top-16 w-32 h-32 rounded-full bg-purple-500/5 blur-[20px] group-hover:bg-purple-500/10 transition"></div>
+          
+          <div>
+            <div class="flex items-center gap-3.5 mb-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500/25 to-purple-500/5 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl shadow-inner shrink-0">
+                <i class="fas fa-robot"></i>
+              </div>
+              <h3 class="text-xl sm:text-2xl font-extrabold text-white">3. Autonomous AI Pipeline</h3>
+            </div>
+            <div class="text-purple-400 text-[10px] font-bold uppercase tracking-wider mb-5">Agents that Think. Act. Deliver.</div>
+            
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6 pr-12">
+              Our AI Agents run in the background 24/7 to automate tasks, generate insights and drive outcomes.
+            </p>
+
+            <ul class="text-sm text-slate-200 space-y-4 pr-12">
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Outreach Agent – Automate student communication</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Performance Analysis Agent – Track &amp; analyze at scale</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Skill Gap Agent – Identify gaps &amp; suggest actions</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Placement Agent – Match students with best opportunities</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Report Generation Agent – Auto-create advanced reports</span></li>
+              <li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-purple-400 mt-1 shrink-0 text-base"></i> <span>Intervention Agent – Recommend &amp; trigger actions</span></li>
+            </ul>
+          </div>
+
+          <!-- Graphic generated image overlay -->
+          <div class="absolute bottom-28 -right-6 w-36 h-36 pointer-events-none opacity-30 group-hover:opacity-85 transition-opacity duration-300 hidden md:block rounded-2xl overflow-hidden border border-purple-500/20 shadow-[0_0_20px_rgba(139,92,246,0.15)] animate-float">
+            <img src="/images/autonomous_ai_agent.jpg" alt="Autonomous AI Agent" class="w-full h-full object-cover">
+          </div>
+
+          <div class="relative mt-8">
+            <!-- Center pill -->
+            <div class="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-400 text-[10px] font-black uppercase tracking-wider backdrop-blur-md shadow-md text-center whitespace-nowrap">
+              Agent Impact
+            </div>
+            <!-- Bottom metrics -->
+            <div class="grid grid-cols-4 gap-1 mt-8 pt-6 border-t border-white/5 text-center text-[10px] sm:text-xs text-slate-400 leading-tight">
+              <div class="space-y-1">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-cogs text-purple-400 text-xs"></i>80%</div>
+                <div>Tasks Automated</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-history text-purple-400 text-xs"></i>70%</div>
+                <div>Time Saved</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-eye text-purple-400 text-xs"></i>100%</div>
+                <div>Continuous Monitor</div>
+              </div>
+              <div class="space-y-1 border-l border-white/5">
+                <div class="font-extrabold text-white text-[11px] sm:text-xs flex flex-col items-center gap-0.5"><i class="fas fa-brain text-purple-400 text-xs"></i>Real-time</div>
+                <div>Intelligent Actions</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Built to Scale horizontal bar -->
+      <div class="mt-20 border border-white/10 bg-[#0A0D14]/80 rounded-[2.5rem] p-8 max-w-7xl mx-auto shadow-2xl relative overflow-hidden group reveal-on-scroll">
+        <div class="absolute inset-0 bg-gradient-to-r from-purple-500/5 via-cyan-500/5 to-transparent pointer-events-none"></div>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          
+          <!-- Left side -->
+          <div class="lg:col-span-5 flex items-start gap-5">
+            <div class="w-12 h-12 rounded-2xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-xl border border-purple-500/20 shrink-0 mt-1 shadow-md">
+              <i class="fas fa-server"></i>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">Built to Scale</h3>
+              <p class="text-slate-400 text-sm leading-relaxed">
+                Handle up to 10,000+ students with lightning-fast performance, seamless navigation, and enterprise-grade security.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right side features -->
+          <div class="lg:col-span-7 grid grid-cols-2 md:grid-cols-4 gap-6 border-t lg:border-t-0 lg:border-l border-white/10 pt-6 lg:pt-0 lg:pl-8">
+            <!-- 1 -->
+            <div class="flex flex-col gap-1">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fas fa-cloud text-purple-400"></i> Cloud Native</div>
+              <div class="text-[10px] text-slate-500">High Availability</div>
+            </div>
+            <!-- 2 -->
+            <div class="flex flex-col gap-1">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fas fa-shield-halved text-purple-400"></i> Secure &amp; Compliant</div>
+              <div class="text-[10px] text-slate-500">Data Privacy First</div>
+            </div>
+            <!-- 3 -->
+            <div class="flex flex-col gap-1">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fas fa-circle-check text-purple-400"></i> Fast &amp; Reliable</div>
+              <div class="text-[10px] text-slate-500">99.9% Uptime</div>
+            </div>
+            <!-- 4 -->
+            <div class="flex flex-col gap-1">
+              <div class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fas fa-expand text-purple-400"></i> Scalable by Design</div>
+              <div class="text-[10px] text-slate-500">Grow Without Limits</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Unified Student Lifecycle Section -->
+      <div class="border-t border-white/5 pt-20 mt-20 reveal-on-scroll">
+        <h3 class="text-2xl md:text-3xl font-bold text-white mb-4 text-center">
+          Unified Student Lifecycle Management
+        </h3>
+        <p class="text-slate-400 text-sm md:text-base text-center max-w-2xl mx-auto mb-16 font-sans">
+          Manage everything—from initial student onboarding and transcripts ingestion to career roadmap mentoring, certifications, and corporate placements—all on one centralized platform.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <!-- Step 1 -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-cyan-500/30 transition">
+            <div class="absolute top-4 right-4 text-3xl font-black text-white/5 group-hover:text-cyan-500/10 pointer-events-none">01</div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-4 font-bold border border-cyan-500/20">
+              <i class="fas fa-user-plus"></i>
+            </div>
+            <h4 class="font-bold text-white text-base mb-2">Onboarding &amp; Profile Mapping</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Transcripts, academic records, and career goals are ingested into our compliance-secured infrastructure. Baseline readiness index scores are calculated immediately.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-cyan-500/30 transition">
+            <div class="absolute top-4 right-4 text-3xl font-black text-white/5 group-hover:text-cyan-500/10 pointer-events-none">02</div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-4 font-bold border border-cyan-500/20">
+              <i class="fas fa-road"></i>
+            </div>
+            <h4 class="font-bold text-white text-base mb-2">AI Tutoring &amp; Growth</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Students grow through customized, industry-aligned roadmaps and 1-on-1 tutoring. Real-time dashboards monitor progress and identify student-level skill gaps.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-cyan-500/30 transition">
+            <div class="absolute top-4 right-4 text-3xl font-black text-white/5 group-hover:text-cyan-500/10 pointer-events-none">03</div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-4 font-bold border border-cyan-500/20">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <h4 class="font-bold text-white text-base mb-2">Virtual Internship Builds</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Students complete industry-grade projects representing a 3-month virtual online internship. Skills are verified and certificates are issued autonomously.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-6 relative group hover:border-cyan-500/30 transition">
+            <div class="absolute top-4 right-4 text-3xl font-black text-white/5 group-hover:text-cyan-500/10 pointer-events-none">04</div>
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-lg mb-4 font-bold border border-cyan-500/20">
+              <i class="fas fa-user-tie"></i>
+            </div>
+            <h4 class="font-bold text-white text-base mb-2">Recruitment Shortlists</h4>
+            <p class="text-xs text-slate-400 leading-relaxed">
+              Placement officers push vetted student profiles directly to corporate partners. Recruiter dashboards match requirements against ready candidates.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 2: CO-PILOT VS AUTONOMOUS AGENT MODES ================= -->
+  <section id="institutional-modes" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-indigo-950/10 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-bold tracking-widest uppercase">
+          AI Architecture
+        </div>
+        <h2 class="text-4xl font-bold text-white">
+          AI Copilot Mode vs. <span class="text-indigo-400">Autonomous Agent Mode</span>
+        </h2>
+        <p class="text-lg text-slate-400 mt-4 leading-relaxed font-sans">
+          Toggle between assistive guidance and full administrative automation. Design your institutional workflow around robust AI operations.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Copilot Card -->
+        <div class="glass-card p-8 rounded-[2.5rem] border border-white/5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center text-xl border border-indigo-500/20">
+                <i class="fas fa-keyboard"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xl">AI Copilot Mode</h4>
+                <p class="text-xs text-indigo-400 font-semibold uppercase tracking-wider mt-0.5">Assistive Administration</p>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Empower your faculty and coordinators with real-time assistance. The AI Copilot mode processes data on-demand, helping write communications, format accreditation charts, and check student files.
+            </p>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-4 font-sans text-xs mb-8">
+              <div class="flex justify-between items-center text-[10px] text-slate-500 mb-2 border-b border-white/5 pb-2">
+                <span>Copilot Terminal</span>
+                <span>Active</span>
+              </div>
+              <div class="space-y-3 leading-normal">
+                <div class="text-slate-400"><span class="text-indigo-400">User:</span> "Draft a placement summary email for the CSE 2026 cohort."</div>
+                <div class="p-3 bg-white/5 border border-white/5 rounded-xl text-slate-300">
+                  <span class="font-bold text-white text-[10px] uppercase block mb-1">Copilot Draft Response:</span>
+                  "Subject: Placement Update: CSE 2026 Batch. I have analyzed 450 student records. 78% are ready for target Software Engineer roles. Click to approve and broadcast."
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-indigo-400 text-xs"></i> Conversational prompt interface</li>
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-indigo-400 text-xs"></i> On-demand report formatting</li>
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-indigo-400 text-xs"></i> Manual validation controls</li>
+          </ul>
+        </div>
+
+        <!-- Autonomous Agent Card -->
+        <div class="glass-card p-8 rounded-[2.5rem] border border-white/5 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-[150px] h-[150px] bg-cyan-500/5 rounded-full blur-2xl pointer-events-none"></div>
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl border border-cyan-500/20">
+                <i class="fas fa-microchip animate-pulse"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xl">Autonomous Agent Mode</h4>
+                <p class="text-xs text-cyan-400 font-semibold uppercase tracking-wider mt-0.5">Background Automation</p>
+              </div>
+            </div>
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              AI Agents run continuously in the background with minimal human involvement. They analyze student progress, detect skill gaps, schedule test interventions, and publish placement pipelines autonomously.
+            </p>
+            <div class="bg-black/40 border border-white/10 rounded-2xl p-4 font-sans text-xs mb-8">
+              <div class="flex justify-between items-center text-[10px] text-slate-500 mb-2 border-b border-white/5 pb-2">
+                <span>Autonomous Operations Log</span>
+                <span class="text-emerald-400">Proactive Execution</span>
+              </div>
+              <div class="space-y-2 text-[10px] leading-tight">
+                <div class="flex gap-2">
+                  <span class="text-cyan-400 font-bold">14:02</span>
+                  <span class="text-slate-300 font-medium">Student Success Agent:</span>
+                  <span class="text-slate-400">Detected CSE-B aptitude gap.</span>
+                </div>
+                <div class="flex gap-2">
+                  <span class="text-cyan-400 font-bold">14:03</span>
+                  <span class="text-slate-300 font-medium">Intervention Agent:</span>
+                  <span class="text-slate-400">Assigned SQL Bootcamp path.</span>
+                </div>
+                <div class="flex gap-2">
+                  <span class="text-cyan-400 font-bold">14:03</span>
+                  <span class="text-slate-300 font-medium">Communication Agent:</span>
+                  <span class="text-slate-400">Sent mobile alerts to 18 students.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-cyan-400 text-xs"></i> 24/7 proactive monitoring &amp; scanning</li>
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-cyan-400 text-xs"></i> Event-triggered intervention dispatch</li>
+            <li class="flex items-center gap-2.5"><i class="fas fa-check text-cyan-400 text-xs"></i> Zero administrative overhead</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 3: PERFORMANCE ANALYSIS & STUDENT SUCCESS AGENTS ================= -->
+  <section id="institutional-agents" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-teal-950/10 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Content Column -->
+      <div class="order-2 lg:order-1">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-bold tracking-widest uppercase">
+          Continuous Analytics
+        </div>
+        <h2 class="text-4xl font-bold text-white mb-6">
+          Specialized <span class="text-teal-400">AI Agents</span> for Institutional Success
+        </h2>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+          The Way2Better platform deploys a network of specialized AI Agents that continuously analyze student performance, placement readiness, learning progress, engagement, and institutional KPIs.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-y-8 gap-x-6">
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-teal-500/15 text-teal-400 border border-teal-500/20">
+              <i class="fas fa-user-graduate"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Student Success Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Monitors individual student learning progress, flagging drop-offs and recommending customized study blocks.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-teal-500/15 text-teal-400 border border-teal-500/20">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Performance Analysis Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Aggregates batch scores, evaluates curriculum velocity, and compares metrics across departments.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-teal-500/15 text-teal-400 border border-teal-500/20">
+              <i class="fas fa-briefcase"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Placement Readiness Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Tracks student fitness for specific corporate profiles, highlighting ATS match rates and interview preparedness.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-teal-500/15 text-teal-400 border border-teal-500/20">
+              <i class="fas fa-calculator"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Analytics Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Compiles institutional KPIs, computes trends, and models predictive graphs for administration boards.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Column (Agent Console Mockup) -->
+      <div class="order-1 lg:order-2 relative">
+        <div class="absolute inset-0 bg-teal-500 rounded-full blur-3xl opacity-10"></div>
+        <div class="glass-card rounded-[2.5rem] p-6 border border-teal-500/15 relative z-10 shadow-[0_0_50px_rgba(20,184,166,0.1)] font-sans">
+          
+          <!-- Agent Title Block -->
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Agent Suite Deployment</div>
+              <h4 class="font-bold text-white text-sm">Active Agents Dashboard</h4>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">Scanning...</span>
+          </div>
+
+          <!-- Active Agents Status Bars -->
+          <div class="space-y-4">
+            <!-- Agent 1 -->
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+              <div class="flex justify-between items-center mb-1 text-[11px]">
+                <span class="font-bold text-white"><i class="fas fa-user-graduate text-cyan-400 mr-2"></i>Student Success Agent</span>
+                <span class="text-slate-400 font-mono">1,840 records monitored</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-500 mt-1">
+                <span>Task: Scan daily learning drop-off</span>
+                <span class="text-emerald-400 font-bold"><i class="fas fa-circle-check"></i> Normal</span>
+              </div>
+            </div>
+            
+            <!-- Agent 2 -->
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+              <div class="flex justify-between items-center mb-1 text-[11px]">
+                <span class="font-bold text-white"><i class="fas fa-chart-line text-indigo-400 mr-2"></i>Performance Analysis Agent</span>
+                <span class="text-slate-400 font-mono">Dept. Velocity Index</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-500 mt-1">
+                <span>Task: Aggregate semester milestones</span>
+                <span class="text-indigo-400 font-bold"><i class="fas fa-circle-check"></i> Calculated</span>
+              </div>
+            </div>
+
+            <!-- Agent 3 -->
+            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+              <div class="flex justify-between items-center mb-1 text-[11px]">
+                <span class="font-bold text-white"><i class="fas fa-briefcase text-emerald-400 mr-2"></i>Placement Readiness Agent</span>
+                <span class="text-slate-400 font-mono">56 corporate drives indexed</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] text-slate-500 mt-1">
+                <span>Task: Compute ATS resume match levels</span>
+                <span class="text-emerald-400 font-bold"><i class="fas fa-circle-check"></i> Ready</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 4: ENTERPRISE SCALABILITY (10,000+ USERS) ================= -->
+  <section id="institutional-scalability" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-cyan-950/10 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Visual Column (Scale Performance Console Mockup) -->
+      <div class="relative">
+        <div class="absolute inset-0 bg-cyan-500 rounded-full blur-3xl opacity-10"></div>
+        <div class="glass-card rounded-[2.5rem] p-6 border border-cyan-500/15 relative z-10 shadow-[0_0_50px_rgba(6,182,212,0.1)] font-sans">
+          
+          <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <i class="fas fa-server text-cyan-400"></i>
+              <h4 class="font-bold text-white text-sm">Enterprise System Health</h4>
+            </div>
+            <span class="text-[10px] text-slate-400 font-mono">Cluster Active</span>
+          </div>
+
+          <!-- System Status Bars -->
+          <div class="space-y-4 text-xs">
+            <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-white">Scale Ingestion</span>
+                <span class="text-emerald-400 font-bold text-[10px]">99.99% Uptime</span>
+              </div>
+              <p class="text-[11px] text-slate-400 mb-2">Simultaneously processing active students database.</p>
+              <div class="flex justify-between items-center text-[10px] text-slate-400 bg-black/30 p-2 rounded-lg font-mono">
+                <span>Active Users: 12,000+</span>
+                <span>Latency: 14ms</span>
+                <span>Throughput: 4,200 reqs/sec</span>
+              </div>
+            </div>
+
+            <div class="p-3 bg-white/5 border border-white/10 rounded-xl">
+              <div class="font-bold text-white mb-2">Automated Execution Network</div>
+              <div class="space-y-2 text-[10px]">
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>Communication Agent Sync</span>
+                  <span class="text-emerald-400 font-bold"><i class="fas fa-check"></i> Completed</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-300">
+                  <span>Reporting Agent Core</span>
+                  <span class="text-emerald-400 font-bold"><i class="fas fa-check"></i> Synchronized</span>
+                </div>
+                <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                  <div class="bg-cyan-400 h-full w-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Column -->
+      <div>
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+          Enterprise Infrastructure
+        </div>
+        <h2 class="text-4xl font-bold text-white mb-6">
+          Manage Thousands of Students <span class="text-cyan-400">(10,000+ Users)</span>
+        </h2>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+          Scale your institutional management to thousands of active students without sacrificing latency. Keep track of cohort changes, resume versions, and corporate postings in real time with high data security.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-y-8 gap-x-6">
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-database"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Bulk Records Ingestion</h4>
+              <p class="text-slate-400 mt-1 text-sm">Import and map thousands of student records from your university SIS instantly.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Communication Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Sends transactional emails, SMS reminders, and notification updates to thousands of devices simultaneously.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-file-invoice"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Reporting Agent</h4>
+              <p class="text-slate-400 mt-1 text-sm">Generates complex batch capability logs, placement charts, and training assessments instantly in background threads.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">
+              <i class="fas fa-shield-halved"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Accreditation Audit Security</h4>
+              <p class="text-slate-400 mt-1 text-sm">Secure data pipelines with enterprise role levels, keeping sensitive placement reports audited.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: WAY2BETTER AI EXPERIENCE ================= -->
+  <section id="institutional-conversational-ai" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-purple-950/15 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+      
+      <!-- Content Column -->
+      <div>
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-xs font-bold tracking-widest uppercase"> Way2Better AI
+        </div>
+        <h2 class="text-4xl font-bold text-white mb-6">
+          Meet <span class="gradient-text">Way2Better AI</span>
+        </h2>
+        <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+          Provide your administrators and faculty with conversational support. Ask questions about your cohort, draft student communications, and deploy training paths using simple natural language.
+        </p>
+        <div class="grid sm:grid-cols-2 gap-y-8 gap-x-6">
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-purple-500/15 text-purple-400 border border-purple-500/20">
+              <i class="fas fa-comments"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Conversational Search</h4>
+              <p class="text-slate-400 mt-1 text-sm">Query student capabilities or placement readiness records using simple questions.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-purple-500/15 text-purple-400 border border-purple-500/20">
+              <i class="fas fa-hand-holding-hand"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Intervention Agent Integration</h4>
+              <p class="text-slate-400 mt-1 text-sm">Ask Way2Better AI to immediately deploy aptitude bootcamps or coding courses to specific groups.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-purple-500/15 text-purple-400 border border-purple-500/20">
+              <i class="fas fa-brain"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Continuous Learning</h4>
+              <p class="text-slate-400 mt-1 text-sm">The platform continuously learns from institutional selection outcomes to fine-tune placement recommendations.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="feature-icon-wrap mt-1.5 bg-purple-500/15 text-purple-400 border border-purple-500/20">
+              <i class="fas fa-wand-magic-sparkles"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white text-base">Accreditation Assistant</h4>
+              <p class="text-slate-400 mt-1 text-sm">Draft customized capability tables and NIRF data metrics simply by prompting the assistant.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Column (Conversational AI Chat Mockup) -->
+      <div class="relative group">
+        <div class="absolute inset-0 bg-purple-500 rounded-full blur-3xl opacity-10"></div>
+        <div class="glass-card rounded-[2.5rem] p-6 border border-purple-500/15 relative z-10 shadow-[0_0_50px_rgba(168,85,247,0.15)] font-sans">
+          
+          <div class="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
+            <div class="w-10 h-10 rounded-xl bg-purple-900/40 text-purple-400 flex items-center justify-center border border-purple-500/30">
+              <i class="fas fa-comment-dots"></i>
+            </div>
+            <div>
+              <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Conversational Assistant</div>
+              <h4 class="font-bold text-white text-sm">Way2Better AI Advisor</h4>
+            </div>
+          </div>
+
+          <!-- Chat Bubbles -->
+          <div class="space-y-4 mb-6 text-xs">
+            <div class="flex justify-end font-sans">
+              <div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] font-medium">
+                "Show me student risk profile for the upcoming Google SDE drive."
+              </div>
+            </div>
+            <div class="flex justify-start font-sans">
+              <div class="bg-white/5 border border-purple-500/20 p-3 rounded-2xl rounded-tl-none max-w-[85%] text-slate-300 space-y-2 leading-relaxed font-sans">
+                <p>
+                  "I have analyzed the candidate pool. The Student Success Agent has flagged <strong>8 students in CSE-A</strong> who are trailing in 'Dynamic Programming' and 'Advanced Graph Algorithms' targets."
+                </p>
+                <div class="bg-black/30 p-2 rounded-lg text-[10px] space-y-1 font-mono text-slate-400">
+                  <div>• Aditya Kumar - 96% fit (Pass)</div>
+                  <div>• Vani Vignesh - 91% fit (Pass)</div>
+                  <div>• 8 Students at risk (DP gaps)</div>
+                </div>
+                <p>
+                  "I recommend deploying a 3-day DP bootcamp. Would you like me to send notifications to their calendars?"
+                </p>
+                <div class="pt-1 flex gap-2">
+                  <button class="px-3 py-1 bg-purple-600 hover:bg-purple-700 text-white rounded-lg font-bold text-[10px]">
+                    Deploy Bootcamp
+                  </button>
+                  <button class="px-3 py-1 bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300 rounded-lg font-bold text-[10px]">
+                    Dismiss
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: KEY BENEFITS GRID ================= -->
+  <section id="institutional-benefits" class="py-24 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-slate-950 via-cyan-950/5 to-slate-950 pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-bold tracking-widest uppercase">
+          Value Proposition
+        </div>
+        <h2 class="text-4xl font-bold text-white">
+          Accreditation &amp; Placement <span class="gradient-text">Acceleration</span>
+        </h2>
+        <p class="text-lg text-slate-400 mt-4 leading-relaxed font-sans">
+          How our network of specialized AI Agents transforms outcomes for your college or university.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Benefit Card 1 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-6 border border-cyan-500/20">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <h4 class="font-bold text-white text-lg mb-3">Placement Readiness</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            By running continuous scans, our Placement Readiness Agent ensures students master required target-role skills before corporate drives begin.
+          </p>
+        </div>
+
+        <!-- Benefit Card 2 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-6 border border-cyan-500/20">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h4 class="font-bold text-white text-lg mb-3">90% Less Manual Work</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            The Communication Agent and Reporting Agent automate student announcements, resume reviews, and visit schedulers.
+          </p>
+        </div>
+
+        <!-- Benefit Card 3 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-6 border border-cyan-500/20">
+            <i class="fas fa-handshake"></i>
+          </div>
+          <h4 class="font-bold text-white text-lg mb-3">Vetted pipelines</h4>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            The Recruitment Intelligence Agent lets corporate partners browse pre-evaluated student profiles dynamically, increasing hiring speed.
+          </p>
+        </div>
+
+        <!-- Benefit Card 4 -->
+        <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center text-xl mb-6 border border-cyan-500/20">
+            <i class="fas fa-certificate"></i>
+          </div>
+          <h4 class="font-bold text-white text-lg mb-3">NIRF &amp; NAAC Ready</h4>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            The Reporting Agent auto-compiles audited statistics and verification reports required for national college accreditation review boards.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTITUTIONAL STATS CTA ================= -->
+  <section class="py-20 px-6 md:px-20 border-t border-white/5 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/30 via-slate-950 to-slate-950"></div>
+    <div class="max-w-7xl mx-auto relative z-10 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Empower Your College with AI Agents</h2>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-4xl font-bold text-cyan-400 mb-2">40%+</div>
+          <div class="text-slate-400 text-sm">Placement Increase</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-4xl font-bold text-cyan-400 mb-2">90%</div>
+          <div class="text-slate-400 text-sm">Admin Work Reduction</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-4xl font-bold text-cyan-400 mb-2">15,000+</div>
+          <div class="text-slate-400 text-sm">Candidates Managed</div>
+        </div>
+        <div class="glass-card p-6 rounded-2xl">
+          <div class="text-4xl font-bold text-cyan-400 mb-2">80+</div>
+          <div class="text-slate-400 text-sm">Hiring Partner Companies</div>
+        </div>
+      </div>
+      <div class="mt-12">
+        <a href="signup.html"
+          class="inline-flex items-center gap-3 bg-cyan-400 text-slate-950 px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition shadow-[0_0_40px_rgba(34,211,238,0.25)]">
+          Request Institutional Demo <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  </div> <!-- End #institutions-view -->
+
   <!-- ================= FOOTER ================= -->
   <footer class="border-t border-white/10 bg-[#020402] pt-20 pb-10 relative overflow-hidden z-[100]">
     <div
@@ -1439,108 +2369,81 @@
     </div>
 
     <div class="w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
 
-        <!-- Company Info & Newsletter -->
-        <div class="lg:col-span-2">
+        <!-- Company Info -->
+        <div class="lg:col-span-3">
           <a href="/" class="flex items-center group mb-6 cursor-pointer transition-opacity">
             <img src="logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300"
               alt="W Logo">
             <span class="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
-            AI-powered career intelligence for ambitious professionals and forward-thinking enterprises. Navigate the
-            future of work with confidence.
+            AI-powered Career Intelligence Platform helping students, colleges, and institutions build career readiness, bridge skill gaps, and improve employability.
           </p>
-
-          <div class="mb-6">
-            <h4 class="text-sm font-semibold text-white mb-3">Subscribe to our newsletter</h4>
-            <form class="flex gap-3 items-center" onsubmit="handleNewsletterSubscribe(event, this)">
-              <input type="email" placeholder="Enter your email"
-                class="bg-white/5 border border-white/10 rounded-2xl px-5 h-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary-500/50 focus:bg-white/10 transition-all w-full"
-                required>
-              <button type="submit"
-                class="bg-[#65a30d] hover:bg-[#54870a] text-white rounded-2xl w-12 h-12 flex items-center justify-center transition-all shrink-0 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(101,163,13,0.15)]"
-                aria-label="Subscribe">
-                <i class="fas fa-arrow-right text-base text-white"></i>
-              </button>
-            </form>
-            <p class="text-xs text-slate-500 mt-2">Get the latest career insights and platform updates.</p>
-          </div>
         </div>
 
         <!-- Links Columns -->
-        <div>
+        <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Product</h4>
           <ul class="space-y-3">
-            <li><a href="#features"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Features</a></li>
-            <li><a href="#pricing"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
-            <li><a href="#enterprise"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Enterprise</a></li>
-            <li><a href="#security"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security</a></li>
-            <li><a href="#changelog"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Changelog</a></li>
+            <li><a href="/pricing.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
+            <li><a href="/security-privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
+            <li><a href="/how-it-works.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
           </ul>
         </div>
 
-        <div>
+        <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Company</h4>
           <ul class="space-y-3">
-            <li><a href="#about"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
-            <li><a href="#careers"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Careers</a></li>
-            <li><a href="#blog"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Blog</a></li>
-            <li><a href="#press"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Press</a></li>
-            <li><a href="#partners"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Partners</a></li>
+            <li><a href="/about.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
+            <li><a href="/contact.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="font-semibold text-white mb-6">Resources</h4>
-          <ul class="space-y-3">
-            <li><a href="#community"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Community</a></li>
-            <li><a href="#help"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Help Center</a>
-            </li>
-            <li><a href="#guides"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Guides &
-                Tutorials</a></li>
-            <li><a href="#api" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">API
-                Documentation</a></li>
-            <li><a href="#status"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">System Status</a>
-            </li>
-          </ul>
-        </div>
-
-        <div>
+        <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Legal</h4>
           <ul class="space-y-3">
-            <li><a href="#privacy"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a>
-            </li>
-            <li><a href="#terms"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms of
-                Service</a></li>
-            <li><a href="#cookies"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Cookie Policy</a>
-            </li>
-            <li><a href="#dpa" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Data
-                Processing</a></li>
-            <li><a href="#aup"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Acceptable Use</a>
-            </li>
+            <li><a href="/privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
+            <li><a href="/refund-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
+            <li><a href="/communication-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
           </ul>
         </div>
+              <!-- Newsletter Column -->
+        <div class="lg:col-span-3">
+          <h4 class="font-semibold text-white mb-6">Subscribe to our newsletter</h4>
+          
+          <form id="newsletter-form" class="flex gap-2 max-w-sm mb-4">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              id="newsletter-email"
+              class="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-[20px] placeholder-slate-500 focus:outline-none focus:border-primary-400/50 text-sm transition"
+            />
+            <button
+              type="submit"
+              id="newsletter-btn"
+              class="p-4 bg-[#70ad12] hover:bg-[#5d900f] text-white rounded-[20px] flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+              aria-label="Subscribe"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <p class="text-xs text-slate-400 leading-normal">
+            Get the latest career insights and platform updates.
+          </p>
+
+          <p id="newsletter-success" class="text-xs text-green-400 mt-2 font-medium hidden">Successfully subscribed to our newsletter!</p>
+          <p id="newsletter-error" class="text-xs text-red-400 mt-2 font-medium hidden">Subscription failed. Please try again.</p>
+        </div>
       </div>
+
+      
 
       <!-- Contact Info Row -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8">
@@ -1641,8 +2544,80 @@
     const cursorGlow = document.getElementById('cursor-glow');
     document.addEventListener('mousemove', (e) => { cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px'; });
 
-    /* ================= ORBIT & PARTICLES ================= */
-    const features = [
+    function switchTab(tab) {
+      const studentsView = document.getElementById('students-view');
+      const institutionsView = document.getElementById('institutions-view');
+      const tabStudents = document.getElementById('tab-students');
+      const tabInstitutions = document.getElementById('tab-institutions');
+      const activeIndicator = document.getElementById('active-tab-indicator');
+      
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const heroCtaPrimary = document.getElementById('hero-cta-primary');
+      const heroCtaSecondary = document.getElementById('hero-cta-secondary');
+
+      if (tab === 'students') {
+        studentsView.classList.remove('hidden');
+        institutionsView.classList.add('hidden');
+        
+        tabStudents.classList.add('text-slate-950');
+        tabStudents.classList.remove('text-slate-400', 'hover:text-white');
+        tabInstitutions.classList.remove('text-slate-950');
+        tabInstitutions.classList.add('text-slate-400', 'hover:text-white');
+        
+        activeIndicator.style.left = '3px';
+        activeIndicator.classList.remove('from-cyan-400', 'to-indigo-500');
+        activeIndicator.classList.add('from-primary-300', 'to-emerald-400');
+        
+        if (heroTitle) heroTitle.innerHTML = 'One Platform.<br><span class="gradient-text">Complete Growth.</span>';
+        if (heroSubtitle) heroSubtitle.innerText = 'We have integrated one powerful engine that connects all the basic needs to be a perfect student and professional. Explore the tools that will redefine your journey.';
+        if (heroCtaPrimary) {
+          heroCtaPrimary.innerText = 'Sign Up Now';
+          heroCtaPrimary.href = 'signup.html';
+          heroCtaPrimary.classList.remove('bg-cyan-400', 'shadow-[0_0_40px_rgba(34,211,238,0.25)]');
+          heroCtaPrimary.classList.add('bg-primary-300');
+        }
+        if (heroCtaSecondary) {
+          heroCtaSecondary.innerText = 'Explore Features';
+          heroCtaSecondary.href = '#integrated-ecosystem';
+          heroCtaSecondary.classList.remove('text-cyan-400');
+          heroCtaSecondary.classList.add('text-primary-300');
+        }
+
+        updateOrbitCards('students');
+      } else {
+        studentsView.classList.add('hidden');
+        institutionsView.classList.remove('hidden');
+        
+        tabStudents.classList.remove('text-slate-950');
+        tabStudents.classList.add('text-slate-400', 'hover:text-white');
+        tabInstitutions.classList.add('text-slate-950');
+        tabInstitutions.classList.remove('text-slate-400', 'hover:text-white');
+        
+        activeIndicator.style.left = '152px';
+        activeIndicator.classList.remove('from-primary-300', 'to-emerald-400');
+        activeIndicator.classList.add('from-cyan-400', 'to-indigo-500');
+        
+        if (heroTitle) heroTitle.innerHTML = 'One Platform.<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Career Intelligence.</span>';
+        if (heroSubtitle) heroSubtitle.innerText = 'Empower your institution with an AI-native platform powered by intelligent, autonomous agents. Automate operations, monitor readiness, and scale student success.';
+        if (heroCtaPrimary) {
+          heroCtaPrimary.innerText = 'Request Demo';
+          heroCtaPrimary.href = 'signup.html';
+          heroCtaPrimary.classList.remove('bg-primary-300');
+          heroCtaPrimary.classList.add('bg-cyan-400', 'shadow-[0_0_40px_rgba(34,211,238,0.25)]');
+        }
+        if (heroCtaSecondary) {
+          heroCtaSecondary.innerText = 'Explore Solutions';
+          heroCtaSecondary.href = '#institutional-overview';
+          heroCtaSecondary.classList.remove('text-primary-300');
+          heroCtaSecondary.classList.add('text-cyan-400');
+        }
+
+        updateOrbitCards('institutions');
+      }
+    }
+
+    const studentFeatures = [
       { name: "ATS Resumes", color: "#60a5fa" },
       { name: "Smart Calendar", color: "#a78bfa" },
       { name: "Unlimited Resources", color: "#f472b6" },
@@ -1651,6 +2626,30 @@
       { name: "AI Powered Tutor", color: "#f87171" },
       { name: "Career Path Planner", color: "#818cf8" }
     ];
+
+    const institutionFeatures = [
+      { name: "Career Intelligence Agent", color: "#06b6d4" },
+      { name: "Student Success Agent", color: "#3b82f6" },
+      { name: "Performance Analysis Agent", color: "#8b5cf6" },
+      { name: "Placement Readiness Agent", color: "#10b981" },
+      { name: "Communication Agent", color: "#f59e0b" },
+      { name: "Reporting Agent", color: "#ec4899" },
+      { name: "Intervention Agent", color: "#ef4444" }
+    ];
+
+    function updateOrbitCards(tab) {
+      const activeFeatures = tab === 'institutions' ? institutionFeatures : studentFeatures;
+      const extendedActive = [...activeFeatures, ...activeFeatures];
+      cards.forEach((card, i) => {
+        const f = extendedActive[i];
+        if (card.el && f) {
+          card.el.innerHTML = `<div class="dot" style="background:${f.color};color:${f.color}"></div><span class="font-bold text-white">${f.name}</span>`;
+        }
+      });
+    }
+
+    /* ================= ORBIT & PARTICLES ================= */
+    const features = studentFeatures;
 
     const extended = [...features, ...features];
     const wrapper = document.getElementById("cards-wrapper");
@@ -1811,6 +2810,51 @@
     if (menuBackdrop) menuBackdrop.addEventListener('click', closeMenu);
   </script>
 
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
 </body>
 
 </html>

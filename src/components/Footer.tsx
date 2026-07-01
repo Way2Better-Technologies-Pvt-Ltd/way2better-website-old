@@ -4,60 +4,60 @@ import { Mail, MapPin, Phone, ArrowRight } from 'lucide-react';
 export function Footer() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
-  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+    ? 'http://localhost:5500/api' 
+    : '/api';
+
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email) return;
 
-    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-    const subscriberInfo = {
-      email: email,
-      subscribedAt: new Date().toISOString(),
-      pageUrl: window.location.href,
-      userAgent: navigator.userAgent,
-      language: navigator.language,
-      screenResolution: `${window.screen.width}x${window.screen.height}`,
-      referrer: document.referrer || 'direct',
-      currentUser: currentUser,
-    };
+    setStatus('loading');
+    setErrorMessage('');
 
-    const existing = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
-    existing.push(subscriberInfo);
-    localStorage.setItem('newsletterSubscribers', JSON.stringify(existing));
+    try {
+      const response = await fetch(`${API_BASE}/subscribe`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
 
-    console.log('Newsletter subscription successful. Captured info:', subscriberInfo);
-    setIsSubscribed(true);
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatus('success');
+        setEmail('');
+      } else {
+        setStatus('error');
+        setErrorMessage(data.message || 'Subscription failed. Please try again.');
+      }
+    } catch (err: any) {
+      console.error('Subscription error:', err);
+      setStatus('error');
+      setErrorMessage('Network error. Please try again.');
+    }
   };
 
   const links = {
     product: [
-      { label: 'Features', href: '#features' },
-      { label: 'Pricing', href: '#pricing' },
-      { label: 'Enterprise', href: '#enterprise' },
-      { label: 'Security', href: '#security' },
-      { label: 'Changelog', href: '#changelog' },
+      { label: 'Pricing', href: '/pricing.html' },
+      { label: 'Security & Privacy', href: '/security-privacy.html' },
+      { label: 'How It Works', href: '/how-it-works.html' },
     ],
     company: [
-      { label: 'About Us', href: '#about' },
-      { label: 'Careers', href: '#careers' },
-      { label: 'Blog', href: '#blog' },
-      { label: 'Press', href: '#press' },
-      { label: 'Partners', href: '#partners' },
-    ],
-    resources: [
-      { label: 'Community', href: '#community' },
-      { label: 'Help Center', href: '#help' },
-      { label: 'Guides & Tutorials', href: '#guides' },
-      { label: 'API Documentation', href: '#api' },
-      { label: 'System Status', href: '#status' },
+      { label: 'About Us', href: '/about.html' },
+      { label: 'Contact Us', href: '/contact.html' },
     ],
     legal: [
-      { label: 'Privacy Policy', href: '#privacy' },
-      { label: 'Terms of Service', href: '#terms' },
-      { label: 'Cookie Policy', href: '#cookies' },
-      { label: 'Data Processing', href: '#dpa' },
-      { label: 'Acceptable Use', href: '#aup' },
+      { label: 'Privacy Policy', href: '/privacy.html' },
+      { label: 'Terms of Service', href: '/terms.html' },
+      { label: 'Refund Policy', href: '/refund-policy.html' },
+      { label: 'Communication Policy', href: '/communication-policy.html' },
     ],
   };
 
@@ -66,10 +66,10 @@ export function Footer() {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-primary-900/10 via-transparent to-transparent pointer-events-none" />
 
       <div className="w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
 
-          {/* Company Info & Newsletter */}
-          <div className="lg:col-span-2">
+          {/* Company Info */}
+          <div className="lg:col-span-3">
             <a href="/" className="flex items-center group mb-6 cursor-pointer transition-opacity">
               <img
                 src="/logo.png"
@@ -79,43 +79,12 @@ export function Footer() {
               <span className="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
             </a>
             <p className="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
-              AI-powered career intelligence for ambitious professionals and forward-thinking enterprises. Navigate the future of work with confidence.
+              AI-powered Career Intelligence Platform helping students, colleges, and institutions build career readiness, bridge skill gaps, and improve employability.
             </p>
-
-            <div className="mb-6">
-              <h4 className="text-sm font-semibold text-white mb-3">Subscribe to our newsletter</h4>
-              {isSubscribed ? (
-                <div className="bg-primary-950/30 border border-primary-500/30 rounded-2xl p-4 text-center">
-                  <p className="text-sm font-medium text-primary-400 flex items-center justify-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-primary-400 animate-ping" />
-                    Thank you! You are subscribed.
-                  </p>
-                </div>
-              ) : (
-                <form className="flex gap-3 items-center" onSubmit={handleSubscribe}>
-                  <input
-                    type="email"
-                    placeholder="Enter your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="bg-white/5 border border-white/10 rounded-2xl px-5 h-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary-500/50 focus:bg-white/10 transition-all w-full"
-                    required
-                  />
-                  <button
-                    type="submit"
-                    className="bg-[#65a30d] hover:bg-[#54870a] text-white rounded-2xl w-12 h-12 flex items-center justify-center transition-all shrink-0 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(101,163,13,0.15)]"
-                    aria-label="Subscribe"
-                  >
-                    <ArrowRight className="w-5 h-5 text-white" />
-                  </button>
-                </form>
-              )}
-              <p className="text-xs text-slate-500 mt-2">Get the latest career insights and platform updates.</p>
-            </div>
           </div>
 
           {/* Links Columns */}
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-semibold text-white mb-6">Product</h4>
             <ul className="space-y-3">
               {links.product.map((link) => (
@@ -128,7 +97,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-semibold text-white mb-6">Company</h4>
             <ul className="space-y-3">
               {links.company.map((link) => (
@@ -141,20 +110,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-semibold text-white mb-6">Resources</h4>
-            <ul className="space-y-3">
-              {links.resources.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href} className="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
+          <div className="lg:col-span-2">
             <h4 className="font-semibold text-white mb-6">Legal</h4>
             <ul className="space-y-3">
               {links.legal.map((link) => (
@@ -165,6 +121,41 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Newsletter Column */}
+          <div className="lg:col-span-3">
+            <h4 className="font-semibold text-white mb-6">Subscribe to our newsletter</h4>
+            
+            <form onSubmit={handleSubscribe} className="flex gap-2 max-w-sm mb-4">
+              <input
+                type="email"
+                required
+                placeholder="Enter your email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-[20px] placeholder-slate-500 focus:outline-none focus:border-primary-400/50 text-sm transition"
+              />
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="p-4 bg-[#70ad12] hover:bg-[#5d900f] text-white rounded-[20px] flex items-center justify-center transition disabled:opacity-50 flex-shrink-0 cursor-pointer"
+                aria-label="Subscribe"
+              >
+                <ArrowRight className="w-5 h-5" />
+              </button>
+            </form>
+            
+            <p className="text-xs text-slate-400 leading-normal">
+              Get the latest career insights and platform updates.
+            </p>
+
+            {status === 'success' && (
+              <p className="text-xs text-green-400 mt-2 font-medium">Successfully subscribed to our newsletter!</p>
+            )}
+            {status === 'error' && (
+              <p className="text-xs text-red-400 mt-2 font-medium">{errorMessage}</p>
+            )}
           </div>
         </div>
 

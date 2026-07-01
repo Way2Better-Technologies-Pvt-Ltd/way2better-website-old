@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Way2Better</title>
+  <meta name="description" content="Get in touch with Way2Better Technologies Pvt Ltd. Support email, corporate address, business hours, and inquiry form.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#bef264">
+  <script src="/assets/js/pwa-manager.js" defer></script>
+  <script src="/assets/js/config.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 300: '#bef264', 400: '#a3e635' },
+            slate: { 900: '#0B100C', 950: '#050805' }
+          },
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      background-color: #050805;
+      color: #e5e7eb;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #ffffff;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    .text-gradient-premium {
+      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar.scrolled {
+      background: rgba(5, 8, 5, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 8px 24px;
+      top: 10px;
+    }
+    .navbar nav a {
+      transition: all 0.3s ease;
+    }
+    .navbar nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(190, 242, 100, 0.3);
+    }
+    .nav-btn-white {
+      background: #ffffff;
+      color: #050805;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .nav-btn-white:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 24px;
+    }
+    .cursor-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, .06) 0%, rgba(16, 185, 129, .02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -9999px;
+      left: -9999px;
+      will-change: left, top;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+
+<body class="dark bg-[#050805]">
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <a href="/" class="flex items-center group">
+      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
+      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+      <a href="/" class="group relative py-1 hover:text-white">Home</a>
+      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
+      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    </div>
+  </header>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 grid-bg opacity-35 pointer-events-none z-0"></div>
+  <div class="fixed top-[15%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary-300/5 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[15%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-950/20 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- CONTENT -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-36 pb-24">
+    <div class="text-center mb-20">
+      <span class="inline-flex items-center gap-1.5 mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span>
+        Get In Touch
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
+        Contact <span class="text-gradient-premium">Us</span>
+      </h1>
+      <p class="text-slate-400 text-sm max-w-xl mx-auto font-light leading-relaxed">
+        Have questions about our institutional career programs or subscription plans? Our team is here to assist.
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-12 gap-12 items-start">
+      <!-- Contact Info Section -->
+      <div class="md:col-span-5 space-y-6">
+        <div class="glass-card-premium p-8 space-y-8 shadow-xl">
+          <h2 class="text-xl font-bold text-white mb-4 border-b border-white/5 pb-3">Company Details</h2>
+          
+          <div class="space-y-6 text-slate-300 text-sm font-light">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0 shadow-[0_0_15px_rgba(190,242,100,0.1)]">
+                <i class="fas fa-building text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase text-slate-500 tracking-wider">Legal Entity</h4>
+                <p class="mt-1 text-slate-300">Way2Better Technologies Pvt Ltd</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0 shadow-[0_0_15px_rgba(190,242,100,0.1)]">
+                <i class="fas fa-map-marker-alt text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase text-slate-500 tracking-wider">Registered Office</h4>
+                <p class="mt-1 text-slate-300">
+                  116, 4th Floor, Kasi Arcade,<br>
+                  Thiyagaraya Nagar, Chennai,<br>
+                  Tamilnadu, India-600017
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0 shadow-[0_0_15px_rgba(190,242,100,0.1)]">
+                <i class="fas fa-envelope text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase text-slate-500 tracking-wider">Email Addresses</h4>
+                <p class="mt-1 text-slate-300">
+                  Support: <a href="mailto:info@way2better.com" class="text-primary-300 hover:underline transition">info@way2better.com</a><br>
+                  Business: <a href="mailto:business@way2better.com" class="text-primary-300 hover:underline transition">business@way2better.com</a>
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0 shadow-[0_0_15px_rgba(190,242,100,0.1)]">
+                <i class="fas fa-clock text-sm"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-white text-xs uppercase text-slate-500 tracking-wider">Business Hours</h4>
+                <p class="mt-1 text-slate-300">Monday - Friday: 9:00 AM - 6:00 PM IST<br>Saturday - Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form Section -->
+      <div class="md:col-span-7">
+        <div class="glass-card-premium p-8 shadow-xl">
+          <h2 class="text-xl font-bold text-white mb-6 border-b border-white/5 pb-3">Send a Message</h2>
+          
+          <form id="contact-form" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="first_name" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">First Name</label>
+                <input type="text" id="first_name" required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 focus:bg-white/10 transition-all w-full">
+              </div>
+              <div>
+                <label for="last_name" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">Last Name</label>
+                <input type="text" id="last_name" class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 focus:bg-white/10 transition-all w-full">
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">Email Address</label>
+              <input type="email" id="email" required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 focus:bg-white/10 transition-all w-full">
+            </div>
+
+            <div>
+              <label for="phone" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">Phone Number</label>
+              <input type="tel" id="phone" class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 focus:bg-white/10 transition-all w-full">
+            </div>
+
+            <div>
+              <label for="message" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">Inquiry / Message</label>
+              <textarea id="message" rows="4" required class="bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 focus:bg-white/10 transition-all w-full resize-none"></textarea>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <input type="checkbox" id="consent" required class="mt-1 accent-primary-300">
+              <label for="consent" class="text-xs text-slate-400 font-light">
+                I agree to the <a href="/privacy.html" class="text-primary-300 hover:underline transition">Privacy Policy</a> and consent to being contacted by Way2Better via email.
+              </label>
+            </div>
+
+            <button type="submit" id="submit-btn" class="w-full bg-[#65a30d] hover:bg-[#54870a] text-white rounded-xl py-3 text-sm font-bold transition-all shadow-[0_0_20px_rgba(101,163,13,0.15)] hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2">
+              <span>Send Enquiry</span> <i class="fas fa-paper-plane text-xs"></i>
+            </button>
+          </form>
+
+          <div id="form-response" class="hidden mt-6 p-4 rounded-xl text-center text-sm font-medium"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
+    <div class="w-full max-w-6xl mx-auto px-6 text-center">
+      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="/about.html" class="hover:text-primary-300">About Us</a>
+        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
+        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
+        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
+        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Form submission logic
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const responseBox = document.getElementById('form-response');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner animate-spin"></i>';
+      responseBox.className = 'hidden';
+
+      const payload = {
+        first_name: document.getElementById('first_name').value,
+        last_name: document.getElementById('last_name').value,
+        email: document.getElementById('email').value,
+        phone: document.getElementById('phone').value,
+        message: document.getElementById('message').value
+      };
+
+      try {
+        // Backend API base URL discovery
+        const backendUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+          ? 'http://localhost:5500/api/contact' 
+          : '/api/contact';
+
+        const response = await fetch(backendUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          responseBox.innerText = data.message || 'Thank you for your enquiry. We will contact you soon!';
+          responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-emerald-950/30 border border-emerald-500/30 text-emerald-400';
+          form.reset();
+        } else {
+          responseBox.innerText = data.errors ? data.errors.map(e => e.message).join(', ') : (data.message || 'An error occurred.');
+          responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-red-950/30 border border-red-500/30 text-red-400';
+        }
+      } catch (err) {
+        responseBox.innerText = 'Failed to connect to the email server. Please check your network and try again.';
+        responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-red-950/30 border border-red-500/30 text-red-400';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Send Enquiry <i class="fas fa-paper-plane text-xs"></i>';
+      }
+    });
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -52,7 +52,7 @@ export function HowItWorks() {
           return (
             <div
               key={index}
-              className="group relative p-8 rounded-3xl bg-slate-900 border border-white/5/5 border border-white/10 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.5)] hover:bg-slate-900 border border-white/5/10 hover:border-primary-300/30 hover:shadow-[0_0_30px_rgba(190,242,100,0.15)] hover:-translate-y-1 transition-all duration-300 animate-slide-up-scroll"
+              className="group relative p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/5/5 border border-white/10 shadow-[0_4px_24px_-8px_rgba(0,0,0,0.5)] hover:bg-slate-900 border border-white/5/10 hover:border-primary-300/30 hover:shadow-[0_0_30px_rgba(190,242,100,0.15)] hover:-translate-y-1 transition-all duration-300 animate-slide-up-scroll"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="absolute inset-0 rounded-3xl pointer-events-none opacity-0 group-hover:opacity-40 transition-opacity"

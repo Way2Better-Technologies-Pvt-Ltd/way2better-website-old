@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Way2Better Technologies Pvt Ltd</title>
+  <meta name="description" content="Learn how Way2Better collects, uses, stores, and protects your personal information, career data, and account details while using our AI-powered career intelligence platform.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#bef264">
+  <script src="/assets/js/pwa-manager.js" defer></script>
+  <script src="/assets/js/config.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 300: '#bef264', 400: '#a3e635' },
+            slate: { 900: '#0B100C', 950: '#050805' }
+          },
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      background-color: #050805;
+      color: #e5e7eb;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #ffffff;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    .text-gradient-premium {
+      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar.scrolled {
+      background: rgba(5, 8, 5, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 8px 24px;
+      top: 10px;
+    }
+    .navbar nav a {
+      transition: all 0.3s ease;
+    }
+    .navbar nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(190, 242, 100, 0.3);
+    }
+    .nav-btn-white {
+      background: #ffffff;
+      color: #050805;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .nav-btn-white:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 24px;
+    }
+    .cursor-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, .06) 0%, rgba(16, 185, 129, .02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -9999px;
+      left: -9999px;
+      will-change: left, top;
+    }
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+
+<body class="dark bg-[#050805]">
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-400 via-primary-300 to-blue-500 z-50 transition-all duration-100 animate-pulse" style="width: 0%;"></div>
+
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <a href="/" class="flex items-center group">
+      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
+      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+      <a href="/" class="group relative py-1 hover:text-white">Home</a>
+      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
+      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    </div>
+  </header>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 grid-bg opacity-35 pointer-events-none z-0"></div>
+  <div class="fixed top-[15%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary-300/5 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[15%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-950/20 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- CONTENT -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-36 pb-24">
+    <div class="text-center mb-12">
+      <span class="inline-flex items-center gap-1.5 mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span>
+        Compliance & Legal
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
+        Privacy <span class="text-gradient-premium">Policy</span>
+      </h1>
+      
+      <!-- Metadata Badges -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-calendar-alt text-primary-300"></i>
+          Last Updated: June 25, 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-clock text-primary-300"></i>
+          Estimated Reading Time: 6 Minutes
+        </span>
+      </div>
+    </div>
+
+    <!-- At a Glance Summary Card -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div class="glass-card-premium p-6 md:p-8 border border-primary-300/10 hover:border-primary-300/20 transition-all duration-300 relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-primary-300/5 blur-3xl"></div>
+        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fas fa-bolt text-primary-300"></i> Privacy at a Glance
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-light text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>We never sell or trade your personal data.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>We collect data only to deliver and improve services.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>You can delete your account and erase data anytime.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>All passwords are encrypted with bcrypt hashing.</span>
+          </div>
+          <div class="flex items-center gap-2.5 md:col-span-2">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Billing and transactions are processed securely via PCI-DSS compliant providers.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Sticky Navigation Outline -->
+      <aside class="sticky top-32 lg:col-span-3 hidden lg:block space-y-4">
+        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Sections</h4>
+        <nav class="flex flex-col space-y-3 text-sm font-medium border-l border-white/5 pl-4">
+          <a href="#section-1" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">1. Introduction</a>
+          <a href="#section-2" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">2. Info We Collect</a>
+          <a href="#section-3" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">3. How We Use Info</a>
+          <a href="#section-4" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">4. Data Sharing & Disclosure</a>
+          <a href="#section-5" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">5. Storage & Retention</a>
+          <a href="#section-6" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">6. Security Measures</a>
+          <a href="#section-7" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">7. Email Practices</a>
+          <a href="#section-8" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">8. Integrations</a>
+          <a href="#section-9" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">9. Cookies & Tracking</a>
+          <a href="#section-10" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">10. Children's Privacy</a>
+          <a href="#section-11" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">11. International Users</a>
+          <a href="#section-12" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">12. Your Rights</a>
+          <a href="#section-13" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">13. Policy Updates</a>
+          <a href="#section-14" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">14. Contact Us</a>
+        </nav>
+      </aside>
+
+      <!-- Main Text Block -->
+      <div class="lg:col-span-9 glass-card-premium p-8 md:p-12 space-y-12 text-slate-300 leading-relaxed font-light shadow-xl">
+        
+        <section id="section-1" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">1. Introduction</h2>
+          <p>
+            Way2Better Technologies Pvt Ltd ("Way2Better", "we", "our", or "us") operates the website 
+            <a href="https://way2better.com" class="text-primary-300 hover:underline transition">way2better.com</a> and its related SaaS products and subdomains. 
+            We are committed to protecting your privacy and ensuring your personal information is handled in a secure and responsible manner. 
+            This Privacy Policy explains how we collect, store, protect, and use your data when you interact with our platform.
+          </p>
+        </section>
+
+        <section id="section-2" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">2. Information We Collect</h2>
+          <p class="mb-4">We collect personal information that you provide to us directly or that we gather automatically when you use our platform, including:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Registration Details:</strong> Name, Email address, Contact number, and Password.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Educational Background:</strong> College/Institution name, Degree, Department, Year of graduation, and Designation (for college/faculty administrators).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Career Intelligence Assets:</strong> Uploaded resumes, career assessments, competency scores, skills, certifications, and portfolio details.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Communication Logs:</strong> Feedback submissions, support inquiries, AI conversation history, and logs of transactional/informational notifications.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Usage Data:</strong> IP address, browser type, device details, operating system, and browsing activities via cookies.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-3" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">3. How We Use Your Information</h2>
+          <p class="mb-4">We use the collected information for various business and service purposes, including to:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-cog text-[10px] text-primary-300"></i></span>
+              <span>Create, maintain, and verify your account and collegiate credentials.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-brain text-[10px] text-primary-300"></i></span>
+              <span>Personalize learning paths, calculate career readiness scores, and identify specific skill gaps via AI.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-bell text-[10px] text-primary-300"></i></span>
+              <span>Send transactional OTPs, updates, placement alerts, and direct referral opportunities.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-chart-simple text-[10px] text-primary-300"></i></span>
+              <span>Analyze aggregate usage patterns to optimize platform performance and refine user experience.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-shield text-[10px] text-primary-300"></i></span>
+              <span>Detect fraud, prevent unauthorized platform usage, and comply with standard legal or regulatory mandates.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-4" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">4. Data Sharing and Disclosure</h2>
+          <p class="mb-4">We do not sell, rent, or trade your personal data. We share your information only under the following conditions:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-user-tie text-[10px] text-primary-300"></i></span>
+              <span><strong>With Recruiter Partners:</strong> Sharing your academic profile, assessment scores, and resume details with potential employers only after you explicitly apply or request matching opportunities.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-school text-[10px] text-primary-300"></i></span>
+              <span><strong>With Academic Institutions:</strong> Sharing student assessment progression and readiness reports with verified administrators and placement cell coordinators of your respective college.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-handshake text-[10px] text-primary-300"></i></span>
+              <span><strong>With Trust Providers:</strong> Exchanging data with secure infrastructure service providers (e.g. cloud host, payment gateway) solely to operate platforms.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-gavel text-[10px] text-primary-300"></i></span>
+              <span><strong>Legal Mandates:</strong> To comply with applicable laws, government audits, court requests, or to safeguard safety, rights, and prevent legal liabilities.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-5" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">5. Data Retention & Storage</h2>
+          <p>
+            Your personal data is securely stored within our databases. We host our database systems on secure cloud infrastructure with industry-standard physical, electronic, and administrative security controls. We retain your personal information only as long as necessary to provide services to you or comply with statutory retention limits. Passwords and access credentials are hash-encrypted using bcrypt.
+          </p>
+        </section>
+
+        <section id="section-6" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">6. Security Measures</h2>
+          <p class="mb-4">We protect your information using enterprise-grade safeguards, including:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-lock text-[10px] text-primary-300"></i></span>
+              <span><strong>Transit Protection:</strong> Force-routing all data traffic over encrypted HTTPS connections (TLS 1.3).</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-key text-[10px] text-primary-300"></i></span>
+              <span><strong>Credential Protection:</strong> Cryptographic password hashing using bcrypt.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-user-lock text-[10px] text-primary-300"></i></span>
+              <span><strong>Access Control:</strong> Strict role-based access controls (RBAC) ensuring only authorized support and admin personnel can access backend panels.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-shield-virus text-[10px] text-primary-300"></i></span>
+              <span><strong>Infrastructure Auditing:</strong> Regular system monitoring, firewall protections, and multi-tenant database isolation.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-7" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">7. Email Communication Practices & Consent</h2>
+          <p class="mb-4">
+            By creating an account, you consent to receive email communications from Way2Better. We send only necessary service communications and allow users to manage marketing communication preferences:
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-envelope-open text-[10px] text-primary-300"></i></span>
+              <span><strong>Consent Verification:</strong> Account creation requires double opt-in validation through a One-Time Password (OTP) verification email.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-shield-halved text-[10px] text-primary-300"></i></span>
+              <span><strong>Communication Policy:</strong> We separate outgoing communications into strictly Transactional and Informational emails. Transactional emails (e.g., OTP, Verification, Password Reset, Billing Receipts) cannot be disabled.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-sliders text-[10px] text-primary-300"></i></span>
+              <span><strong>Preferences Center:</strong> You can manage notifications and disable informational communications (e.g., newsletters, alerts) at any time under your <strong>Dashboard Settings -> Notifications</strong> page.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-8" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">8. Third-Party Integrations</h2>
+          <p class="mb-4">
+            We share information with trusted third-party service providers only to perform critical infrastructure operations:
+          </p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-cloud text-[10px] text-primary-300"></i></span>
+              <span><strong>Secure Cloud Hosting & Infrastructure:</strong> Used for secure cloud hosting, asset storage, and transaction logs.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-credit-card text-[10px] text-primary-300"></i></span>
+              <span><strong>Razorpay:</strong> Used as our payment processor to securely handle subscription and transaction billing.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-globe text-[10px] text-primary-300"></i></span>
+              <span><strong>Google Fonts / CDN Services:</strong> Used to render web assets and icons efficiently.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-9" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">9. Cookies & Tracking</h2>
+          <p>
+            We use cookies to analyze web traffic, remember user login states, save custom user preferences, and compile performance metrics. Cookies fall into categories like **essential sessions**, **preference caching**, and **performance analytics**. You can configure your browser to reject cookies; however, doing so may disable some platform features like secure login sessions.
+          </p>
+        </section>
+
+        <section id="section-10" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">10. Children's Privacy</h2>
+          <p>
+            Way2Better is designed for higher-education students and institutions. We do not knowingly collect personal information from children under the age of 13 (or under 18 without appropriate parental or institutional coordinator consent). If we learn that a minor's information was collected without validation, we will purge those records within 24 hours.
+          </p>
+        </section>
+
+        <section id="section-11" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">11. International Users</h2>
+          <p>
+            If you access our services from outside India, your information may be transferred to and processed in India in accordance with this policy. By registering and utilizing the platform, you acknowledge and consent to this cross-border data transfer.
+          </p>
+        </section>
+
+        <section id="section-12" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">12. Your Rights & Account Deletion</h2>
+          <p>
+            You have the right to access, correct, or delete your personal information. If you wish to delete your account or wipe your history, 
+            you may initiate an account deletion request by navigating to your Dashboard Settings or contacting our Data Privacy Officer at 
+            <a href="mailto:privacy@way2better.com" class="text-primary-300 hover:underline transition">privacy@way2better.com</a>. Upon receipt, all stored personal details 
+            will be permanently deleted or anonymized within 30 days.
+          </p>
+        </section>
+
+        <section id="section-13" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">13. Policy Updates</h2>
+          <p>
+            We may modify this Privacy Policy to reflect changing regulatory requirements or feature additions. We will publish updates on this page and revise the "Last Updated" date. For substantial policy changes, we will notify registered users via email alerts.
+          </p>
+        </section>
+
+        <section id="section-14" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">14. Contact Information & Grievances</h2>
+          <p>
+            If you have questions regarding this Privacy Policy, or want to raise complaints to our Grievance Officer, contact us:
+            <br><strong class="text-white">Way2Better Technologies Pvt Ltd</strong>
+            <br>Address: 116, 4th Floor, Kasi Arcade, Thiyagaraya Nagar, Chennai, Tamilnadu, India-600017
+            <br>Business Hours: Monday - Friday, 9:00 AM - 6:00 PM IST
+            <br>Support Contact: <a href="mailto:info@way2better.com" class="text-primary-300 hover:underline transition">info@way2better.com</a>
+            <br>Data Protection Officer: <a href="mailto:privacy@way2better.com" class="text-primary-300 hover:underline transition">privacy@way2better.com</a>
+            <br>Response SLA: All privacy requests are responded to within 7 business days.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-slate-900/80 border border-white/10 hover:border-primary-300/30 text-slate-400 hover:text-primary-300 flex items-center justify-center shadow-lg backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
+    <div class="w-full max-w-6xl mx-auto px-6 text-center">
+      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="/about.html" class="hover:text-primary-300">About Us</a>
+        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
+        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
+        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
+        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor glow follow logic
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+      
+      // Back to Top Button visibility
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (winScroll > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.remove('opacity-100');
+      }
+    });
+
+    // Back to Top click
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // IntersectionObserver to highlight current active section in sidebar
+    const sections = document.querySelectorAll('section[id^="section-"]');
+    const navLinks = document.querySelectorAll('aside nav a');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.className = 'text-primary-300 hover:text-primary-400 transition pl-1 border-l-2 border-primary-300';
+            } else {
+              link.className = 'text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent';
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

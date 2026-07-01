@@ -1,9 +1,8 @@
 import { useState, useEffect } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Bot, CalendarDays, LineChart, Target, Briefcase, FileText } from 'lucide-react';
+import { Bot, CalendarDays, LineChart, Target, Briefcase, FileText } from 'lucide-react';
 import { GradientBackground } from './GradientBackground';
 import { ParticleBackground } from './ParticleBackground';
-import { CONFIG } from '../config/urls';
 
 export function Hero() {
   const { scrollY } = useScroll();
@@ -79,8 +78,8 @@ export function Hero() {
           transition={{ delay: 0.2, duration: 0.8 }}
           className="font-bold leading-[1.05] tracking-tight mb-6 drop-shadow-2xl flex flex-col items-center gap-1"
         >
-          <span className="text-4xl md:text-[3.2rem] text-white">AI-Powered</span>
-          <span className="text-5xl md:text-[5.2rem] bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">Career Intelligence Platform</span>
+          <span className="text-3xl sm:text-4xl md:text-[3.2rem] text-white">AI-Powered</span>
+          <span className="text-3xl sm:text-5xl md:text-[5.2rem] bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent">Career Intelligence Platform</span>
         </motion.h1>
 
         <motion.p
@@ -99,16 +98,11 @@ export function Hero() {
           transition={{ delay: 0.6, duration: 0.8 }}
           className="flex flex-col sm:flex-row items-center gap-4"
         >
-          <div className="relative p-[1.5px] rounded-full overflow-hidden group/btn">
-            {/* Animated Glow Border */}
-            <div className="absolute inset-[-200%] animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_0deg_at_50%_50%,transparent_0%,#BEF264_25%,transparent_50%,#BEF264_75%,transparent_100%)] opacity-30 group-hover/btn:opacity-100 group-hover/btn:animate-[spin_2s_linear_infinite] transition-all" />
-
-            <a href={CONFIG.REGISTER_URL} className="group relative z-10 flex items-center gap-3 bg-white text-slate-950 pl-4 pr-2 py-1.5 rounded-full font-bold hover:bg-slate-50 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-              Start Your Journey
-              <div className="bg-primary-300 text-slate-950 p-2 rounded-full group-hover:bg-primary-400 transition-colors">
-                <ArrowRight className="w-4 h-4 animate-bounce-x" />
-              </div>
-            </a>
+          <div className="group relative z-10 flex items-center gap-3 bg-white/10 text-primary-300 border border-white/10 px-6 py-3 rounded-full font-bold select-none shadow-[0_0_20px_rgba(255,255,255,0.02)]">
+            Platform Under Final Testing
+            <div className="bg-primary-500/20 text-primary-300 p-1.5 rounded-full text-xs px-3 font-bold">
+              Launching Soon
+            </div>
           </div>
         </motion.div>
 

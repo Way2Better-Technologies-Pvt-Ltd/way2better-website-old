@@ -49,7 +49,7 @@ export function Problem() {
         <div className="w-full grid md:grid-cols-2 gap-0 rounded-3xl overflow-hidden shadow-xl bg-[#E6EFEA]">
           
           {/* Left Dark Image Side (The Reality Example) */}
-          <div className="relative bg-[#050805] p-8 md:p-12 min-h-[400px] md:min-h-[500px] flex flex-col items-center justify-center overflow-hidden">
+          <div className="relative bg-[#050805] p-4 sm:p-8 md:p-12 min-h-[400px] md:min-h-[500px] flex flex-col items-center justify-center overflow-hidden">
             {/* Background Gradients */}
             <div className="absolute inset-0 z-0 flex items-center justify-center">
               <div className="absolute -left-[30%] w-[120%] h-[150%] bg-emerald-900/30 rounded-[100%] blur-xl opacity-40 mix-blend-screen" />
@@ -103,7 +103,7 @@ export function Problem() {
           </div>
 
           {/* Right Content Side */}
-          <div className="p-10 md:p-14 flex flex-col justify-center">
+          <div className="p-6 sm:p-10 md:p-14 flex flex-col justify-center">
             <h3 className="text-3xl font-bold text-[#0A1A14] mb-10 tracking-tight">Today's Challenges</h3>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-8">
@@ -116,10 +116,10 @@ export function Problem() {
             </div>
 
             <div className="mt-12">
-              <button className="bg-[#16382D] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#0A1A14] transition-colors flex items-center gap-2">
+              <a href="/products.html" className="bg-[#16382D] text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-[#0A1A14] transition-colors inline-flex items-center gap-2">
                 See Our AI Agents
                 <ChevronRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
           </div>
 

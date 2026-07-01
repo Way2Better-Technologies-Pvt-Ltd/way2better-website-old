@@ -52,7 +52,7 @@ export function Trust() {
   }, [isVisible]);
 
   return (
-    <section ref={sectionRef} id="trust" className="py-24 px-6 md:px-20 relative overflow-hidden bg-[#F4F9F6]">
+    <section ref={sectionRef} id="trust" className="py-24 px-4 sm:px-6 md:px-20 relative overflow-hidden bg-[#F4F9F6]">
       <div className="max-w-7xl mx-auto text-center relative z-10">
         <div className="inline-flex items-center mb-16 px-6 py-2 rounded-full bg-white border border-[#16382D]/20 text-[#16382D] font-bold text-xs uppercase tracking-widest shadow-sm">
           Trusted by Early Adopters
@@ -60,7 +60,7 @@ export function Trust() {
         
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 mb-20">
           {stats.map((stat, i) => (
-            <div key={i} className="group bg-white backdrop-blur-md border border-[#16382D]/10 rounded-[32px] p-8 hover:bg-[#E6EFEA] hover:border-primary-500/30 hover:-translate-y-2 transition-all duration-500 shadow-sm overflow-hidden">
+            <div key={i} className="group bg-white backdrop-blur-md border border-[#16382D]/10 rounded-[32px] p-4 sm:p-8 hover:bg-[#E6EFEA] hover:border-primary-500/30 hover:-translate-y-2 transition-all duration-500 shadow-sm overflow-hidden">
               <div className="text-xl sm:text-2xl md:text-3xl font-black text-[#0A1A14] mb-3 break-words group-hover:text-primary-600 transition-colors">
                 {counts[i].toLocaleString()}{stat.target >= 1 ? '+' : ''}
               </div>

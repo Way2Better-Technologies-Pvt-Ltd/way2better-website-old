@@ -36,7 +36,7 @@ export function Outcomes() {
         {outcomes.map((outcome, index) => (
           <div
             key={index}
-            className="group relative p-8 rounded-3xl bg-slate-900 border border-white/5 border border-white/10 shadow-sm hover:shadow-[0_10px_40px_rgba(190,242,100,0.2)] hover:border-primary-400/30 transition-all duration-300 animate-slide-up-scroll hover:-translate-y-1"
+            className="group relative p-6 sm:p-8 rounded-3xl bg-slate-900 border border-white/5 border border-white/10 shadow-sm hover:shadow-[0_10px_40px_rgba(190,242,100,0.2)] hover:border-primary-400/30 transition-all duration-300 animate-slide-up-scroll hover:-translate-y-1"
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="mb-6 inline-flex p-3 rounded-2xl bg-primary-300/10 border border-primary-300/20 group-hover:bg-primary-300/20 group-hover:shadow-[0_0_20px_rgba(190,242,100,0.3)] group-hover:scale-110 transition-all duration-300">

@@ -9,14 +9,14 @@
     content="Learn about the story, vision, and mission behind Way2Better — the AI-powered career intelligence platform.">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#bef264">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <link class="apple-touch-icon" rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <script src="/assets/js/pwa-manager.js" defer></script>
   <script src="/assets/js/config.js"></script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
     rel="stylesheet">
 
   <script>
@@ -28,7 +28,9 @@
             primary: { 300: '#bef264', 400: '#a3e635' },
             slate: { 900: '#0B100C', 950: '#050805' }
           },
-          fontFamily: { sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
         }
       }
     }
@@ -43,17 +45,13 @@
       color: #e5e7eb;
     }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6 {
+    h1, h2, h3, h4, h5, h6 {
       color: #ffffff;
+      font-family: 'Roboto', sans-serif;
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -61,7 +59,6 @@
       animation: gradientFlow 4s linear infinite;
     }
 
-    /* ================= PREMIUM GRADIENT TEXT ================= */
     .text-gradient-premium {
       background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
       background-size: 200% auto;
@@ -72,20 +69,12 @@
     }
 
     @keyframes gradientFlow {
-      0% {
-        background-position: 0% 50%
-      }
-
-      50% {
-        background-position: 100% 50%
-      }
-
-      100% {
-        background-position: 0% 50%
-      }
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
     }
 
-    /* ================= PILL NAVBAR ================= */
+    /* Navbar styling */
     .navbar {
       position: fixed;
       top: 20px;
@@ -94,9 +83,9 @@
       width: 90%;
       max-width: 1200px;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.03);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       padding: 10px 24px;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
@@ -117,7 +106,6 @@
       position: relative;
       transition: all 0.3s ease;
     }
-
 
     .navbar nav a:hover {
       color: #ffffff;
@@ -148,13 +136,13 @@
       box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
     }
 
-    /* ===== CURSOR GLOW ===== */
+    /* Glow Effects */
     .cursor-glow {
       position: fixed;
       width: 800px;
       height: 800px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(190, 242, 100, .15) 0%, rgba(16, 185, 129, .07) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(190, 242, 100, .12) 0%, rgba(16, 185, 129, .05) 40%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       transform: translate(-50%, -50%);
@@ -163,135 +151,200 @@
       will-change: left, top;
     }
 
-    /* ===== CHIP GLOW ===== */
     @keyframes chipPulse {
-
-      0%,
-      100% {
-        box-shadow: 0 0 10px 2px rgba(190, 242, 100, 0.25);
-      }
-
-      50% {
-        box-shadow: 0 0 50px 18px rgba(190, 242, 100, 0.5), 0 0 80px 25px rgba(190, 242, 100, 0.15);
-      }
+      0%, 100% { box-shadow: 0 0 10px 2px rgba(190, 242, 100, 0.2); }
+      50% { box-shadow: 0 0 35px 12px rgba(190, 242, 100, 0.4), 0 0 60px 18px rgba(190, 242, 100, 0.1); }
     }
 
     .chip-glow {
       animation: chipPulse 3.5s ease-in-out infinite !important;
     }
 
-    /* ===== BUTTON GLOW ===== */
     @keyframes btnGlow {
-
-      0%,
-      100% {
-        box-shadow: 0 0 20px rgba(190, 242, 100, 0.25), 0 0 40px rgba(190, 242, 100, 0.1);
-      }
-
-      50% {
-        box-shadow: 0 0 45px rgba(190, 242, 100, 0.55), 0 0 80px rgba(190, 242, 100, 0.2);
-      }
+      0%, 100% { box-shadow: 0 0 15px rgba(190, 242, 100, 0.2), 0 0 30px rgba(190, 242, 100, 0.08); }
+      50% { box-shadow: 0 0 35px rgba(190, 242, 100, 0.45), 0 0 65px rgba(190, 242, 100, 0.15); }
     }
 
     .btn-glow {
       animation: btnGlow 2.5s ease-in-out infinite;
     }
 
-    /* ===== GLASS CARD ===== */
-    .glass-card {
-      background: rgba(255, 255, 255, .04);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, .08);
-      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    /* Grid background overlay */
+    .bg-grid-overlay {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
 
-    .glass-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .3);
-      border-color: rgba(190, 242, 100, .2);
+    /* Glass Cards */
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .03);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .06);
+      transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .3s ease, border-color .3s ease;
     }
 
-    /* ===== HERO ANIMATE ===== */
+    .glass-card-premium:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
+      border-color: rgba(190, 242, 100, .25);
+    }
+
+    /* Scroll reveal transitions */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+
+    /* Hero animation delay */
     .hero-animate {
       opacity: 0;
       transform: translateY(24px);
-      animation: heroReveal .9s ease forwards;
+      animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .hero-delay-1 {
-      animation-delay: .15s
-    }
-
-    .hero-delay-2 {
-      animation-delay: .35s
-    }
-
-    .hero-delay-3 {
-      animation-delay: .55s
-    }
+    .hero-delay-1 { animation-delay: .2s }
+    .hero-delay-2 { animation-delay: .4s }
+    .hero-delay-3 { animation-delay: .6s }
 
     @keyframes heroReveal {
       to {
         opacity: 1;
-        transform: translateY(0)
+        transform: translateY(0);
       }
     }
 
-    @media (max-width: 768px) {
-      h1 {
-        font-size: 2.25rem !important;
-        line-height: 1.2 !important;
-      }
+    /* Light Theme Section Overrides */
+    .bg-light-theme h1, 
+    .bg-light-theme h2, 
+    .bg-light-theme h3, 
+    .bg-light-theme h4, 
+    .bg-light-theme h5, 
+    .bg-light-theme h6 {
+      color: #0A1A14;
+    }
+    .bg-light-theme {
+      color: #4A635B;
+    }
 
-      h2 {
-        font-size: 1.75rem !important;
-      }
+    /* Revert text colors inside dark elements nested within light theme sections */
+    .bg-light-theme .dark-card-override h1,
+    .bg-light-theme .dark-card-override h2,
+    .bg-light-theme .dark-card-override h3,
+    .bg-light-theme .dark-card-override h4,
+    .bg-light-theme .dark-card-override h5,
+    .bg-light-theme .dark-card-override h6 {
+      color: #ffffff !important;
+    }
+    .bg-light-theme .dark-card-override {
+      color: #e5e7eb !important;
+    }
+
+    /* Navbar Light Theme Theme Overrides */
+    .navbar.light-nav {
+      background: rgba(255, 255, 255, 0.6) !important;
+      border-color: rgba(11, 16, 12, 0.1) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+    }
+    
+    .navbar.light-nav nav a {
+      color: #334155 !important; /* text-slate-700 */
+    }
+    
+    .navbar.light-nav nav a:hover {
+      color: #16382D !important; /* text-[#16382D] */
+      text-shadow: none !important;
+    }
+    
+    .navbar.light-nav nav a.text-primary-300 {
+      color: #65a30d !important; /* text-primary-600 */
+    }
+    
+    .navbar.light-nav nav a span.bg-primary-300 {
+      background-color: #65a30d !important; /* text-primary-600 */
+    }
+    
+    .navbar.light-nav .text-slate-400 {
+      color: #334155 !important;
+    }
+    
+    .navbar.light-nav .text-slate-400:hover {
+      color: #16382D !important;
+    }
+    
+    .navbar.light-nav #menu-toggle {
+      color: #0b100c !important;
+    }
+
+    .navbar.scrolled.light-nav {
+      background: rgba(255, 255, 255, 0.85) !important;
+      border-color: rgba(11, 16, 12, 0.15) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
     }
   </style>
 </head>
 
-<body class="dark">
+<body class="dark bg-[#050805]">
   <div id="cursor-glow" class="cursor-glow"></div>
-  <header id="navbar" class="navbar">
 
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="navbar">
     <!-- Logo -->
     <a href="/" class="flex items-center group">
       <img src="logo.png" alt="Way2Better Logo"
         class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
       <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
-    </a> <!-- Nav links (Desktop) -->
+    </a> 
+    
+    <!-- Nav links -->
     <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
       <a href="/"
         class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
         Home
-        <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
       <a href="products.html"
         class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
         Products
-        <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
       <a href="pricing.html"
         class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
         Pricing
-        <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-
       <a href="about.html"
         class="group relative py-1 transition-all duration-300 drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] text-primary-300 font-black">
         About Us
-        <span
-          class="absolute bottom-0 left-0 w-full h-[2px] bg-primary-300 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-primary-300 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
       </a>
     </nav>
 
     <!-- UI Actions -->
     <div class="flex items-center gap-6">
-      <a href="login.html" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log
-        in</a>
+      <a href="login.html" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
       <a href="signup.html" class="hidden md:block nav-btn-white">Get Started</a>
 
       <!-- Hamburger -->
@@ -299,7 +352,6 @@
         <i class="fas fa-bars"></i>
       </button>
     </div>
-
   </header>
 
   <!-- Mobile Menu -->
@@ -316,15 +368,9 @@
         <a href="/" class="text-slate-300 hover:text-primary-300 transition">Home</a>
         <a href="products.html" class="text-slate-300 hover:text-primary-300 transition">Products</a>
         <a href="pricing.html" class="text-slate-300 hover:text-primary-300 transition">Pricing</a>
-
         <a href="about.html" class="text-primary-300 underline underline-offset-8 decoration-2">About Us</a>
       </nav>
       <div class="mt-auto space-y-4">
-        <!-- Install PWA Button -->
-        <button id="pwa-install-btn" onclick="installApp()"
-          class="flex w-full items-center justify-center gap-2 bg-white/5 border border-white/10 text-white py-4 rounded-2xl font-bold hover:bg-white/10 transition-colors">
-          <i class="fas fa-download text-primary-300"></i> Install App
-        </button>
         <a href="signup.html"
           class="flex items-center justify-center gap-2 w-full bg-white text-slate-950 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
           Get Started
@@ -333,139 +379,100 @@
     </div>
   </div>
 
-  <!-- ================= HERO ================= -->
-  <div class="relative w-full overflow-hidden border-b border-white/5">
-    <canvas id="particle-canvas-hero"
-      class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
-    <div class="relative z-10 pt-36 pb-16 px-6 md:px-20 text-center max-w-5xl mx-auto">
-      <div class="hero-animate hero-delay-1">
-        <div
-          class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
-          Our Story
+  <!-- ================= SECTION 1: HERO (DARK BACKGROUND) ================= -->
+  <section class="relative w-full min-h-[65vh] md:min-h-[540px] overflow-hidden flex items-center pt-32 pb-16 z-10 bg-[#050805]">
+    <canvas id="network-canvas-hero" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-70"></canvas>
+    
+    <!-- Background glows -->
+    <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/10 blur-[100px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[20%] right-[20%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+
+    <div class="relative z-10 w-full max-w-6xl mx-auto px-6 text-center">
+      <div class="hero-animate hero-delay-1 inline-block">
+        <div class="chip-glow inline-flex items-center mb-5 px-5 py-1.5 rounded-full bg-emerald-950/60 border border-primary-300/30 text-primary-300 font-semibold text-xs uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-300 mr-2.5 animate-pulse"></span>
+          Our Story & Vision
         </div>
       </div>
-      <h1 class="text-5xl md:text-6xl font-extrabold leading-[1.1] hero-animate hero-delay-2">
+      <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight hero-animate hero-delay-2 max-w-4xl mx-auto text-white">
         Driven by Passion.<br>
         <span class="gradient-text">Powered by Intelligence.</span>
       </h1>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto hero-animate hero-delay-3">
-        We built Way2Better to ensure no one wastes years guessing their career path. Every feature is designed with
-        precision, purpose, and people in mind.
+      <p class="mt-6 text-base md:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto hero-animate hero-delay-3 font-light">
+        We built Way2Better to ensure no one wastes years guessing their career path. Every feature is designed with precision, purpose, and people in mind.
       </p>
-    </div>
-  </div>
 
-  <!-- ================= WHO WE ARE ================= -->
-  <section class="py-20 px-6 md:px-20 border-b border-white/5 bg-[#030503]/20">
-    <div class="max-w-5xl mx-auto text-center">
-      <div class="hero-animate hero-delay-1">
-        <div
-          class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
-          Who We Are
-        </div>
-      </div>
-      <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">
-        Building the Future of<br><span class="gradient-text">Career Intelligence.</span>
-      </h2>
-      <p class="mt-6 text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto mb-12">
-        Way2Better is an AI-first career ecosystem. We believe that technology should not just teach,
-        but actively guide students towards their professional destiny.
-      </p>
-      
-      <!-- Mission Statement Card from company.html -->
-      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-12 border border-white/5">
-        <i class="fas fa-bullseye text-3xl text-primary-300 mb-6 block"></i>
-        <p class="text-2xl text-slate-300 leading-relaxed font-light">
-          Way2Better is building the world's most practical career intelligence system — where ambition meets structured execution.
-        </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 hero-animate hero-delay-3">
+        <button onclick="openContactModal(true)" class="btn-glow px-7 py-3.5 bg-primary-300 text-slate-950 rounded-full font-bold text-sm transition-all hover:bg-primary-400 hover:scale-[1.02]">
+          Schedule a Demo
+        </button>
+        <a href="products.html" class="px-7 py-3.5 bg-white/5 border border-white/10 text-white rounded-full font-bold text-sm transition-all hover:bg-white/10 hover:border-white/20">
+          Explore Products
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ================= FOUNDERS NOTE ================= -->
-  <section class="py-20 px-6 md:px-20">
-    <div class="max-w-4xl mx-auto">
-      <div class="glass-card rounded-3xl p-10 md:p-14 relative border border-primary-300/10">
-        <i class="fas fa-quote-left text-5xl text-primary-300/20 absolute top-10 left-10"></i>
-        <div class="relative z-10">
-          <h3 class="text-3xl font-extrabold text-white mb-8 border-b border-white/10 pb-4">Founder’s Note</h3>
-          
-          <div class="space-y-6 text-slate-300 leading-relaxed text-lg">
-            <p class="text-xl text-white font-medium">
-              At Way2Better, we believe the future of education is not just about learning content — it is about understanding human potential.
-            </p>
-            
-            <div class="border-l-2 border-primary-300/30 pl-6 my-6 space-y-3 text-slate-400">
-              <p>Today, millions of students study without clarity.</p>
-              <p>Institutions operate without deep intelligence.</p>
-              <p>Employers struggle to identify truly skilled talent.</p>
-            </div>
-            
-            <p class="text-xl text-primary-300/90 font-semibold">
-              The world does not lack education. It lacks direction, personalization, and measurable transformation.
-            </p>
-            
-            <p>
-              Way2Better was created to solve that gap.
-            </p>
-            
-            <p>
-              We are building an AI-powered ecosystem that helps students discover their strengths, identify skill gaps, track growth, prepare for careers, and become industry-ready with precision and confidence.
-            </p>
-            
-            <p class="font-medium text-white">
-              Our vision extends beyond traditional LMS platforms. We are creating an intelligent infrastructure where:
-            </p>
-            
-            <ul class="space-y-4 pl-4 my-6">
-              <li class="flex items-start gap-3">
-                <i class="fas fa-check-circle text-primary-300 mt-1.5 text-base"></i>
-                <span>students receive personalized growth pathways,</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-check-circle text-primary-300 mt-1.5 text-base"></i>
-                <span>institutions gain actionable analytics,</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-check-circle text-primary-300 mt-1.5 text-base"></i>
-                <span>faculty receive performance intelligence,</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <i class="fas fa-check-circle text-primary-300 mt-1.5 text-base"></i>
-                <span>and organizations discover future-ready talent.</span>
-              </li>
-            </ul>
-            
-            <p>
-              We believe AI should not replace human ambition. It should amplify it.
-            </p>
-            
-            <p>
-              Every dashboard we build, every recommendation engine we train, and every insight we generate is designed with one mission:
-            </p>
-            
-            <p class="text-xl text-white font-bold bg-white/5 border border-white/10 rounded-2xl p-6 my-6 text-center italic">
-              "To help individuals become better versions of themselves — faster, smarter, and with greater confidence."
-            </p>
-            
-            <p>
-              The future belongs to adaptive learners, data-driven institutions, and intelligent ecosystems.
-            </p>
-            
-            <p class="text-xl text-primary-300 font-bold">
-              Way2Better is building that future.
-            </p>
+  <!-- ================= SECTION 2: WHO WE ARE (LIGHT BACKGROUND) ================= -->
+  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-t border-b border-[#16382D]/10">
+    <div class="absolute top-[20%] right-[-10%] w-[300px] h-[300px] rounded-full bg-[#16382D]/5 blur-[80px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
+            Who We Are
           </div>
-          
-          <div class="flex items-center gap-4 mt-12 pt-8 border-t border-white/10">
-            <div
-              class="w-14 h-14 rounded-full bg-primary-300/20 border border-primary-300/30 flex items-center justify-center text-primary-300 font-bold text-lg">
-              VCR
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight">AI-Powered Career Intelligence</h2>
+          <p class="text-base md:text-lg text-[#0A1A14] leading-relaxed font-semibold">
+            Way2Better Technologies Pvt. Ltd. is an AI-powered Career Intelligence company focused on transforming the way students, educational institutions, and employers connect.
+          </p>
+          <p class="text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
+            Founded in 2026, we are building an intelligent ecosystem that combines artificial intelligence, skill analytics, personalized learning, and career guidance to help learners become industry-ready professionals.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-4 text-xs font-bold text-[#16382D]">
+            <span class="px-3 py-1.5 rounded-lg bg-[#16382D]/5 border border-[#16382D]/10 flex items-center gap-2"><i class="fas fa-brain text-xs"></i> AI & EdTech</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#16382D]/5 border border-[#16382D]/10 flex items-center gap-2"><i class="fas fa-network-wired text-xs"></i> Intelligent Ecosystem</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#16382D]/5 border border-[#16382D]/10 flex items-center gap-2"><i class="fas fa-rocket text-xs"></i> Career Transformation</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div class="p-8 rounded-3xl bg-white border border-[#16382D]/10 shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-[#16382D]/5 blur-[40px] group-hover:bg-[#16382D]/10 transition duration-500"></div>
+            <div class="flex items-center justify-between border-b border-[#16382D]/10 pb-4 mb-6">
+              <div class="flex items-center gap-3">
+                <span class="w-3.5 h-3.5 rounded-full bg-red-400"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-yellow-400"></span>
+                <span class="w-3.5 h-3.5 rounded-full bg-green-400"></span>
+              </div>
+              <span class="text-[10px] text-[#4A635B] font-mono">w2b-platform-v1.0</span>
             </div>
-            <div>
-              <div class="font-bold text-white text-lg">Vignesh CR</div>
-              <div class="text-sm text-slate-400">
-                Founder, <a href="https://way2better.com?utm_source=chatgpt.com" target="_blank" rel="noopener" class="text-primary-300 hover:underline">Way2Better</a>
+            <div class="space-y-4">
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-semibold text-[#0A1A14]">
+                  <span>AI Career Roadmap Accuracy</span>
+                  <span>98%</span>
+                </div>
+                <div class="w-full bg-[#16382D]/10 h-2 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-[#16382D] h-full rounded-full" style="width: 98%;"></div>
+                </div>
+              </div>
+              <div class="space-y-2">
+                <div class="flex justify-between text-xs font-semibold text-[#0A1A14]">
+                  <span>Student Placement Readiness</span>
+                  <span>89%</span>
+                </div>
+                <div class="w-full bg-[#16382D]/10 h-2 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-emerald-500 to-[#16382D] h-full rounded-full" style="width: 89%;"></div>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-[#E6EFEA] border border-[#16382D]/5 mt-6 flex items-start gap-4">
+                <div class="w-9 h-9 rounded-lg bg-[#16382D]/10 flex items-center justify-center text-[#16382D] shrink-0">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#0A1A14] mb-0.5">Ecosystem Verified</h4>
+                  <p class="text-[10px] text-[#4A635B] leading-relaxed">Integrated mapping connecting academic validation to global corporate requirements.</p>
+                </div>
               </div>
             </div>
           </div>
@@ -474,268 +481,769 @@
     </div>
   </section>
 
-
-  <!-- ================= VISION & MISSION ================= -->
-  <section class="py-24 px-6 md:px-20 border-t border-white/5">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-10">
-      <div class="glass-card rounded-3xl p-10">
-        <div
-          class="w-12 h-12 rounded-xl bg-primary-300/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-6">
-          <i class="fas fa-eye"></i>
+  <!-- ================= SECTION 3: WHAT WE DO (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 relative bg-[#050805] bg-grid-overlay overflow-hidden border-b border-white/5">
+    <div class="absolute top-[20%] left-[10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+          What We Do
         </div>
-        <h2 class="text-3xl font-bold text-white mb-6">Our Vision</h2>
-        <p class="text-lg text-slate-400 leading-relaxed">
-          To empower the next generation of professionals with AI-driven insights, ensuring they are not just
-          degree-holders, but industry-ready leaders who can adapt to the rapidly changing workforce.
+        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">We build AI-powered products that help:</h2>
+        <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
+          Providing structured solutions for students, colleges, and recruiters to bridge the employment readiness gap.
         </p>
       </div>
-      <div class="glass-card rounded-3xl p-10">
-        <div
-          class="w-12 h-12 rounded-xl bg-primary-300/20 border border-primary-300/30 flex items-center justify-center text-primary-300 text-xl mb-6">
-          <i class="fas fa-rocket"></i>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal-on-scroll">
+        <div class="glass-card-premium p-6 rounded-2xl border border-white/5 hover:border-primary-300/20 flex flex-col justify-between group h-full">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mb-6 group-hover:scale-105 transition duration-300">
+              <i class="fas fa-brain text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">AI Career Intelligence</h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-light">
+              Allows students to discover career paths tailored to their skills, mapping dynamically to real-time labor market demands.
+            </p>
+          </div>
+          <span class="text-[10px] text-primary-300 font-bold uppercase tracking-wider mt-6 block">For Students</span>
         </div>
-        <h2 class="text-3xl font-bold text-white mb-6">Our Mission</h2>
-        <p class="text-lg text-slate-400 leading-relaxed">
-          To democratize career coaching by providing an accessible, intelligent, and personalized platform
-          that guides students from their first day of college to their first job offer.
-        </p>
+        <div class="glass-card-premium p-6 rounded-2xl border border-white/5 hover:border-primary-300/20 flex flex-col justify-between group h-full">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mb-6 group-hover:scale-105 transition duration-300">
+              <i class="fas fa-chalkboard-teacher text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">AI Tutor</h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-light">
+              A 24/7 personal learning agent that analyzes individual skill deficiencies and generates targeted learning modules.
+            </p>
+          </div>
+          <span class="text-[10px] text-primary-300 font-bold uppercase tracking-wider mt-6 block">Personalized Learning</span>
+        </div>
+        <div class="glass-card-premium p-6 rounded-2xl border border-white/5 hover:border-primary-300/20 flex flex-col justify-between group h-full">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mb-6 group-hover:scale-105 transition duration-300">
+              <i class="fas fa-user-circle text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Student Career Dashboard</h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-light">
+              Empowers learners with skill maps, verified assessments, credential logs, and career portfolio builders.
+            </p>
+          </div>
+          <span class="text-[10px] text-primary-300 font-bold uppercase tracking-wider mt-6 block">Outcome Tracking</span>
+        </div>
+        <div class="glass-card-premium p-6 rounded-2xl border border-white/5 hover:border-primary-300/20 flex flex-col justify-between group h-full">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mb-6 group-hover:scale-105 transition duration-300">
+              <i class="fas fa-university text-xl"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-3">Institution Analytics</h3>
+            <p class="text-xs text-slate-400 leading-relaxed font-light">
+              Helps colleges and universities run predictive reports, track placement funnels, and align training programs to market trends.
+            </p>
+          </div>
+          <span class="text-[10px] text-primary-300 font-bold uppercase tracking-wider mt-6 block">For Colleges</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CORE VALUES ================= -->
-  <section class="py-24 px-6 md:px-20 border-t border-white/5 bg-[#030503]/40">
-    <div class="max-w-7xl mx-auto">
-      <div class="text-center mb-16">
-        <div
-          class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
-          Core Values
+  <!-- ================= SECTION 4: OUR STORY (LIGHT BACKGROUND) ================= -->
+  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+    <div class="absolute top-[10%] left-[-10%] w-[350px] h-[350px] rounded-full bg-[#16382D]/5 blur-[100px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6 reveal-on-scroll">
+          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
+            Our Story
+          </div>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight">How Way2Better Began</h2>
+          <p class="text-base md:text-lg text-[#0A1A14] leading-relaxed font-semibold">
+            We started Way2Better after observing a common challenge across the higher education and corporate placement lifecycle.
+          </p>
+          <div class="space-y-4 text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
+            <p>
+              Students were investing years of effort and substantial capital into degree programs without actionable exposure to real-world expectations, leading to major-career mismatches.
+            </p>
+            <p>
+              Simultaneously, institutions lacked predictive visibility to guide outcomes, and recruiters spent excessive resources scanning unverified skill sets.
+            </p>
+            <p>
+              We believed a technology-first, artificial intelligence ecosystem could unify these systems. By creating verified competence paths, we are closing the loop between education and employment.
+            </p>
+          </div>
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold text-white mb-4">The Principles That Guide Us</h2>
-        <p class="text-lg text-slate-400">Everything we build starts with these foundations.</p>
+        <div class="lg:col-span-6 reveal-on-scroll">
+          <div class="bg-white border border-[#16382D]/10 p-8 rounded-3xl shadow-xl relative overflow-hidden group">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#16382D]/5 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+            <h3 class="text-lg font-bold text-[#0A1A14] mb-6 flex items-center gap-2">
+              <i class="fas fa-lightbulb text-[#16382D]"></i>
+              Key Challenges We Address
+            </h3>
+            <ul class="space-y-5">
+              <li class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center text-red-600 shrink-0">
+                  <i class="fas fa-times text-xs"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#0A1A14]">Career Misalignment</h4>
+                  <p class="text-[11px] text-[#4A635B] mt-0.5 font-light">Students struggling to discover and align with modern industrial skill requirements.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 shrink-0">
+                  <i class="fas fa-times text-xs"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#0A1A14]">Employability Blind Spot</h4>
+                  <p class="text-[11px] text-[#4A635B] mt-0.5 font-light">Universities lack real-time data indicating whether cohorts are industry-ready.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 items-start">
+                <div class="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600 shrink-0">
+                  <i class="fas fa-times text-xs"></i>
+                </div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#0A1A14]">Unverified Talent Pools</h4>
+                  <p class="text-[11px] text-[#4A635B] mt-0.5 font-light">Employers spending weeks filtering unverified resumes to find true technical skills.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="glass-card p-8 rounded-3xl">
-          <div
-            class="w-12 h-12 rounded-xl bg-primary-300/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 text-xl mb-6">
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: WHY WAY2BETTER EXISTS (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 relative overflow-hidden bg-[#050805] border-b border-white/5">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+          The Problem space
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white">Why Way2Better Exists</h2>
+        <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
+          Traditional education operates blindly. We bridge the guidance vacuum with verified intelligence.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6">
+          <div class="reveal-on-scroll flex gap-4 p-5 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 transition group">
+            <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-500/20 flex items-center justify-center text-red-600 shrink-0 group-hover:scale-105 transition">
+              <i class="fas fa-compass text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1 text-white">Career Confusion</h3>
+              <p class="text-sm text-slate-400 leading-relaxed font-light">
+                Students lack real-time exposure to market realities, leading to blind, high-friction major and career decisions.
+              </p>
+            </div>
+          </div>
+          <div class="reveal-on-scroll flex gap-4 p-5 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 transition group">
+            <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-600 shrink-0 group-hover:scale-105 transition">
+              <i class="fas fa-chart-line text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1 text-white">The Skill Gap</h3>
+              <p class="text-sm text-slate-400 leading-relaxed font-light">
+                Academic curricula lag behind actual industry technology stacks, creating graduates who are theoretically ready but operationally obsolete.
+              </p>
+            </div>
+          </div>
+          <div class="reveal-on-scroll flex gap-4 p-5 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 transition group">
+            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 shrink-0 group-hover:scale-105 transition">
+              <i class="fas fa-graduation-cap text-lg"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-bold mb-1 text-white">Placement Uncertainty</h3>
+              <p class="text-sm text-slate-400 leading-relaxed font-light">
+                Colleges and recruiters communicate asynchronously without structured datasets, making matches random and inefficient.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-2 hidden lg:flex flex-col items-center justify-center h-full relative reveal-on-scroll">
+          <div class="w-px h-28 bg-gradient-to-b from-transparent to-primary-300/20"></div>
+          <div class="w-8 h-8 rounded-full border border-primary-300/30 bg-[#0A150A] flex items-center justify-center my-2 text-primary-300 text-xs shadow-sm">
+            <i class="fas fa-arrow-right animate-pulse"></i>
+          </div>
+          <div class="w-px h-28 bg-gradient-to-t from-transparent to-primary-300/20"></div>
+        </div>
+        <div class="lg:col-span-5 reveal-on-scroll">
+          <div class="dark-card-override p-8 md:p-10 rounded-3xl bg-[#050805] text-white border border-primary-300/25 shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-48 h-48 rounded-full bg-primary-300/15 blur-[50px] group-hover:bg-primary-300/25 transition duration-500"></div>
+            <div class="w-16 h-16 rounded-2xl bg-primary-300/20 border border-primary-300/30 flex items-center justify-center text-primary-300 text-2xl mb-8">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-4">Way2Better Career Intelligence</h3>
+            <p class="text-slate-300 leading-relaxed text-base font-light mb-6">
+              A unified platform that dynamically resolves confusion, tracks verified skills, and establishes direct, real-time employer matching.
+            </p>
+            <ul class="space-y-3.5">
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <span class="w-5 h-5 rounded-full bg-primary-300/25 flex items-center justify-center text-primary-300 text-xs"><i class="fas fa-check"></i></span>
+                <span>Adaptive AI Learning Roadmaps</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <span class="w-5 h-5 rounded-full bg-primary-300/25 flex items-center justify-center text-primary-300 text-xs"><i class="fas fa-check"></i></span>
+                <span>Real-time Skill Assessments & Badging</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm text-slate-300">
+                <span class="w-5 h-5 rounded-full bg-primary-300/25 flex items-center justify-center text-primary-300 text-xs"><i class="fas fa-check"></i></span>
+                <span>Direct Data-driven Corporate Placement</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 6: COMPANY SNAPSHOT & VISION/MISSION (LIGHT BACKGROUND) ================= -->
+  <section id="vision-mission" class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+    <div class="absolute bottom-[10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-[#16382D]/5 blur-[100px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
+            Snapshot
+          </div>
+          <h2 class="text-3xl font-bold tracking-tight">Company Snapshot</h2>
+          <p class="text-sm text-[#4A635B] font-light leading-relaxed">
+            Our operational metadata and core focus areas as a growing global career intelligence developer.
+          </p>
+          <div class="bg-white border border-[#16382D]/10 rounded-2xl overflow-hidden shadow-md">
+            <table class="w-full text-left border-collapse text-sm">
+              <tbody>
+                <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Founded</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">2026</td>
+                </tr>
+                <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Headquarters</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">Chennai, India</td>
+                </tr>
+                <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Industry</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">EdTech + AI</td>
+                </tr>
+                <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Business Model</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">SaaS (Software as a Service)</td>
+                </tr>
+                <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Focus</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">AI Career Intelligence</td>
+                </tr>
+                <tr class="hover:bg-[#F4F9F6] transition">
+                  <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Customers</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">Students, Colleges, Universities, Employers</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-8 reveal-on-scroll lg:pl-6">
+          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
+            Future Focus
+          </div>
+          <div class="bg-white border border-[#16382D]/10 p-6 md:p-8 rounded-3xl shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-32 h-32 rounded-full bg-[#16382D]/5 blur-[30px] group-hover:bg-[#16382D]/10 transition duration-500"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#16382D]/10 flex items-center justify-center text-[#16382D] shrink-0 text-lg">
+                <i class="fas fa-eye"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-[#0A1A14] mb-2">Our Vision</h3>
+                <p class="text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
+                  To build a global technology-driven ecosystem that democratizes career success, ensuring every learner's potential is recognized, nurtured, and matched with the right opportunities.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="bg-white border border-[#16382D]/10 p-6 md:p-8 rounded-3xl shadow-xl relative overflow-hidden group">
+            <div class="absolute -right-20 -top-20 w-32 h-32 rounded-full bg-[#16382D]/5 blur-[30px] group-hover:bg-[#16382D]/10 transition duration-500"></div>
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#16382D]/10 flex items-center justify-center text-[#16382D] shrink-0 text-lg">
+                <i class="fas fa-bullseye"></i>
+              </div>
+              <div>
+                <h3 class="text-xl font-bold text-[#0A1A14] mb-2">Our Mission</h3>
+                <p class="text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
+                  To empower students with personalized career intelligence, equip institutions with actionable insights, and provide employers with verified, industry-ready talent through responsible AI and continuous innovation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 7: CORE VALUES (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+          DNA
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Core Values</h2>
+        <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
+          The foundational principles guiding every development decision.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 reveal-on-scroll">
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-110 transition duration-300 shadow-[0_0_15px_rgba(190,242,100,0.05)]">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3 class="text-base font-bold text-white tracking-wide">Every Student Matters</h3>
+          <p class="text-xs text-slate-400 mt-3 font-light leading-relaxed">
+            We believe every student deserves the opportunity to succeed and realize their full potential.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-110 transition duration-300 shadow-[0_0_15px_rgba(190,242,100,0.05)]">
             <i class="fas fa-lightbulb"></i>
           </div>
-          <h3 class="text-xl font-bold text-white mb-4">Innovation First</h3>
-          <p class="text-slate-400 leading-relaxed">We constantly push the boundaries of what AI can do in education,
-            from predictive analytics to personalized mentorship models.</p>
+          <h3 class="text-base font-bold text-white tracking-wide">Learning with Purpose</h3>
+          <p class="text-xs text-slate-400 mt-3 font-light leading-relaxed">
+            We promote practical, outcome-driven learning that creates real-world impact.
+          </p>
         </div>
-        <div class="glass-card p-8 rounded-3xl">
-          <div
-            class="w-12 h-12 rounded-xl bg-primary-300/20 border border-primary-300/30 flex items-center justify-center text-primary-300 text-xl mb-6">
-            <i class="fas fa-users"></i>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-110 transition duration-300 shadow-[0_0_15px_rgba(190,242,100,0.05)]">
+            <i class="fas fa-rocket"></i>
           </div>
-          <h3 class="text-xl font-bold text-white mb-4">Student Centric</h3>
-          <p class="text-slate-400 leading-relaxed">Every feature we build starts with the student. We measure our
-            success not by engagement metrics, but by career outcomes.</p>
+          <h3 class="text-base font-bold text-white tracking-wide">Innovation for Impact</h3>
+          <p class="text-xs text-slate-400 mt-3 font-light leading-relaxed">
+            We leverage technology and innovation to solve meaningful educational and employability challenges.
+          </p>
         </div>
-        <div class="glass-card p-8 rounded-3xl">
-          <div
-            class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl mb-6">
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-110 transition duration-300 shadow-[0_0_15px_rgba(190,242,100,0.05)]">
+            <i class="fas fa-award"></i>
+          </div>
+          <h3 class="text-base font-bold text-white tracking-wide">Ownership</h3>
+          <p class="text-xs text-slate-400 mt-3 font-light leading-relaxed">
+            We take responsibility for our commitments, actions, and the success of our students and partners.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-110 transition duration-300 shadow-[0_0_15px_rgba(190,242,100,0.05)]">
             <i class="fas fa-shield-alt"></i>
           </div>
-          <h3 class="text-xl font-bold text-white mb-4">Data Integrity</h3>
-          <p class="text-slate-400 leading-relaxed">We treat student data with the highest level of security and ethics.
-            Trust is the foundation of our platform.</p>
+          <h3 class="text-base font-bold text-white tracking-wide">Integrity in Everything</h3>
+          <p class="text-xs text-slate-400 mt-3 font-light leading-relaxed">
+            We uphold honesty, transparency, fairness, and accountability in everything we do.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ================= CONTACT FORM ================= -->
-  <section class="py-24 px-6 md:px-20 border-t border-white/5" id="contact">
-    <div class="max-w-3xl mx-auto text-center mb-12">
-      <div
-        class="chip-glow inline-flex items-center mb-4 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
-        Reach Out
+  <!-- ================= SECTION 8: WHY CHOOSE WAY2BETTER (LIGHT BACKGROUND) ================= -->
+  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
+          Why Way2Better
+        </div>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight">Why Choose Way2Better</h2>
+        <p class="mt-4 text-[#4A635B] text-base md:text-lg max-w-2xl mx-auto font-light">
+          A modern career framework engineered for transparency, personalization, and results.
+        </p>
       </div>
-      <h2 class="text-4xl font-bold text-white mb-4">Get in Touch</h2>
-      <p class="text-slate-400 text-lg">Have questions? We'd love to hear from you.</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">AI-First Platform</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            We leverage highly advanced algorithms to tailor dynamic learning paths and progress evaluations for every user.
+          </p>
+        </div>
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-sliders-h"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">Personalized Career Intelligence</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            Ecosystem recommendations that evolve dynamically according to global tech changes and personal development.
+          </p>
+        </div>
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">Verified Skill Assessments</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            Practical evaluations that act as proof of work, replacing static resumes with actual competence maps.
+          </p>
+        </div>
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">Industry-Aligned Learning</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            Learning resources mapped directly to the active tech stacks and organizational frameworks used by top recruiters.
+          </p>
+        </div>
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-chart-bar"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">Real-Time Analytics</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            Live trackers monitoring cohort growth, performance stats, and employability ratios.
+          </p>
+        </div>
+        <div class="bg-white border border-[#16382D]/10 hover:border-[#16382D]/30 p-6 rounded-2xl transition group relative shadow-sm hover:shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-[#16382D]/5 flex items-center justify-center text-[#16382D] mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-briefcase"></i>
+          </div>
+          <h3 class="text-base font-bold text-[#0A1A14] mb-2">Employer-Ready Talent</h3>
+          <p class="text-xs text-[#4A635B] leading-relaxed font-light">
+            We provide corporations with pre-vetted, high-readiness talent pipelines to decrease search and onboarding time.
+          </p>
+        </div>
+      </div>
     </div>
-    <div class="max-w-2xl mx-auto glass-card p-8 md:p-12 rounded-3xl">
-      <form class="space-y-6" id="contact-form" onsubmit="handleContactSubmit(event, this)">
-        <div class="grid md:grid-cols-2 gap-6">
-          <div>
-            <label class="block text-sm font-medium text-slate-400 mb-2">First Name *</label>
-            <input type="text" id="contact-first-name" required
-              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-              placeholder="John">
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-400 mb-2">Last Name</label>
-            <input type="text" id="contact-last-name"
-              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-              placeholder="Doe">
-          </div>
-        </div>
-        
-        <div class="grid md:grid-cols-2 gap-6">
-          <div>
-            <label class="block text-sm font-medium text-slate-400 mb-2">Email Address *</label>
-            <input type="email" id="contact-email" required
-              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-              placeholder="john@example.com">
-          </div>
-          <div>
-            <label class="block text-sm font-medium text-slate-400 mb-2">Phone Number</label>
-            <input type="tel" id="contact-phone"
-              class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-              placeholder="+1 (555) 000-0000">
-          </div>
-        </div>
+  </section>
 
-        <div>
-          <label class="block text-sm font-medium text-slate-400 mb-2">Institution / Company Name</label>
-          <input type="text" id="contact-company"
-            class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-            placeholder="e.g., Way2Better Technologies or Stanford University">
+  <!-- ================= SECTION 9: WHY TRUST US (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
+    <div class="absolute top-[20%] right-[10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16 reveal-on-scroll">
+        <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+          Trust & Compliance
         </div>
+        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Why Trust Us</h2>
+        <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
+          Because we handle critical student developmental data, data governance and integrity are our highest priorities.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 reveal-on-scroll">
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-user-shield"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white tracking-wide">Privacy-First</h3>
+          <p class="text-[11px] text-slate-400 mt-2 font-light leading-relaxed">
+            Strict role-based access control. We guarantee zero sale or monetization of student personal records.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-lock"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white tracking-wide">Secure Infrastructure</h3>
+          <p class="text-[11px] text-slate-400 mt-2 font-light leading-relaxed">
+            All database connections and API pipelines are protected with standard TLS/AES-256 encryption protocols.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white tracking-wide">Responsible AI</h3>
+          <p class="text-[11px] text-slate-400 mt-2 font-light leading-relaxed">
+            Algorithm recommendation models optimized to be transparent, audit-ready, and unbiased.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white tracking-wide">Continuous Product Innovation</h3>
+          <p class="text-[11px] text-slate-400 mt-2 font-light leading-relaxed">
+            Constant feature upgrades keeping pace with international academic standards and emerging industry paths.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white/[0.01] border border-white/5 hover:border-primary-300/30 text-center transition group relative">
+          <div class="w-12 h-12 rounded-full bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 mx-auto mb-4 group-hover:scale-105 transition">
+            <i class="fas fa-heart text-red-500"></i>
+          </div>
+          <h3 class="text-sm font-bold text-white tracking-wide">Student-Centric Design</h3>
+          <p class="text-[11px] text-slate-400 mt-2 font-light leading-relaxed">
+            Every feature on our roadmap is intentionally engineered to benefit the student's personal growth first.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        <div>
-          <label class="block text-sm font-medium text-slate-400 mb-2">Message *</label>
-          <textarea id="contact-message" rows="5" required
-            class="w-full bg-transparent border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-primary-300/50 transition"
-            placeholder="How can we help you?"></textarea>
+  <!-- ================= SECTION 10: MEET OUR LEADERSHIP (LIGHT BACKGROUND) ================= -->
+  <section id="founders-note" class="py-24 px-6 relative bg-[#F4F9F6] bg-light-theme overflow-hidden border-b border-[#16382D]/10">
+    <div class="absolute top-[10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[120px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[20%] left-[-15%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10 reveal-on-scroll">
+      <div class="border-b border-[#16382D]/10 pb-6 mb-12">
+        <span class="text-xs font-bold text-[#16382D] uppercase tracking-widest bg-[#16382D]/10 px-3.5 py-1.5 rounded-full border border-[#16382D]/20">Meet Our Leadership</span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mt-4 tracking-tight">Leadership Messages</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <div class="flex flex-col">
+          <div class="bg-white border border-[#16382D]/10 rounded-3xl p-6 shadow-xl relative overflow-hidden group mb-8">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#16382D]/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <img src="/images/founder.png" alt="Vignesh C.R." class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0">
+              <div class="text-center sm:text-left flex-1 flex flex-col justify-between sm:min-h-[176px]">
+                <div>
+                  <h3 class="text-2xl font-bold mb-1 text-[#0A1A14] leading-tight">Vignesh C.R.</h3>
+                  <p class="text-xs text-[#16382D] font-bold uppercase tracking-wider">Founder</p>
+                  <p class="text-[10px] text-[#4A635B] mt-0.5">Way2Better Technologies</p>
+                  <p class="mt-3 text-xs leading-relaxed text-[#4A635B] italic font-light hidden sm:block">
+                    "Every student matters. Talent should never be limited by geography, language, institution, or economic background. Our mission is to make career success accessible to everyone."
+                  </p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex justify-center sm:justify-start gap-3.5 text-slate-400 text-sm">
+                  <a href="https://linkedin.com" class="hover:text-[#16382D] transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="mailto:info@way2better.com" class="hover:text-[#16382D] transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs leading-relaxed text-[#4A635B] italic font-light text-center sm:hidden">
+              "Every student matters. Talent should never be limited by geography, language, institution, or economic background. Our mission is to make career success accessible to everyone."
+            </p>
+          </div>
+          <div class="space-y-5">
+            <h4 class="text-lg font-bold text-[#0A1A14]">Unlocking Human Potential</h4>
+            <p class="text-[#0A1A14] font-medium text-base md:text-lg leading-relaxed">
+              At Way2Better, we believe the future of education is not merely about delivering content—it is about unlocking human potential.
+            </p>
+            <p class="text-[#4A635B] font-light text-sm md:text-base leading-relaxed">
+              Behind every student is a story of ambition, perseverance, and possibility. We believe that when learners are empowered with clarity, real-world experiences, and the confidence to grow, they are prepared not only for careers, but for a lifetime of meaningful contribution.
+            </p>
+            <p class="text-[#4A635B] font-light text-sm md:text-base leading-relaxed">
+              Way2Better was founded to bridge this gap. We are building an AI-powered Career Intelligence Ecosystem that empowers students to discover their potential, identify skill gaps, track their progress, and confidently prepare for the careers of tomorrow.
+            </p>
+          </div>
         </div>
-        <button type="submit" id="contact-submit-btn"
-          class="btn-glow w-full bg-primary-300 text-slate-950 font-bold py-4 rounded-xl transition hover:bg-primary-400 hover:scale-[1.02] flex items-center justify-center gap-2">
-          <span>Send Message</span>
+        <div class="flex flex-col">
+          <div class="bg-white border border-[#16382D]/10 rounded-3xl p-6 shadow-xl relative overflow-hidden group mb-8">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#16382D]/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <img src="/images/director.png" alt="Vani Vignesh" class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0">
+              <div class="text-center sm:text-left flex-1 flex flex-col justify-between sm:min-h-[176px]">
+                <div>
+                  <h3 class="text-2xl font-bold mb-1 text-[#0A1A14] leading-tight">Vani Vignesh</h3>
+                  <p class="text-xs text-[#16382D] font-bold uppercase tracking-wider">Director & Co-Founder</p>
+                  <p class="text-[10px] text-[#4A635B] mt-0.5">Way2Better Technologies</p>
+                  <p class="mt-3 text-xs leading-relaxed text-[#4A635B] italic font-light hidden sm:block">
+                    Potential is everywhere, but guidance is not. Our vision is to ensure that every student has the direction, opportunities, and confidence to create a future they truly deserve.
+                  </p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex justify-center sm:justify-start gap-3.5 text-slate-400 text-sm">
+                  <a href="https://linkedin.com" class="hover:text-[#16382D] transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                  <a href="mailto:info@way2better.com" class="hover:text-[#16382D] transition-colors" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+              </div>
+            </div>
+            <p class="mt-4 text-xs leading-relaxed text-[#4A635B] italic font-light text-center sm:hidden">
+              Potential is everywhere, but guidance is not. Our vision is to ensure that every student has the direction, opportunities, and confidence to create a future they truly deserve.
+            </p>
+          </div>
+          <div class="space-y-5">
+            <h4 class="text-lg font-bold text-[#0A1A14]">Bridging Academy and Industry</h4>
+            <p class="text-[#0A1A14] font-medium text-base md:text-lg leading-relaxed">
+              Our commitment is to turn academic effort into direct, measurable career readiness for every single student.
+            </p>
+            <p class="text-[#4A635B] font-light text-sm md:text-base leading-relaxed">
+              Learning is the beginning of every achievement. We are committed to helping students build practical skills, explore career possibilities, and make informed decisions that lead to meaningful and fulfilling careers.
+            </p>
+            <p class="text-[#4A635B] font-light text-sm md:text-base leading-relaxed">
+              Through innovation, experiential learning, and strong industry partnerships, we create pathways that empower learners, strengthen institutions, and prepare graduates to thrive in a rapidly evolving world.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 11: WHAT WE'RE WORKING TOWARDS (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 bg-[#050805] relative overflow-hidden border-b border-white/5">
+    <div class="absolute bottom-[10%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5 space-y-6 reveal-on-scroll">
+          <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+            Future Impact
+          </div>
+          <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">What We're Working Towards</h2>
+          <p class="text-base text-slate-400 font-light leading-relaxed">
+            As an early-stage company, we focus our development pipelines on long-term systemic impact. Here are the core objectives guiding our product roadmap.
+          </p>
+        </div>
+        <div class="lg:col-span-7 reveal-on-scroll lg:pl-8">
+          <div class="space-y-4">
+            <div class="flex gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary-300/20 transition group">
+              <div class="w-10 h-10 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0">
+                <i class="fas fa-users"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-1 group-hover:text-primary-300 transition">Helping Millions of Students</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Scaling our platform to democratize personalized career guidance for learners of all backgrounds.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary-300/20 transition group">
+              <div class="w-10 h-10 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0">
+                <i class="fas fa-compass"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-1 group-hover:text-primary-300 transition">Reducing Career Uncertainty</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Helping students identify optimal career routes early, avoiding years of blind decision-making.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary-300/20 transition group">
+              <div class="w-10 h-10 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0">
+                <i class="fas fa-briefcase"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-1 group-hover:text-primary-300 transition">Improving Employability</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Validating core competency metrics so graduates are ready to contribute from day one.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary-300/20 transition group">
+              <div class="w-10 h-10 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0">
+                <i class="fas fa-university"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-1 group-hover:text-primary-300 transition">Supporting Colleges with AI</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Providing academic administrators with the analytical systems required to upgrade learning outcomes.</p>
+              </div>
+            </div>
+            <div class="flex gap-4 p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-primary-300/20 transition group">
+              <div class="w-10 h-10 rounded-xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center text-primary-300 shrink-0">
+                <i class="fas fa-link"></i>
+              </div>
+              <div>
+                <h3 class="text-base font-bold text-white mb-1 group-hover:text-primary-300 transition">Building Stronger Employer Connections</h3>
+                <p class="text-xs text-slate-400 font-light leading-relaxed">Creating real-time channels for corporate recruiters to identify pre-evaluated skill sets directly.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SECTION 5: FINAL CTA (DARK BACKGROUND) ================= -->
+  <section class="py-24 px-6 bg-[#050805] relative overflow-hidden">
+    <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
+
+    <div class="max-w-4xl mx-auto text-center relative z-10 reveal-on-scroll">
+      <div class="inline-flex items-center mb-6 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+        Join us
+      </div>
+      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+        Join the Career Intelligence Revolution
+      </h2>
+      <p class="text-slate-400 text-base md:text-lg mb-10 max-w-xl mx-auto font-light">
+        Equip yourself, your institution, or your enterprise with data-driven career forecasting today.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openContactModal(true)" class="btn-glow px-8 py-4 bg-primary-300 text-slate-950 rounded-full font-bold text-base transition-all hover:bg-primary-400 hover:scale-[1.02]">
+          Schedule a Demo
         </button>
-      </form>
-      
-      <!-- Success Message Container -->
-      <div id="contact-success" class="hidden text-center py-8">
-        <div class="w-20 h-20 bg-primary-300/20 rounded-full flex items-center justify-center mx-auto mb-6 border border-primary-300/30">
-          <i class="fas fa-check text-3xl text-primary-300"></i>
-        </div>
-        <h3 class="text-2xl font-bold text-white mb-3">Message Sent Successfully!</h3>
-        <p class="text-slate-400 mb-6">Thank you for reaching out. We have sent a confirmation email to your inbox.</p>
-        <button onclick="resetContactForm()" class="px-6 py-2 rounded-full border border-white/10 text-white hover:bg-white/5 transition">
-          Send Another Message
+        <button onclick="openContactModal(false)" class="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full font-bold text-base transition-all hover:bg-white/10 hover:border-white/20">
+          Contact Us
         </button>
       </div>
     </div>
   </section>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="border-t border-white/10 bg-[#020402] pt-20 pb-10 relative overflow-hidden z-[100]">
-    <div
-      class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-primary-900/10 via-transparent to-transparent pointer-events-none">
-    </div>
+  <footer class="border-t border-white/10 bg-[#020402] pt-20 pb-10 relative overflow-hidden z-[90]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-primary-900/10 via-transparent to-transparent pointer-events-none"></div>
 
     <div class="w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-12 lg:gap-8 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
 
-        <!-- Company Info & Newsletter -->
-        <div class="lg:col-span-2">
+        <!-- Company Info -->
+        <div class="lg:col-span-3">
           <a href="/" class="flex items-center group mb-6 cursor-pointer transition-opacity">
-            <img src="logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300"
-              alt="W Logo">
+            <img src="logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300" alt="W Logo">
             <span class="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
-            AI-powered career intelligence for ambitious professionals and forward-thinking enterprises. Navigate the
-            future of work with confidence.
+            AI-powered Career Intelligence Platform helping students, colleges, and institutions build career readiness, bridge skill gaps, and improve employability.
           </p>
-
-          <div class="mb-6">
-            <h4 class="text-sm font-semibold text-white mb-3">Subscribe to our newsletter</h4>
-            <form class="flex gap-3 items-center" onsubmit="handleNewsletterSubscribe(event, this)">
-              <input type="email" placeholder="Enter your email"
-                class="bg-white/5 border border-white/10 rounded-2xl px-5 h-12 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-primary-500/50 focus:bg-white/10 transition-all w-full"
-                required>
-              <button type="submit"
-                class="bg-[#65a30d] hover:bg-[#54870a] text-white rounded-2xl w-12 h-12 flex items-center justify-center transition-all shrink-0 hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(101,163,13,0.15)]"
-                aria-label="Subscribe">
-                <i class="fas fa-arrow-right text-base text-white"></i>
-              </button>
-            </form>
-            <p class="text-xs text-slate-500 mt-2">Get the latest career insights and platform updates.</p>
-          </div>
         </div>
 
         <!-- Links Columns -->
-        <div>
-          <h4 class="font-semibold text-white mb-6">Product</h4>
-          <ul class="space-y-3">
-            <li><a href="#features"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Features</a></li>
-            <li><a href="#pricing"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
-            <li><a href="#enterprise"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Enterprise</a></li>
-            <li><a href="#security"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security</a></li>
-            <li><a href="#changelog"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Changelog</a></li>
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Product</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/pricing.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
+            <li><a href="/security-privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
+            <li><a href="/how-it-works.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="font-semibold text-white mb-6">Company</h4>
-          <ul class="space-y-3">
-            <li><a href="#about"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
-            <li><a href="#careers"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Careers</a></li>
-            <li><a href="#blog"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Blog</a></li>
-            <li><a href="#press"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Press</a></li>
-            <li><a href="#partners"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Partners</a></li>
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Company</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/about.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
+            <li><a href="/contact.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
           </ul>
         </div>
 
-        <div>
-          <h4 class="font-semibold text-white mb-6">Resources</h4>
-          <ul class="space-y-3">
-            <li><a href="#community"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Community</a></li>
-            <li><a href="#help"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Help Center</a>
-            </li>
-            <li><a href="#guides"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Guides &
-                Tutorials</a></li>
-            <li><a href="#api" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">API
-                Documentation</a></li>
-            <li><a href="#status"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">System Status</a>
-            </li>
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Legal</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
+            <li><a href="/refund-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
+            <li><a href="/communication-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
           </ul>
         </div>
+              <!-- Newsletter Column -->
+        <div class="lg:col-span-3">
+          <h4 class="font-semibold text-white mb-6">Subscribe to our newsletter</h4>
+          
+          <form id="newsletter-form" class="flex gap-2 max-w-sm mb-4">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              id="newsletter-email"
+              class="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-[20px] placeholder-slate-500 focus:outline-none focus:border-primary-400/50 text-sm transition"
+            />
+            <button
+              type="submit"
+              id="newsletter-btn"
+              class="p-4 bg-[#70ad12] hover:bg-[#5d900f] text-white rounded-[20px] flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+              aria-label="Subscribe"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <p class="text-xs text-slate-400 leading-normal">
+            Get the latest career insights and platform updates.
+          </p>
 
-        <div>
-          <h4 class="font-semibold text-white mb-6">Legal</h4>
-          <ul class="space-y-3">
-            <li><a href="#privacy"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a>
-            </li>
-            <li><a href="#terms"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms of
-                Service</a></li>
-            <li><a href="#cookies"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Cookie Policy</a>
-            </li>
-            <li><a href="#dpa" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Data
-                Processing</a></li>
-            <li><a href="#aup"
-                class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Acceptable Use</a>
-            </li>
-          </ul>
+          <p id="newsletter-success" class="text-xs text-green-400 mt-2 font-medium hidden">Successfully subscribed to our newsletter!</p>
+          <p id="newsletter-error" class="text-xs text-red-400 mt-2 font-medium hidden">Subscription failed. Please try again.</p>
         </div>
       </div>
 
+      
+
       <!-- Contact Info Row -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8 font-sans">
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-map-marker-alt text-lg text-primary-400/70"></i>
-          <span>116, 4th Floor, Kasi Aracade, Thiyagaraya Nagar<br />Chennai, Tamilnadu, India-600017</span>
+          <span>116, 4th Floor, Kasi Arcade, Thiyagaraya Nagar<br />Chennai, Tamilnadu, India-600017</span>
         </div>
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-envelope text-lg text-primary-400/70"></i>
@@ -748,40 +1256,108 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 font-sans">
         <p class="text-sm text-slate-500">
           &copy; 2026 Way2Better Technologies, Inc. All rights reserved.
         </p>
 
         <div class="flex gap-6">
-          <a href="#twitter" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
-            aria-label="Twitter">
+          <a href="#twitter" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="Twitter">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
-              </path>
+              <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
             </svg>
           </a>
-          <a href="#linkedin" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
-            aria-label="LinkedIn">
+          <a href="#linkedin" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="LinkedIn">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd"
-                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"
-                clip-rule="evenodd"></path>
+              <path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path>
             </svg>
           </a>
-          <a href="#github" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
-            aria-label="GitHub">
+          <a href="#github" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="GitHub">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
-                clip-rule="evenodd"></path>
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
             </svg>
           </a>
         </div>
       </div>
     </div>
   </footer>
+
+  <!-- ================= CONTACT / DEMO MODAL OVERLAY ================= -->
+  <div id="contact-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-all duration-300">
+    <div class="absolute inset-0" onclick="closeContactModal()"></div>
+    
+    <div class="glass-card-premium border border-white/10 p-6 md:p-10 rounded-3xl w-full max-w-xl mx-auto relative z-10 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <!-- Close button -->
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 text-lg transition-colors">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h3 id="modal-heading" class="text-2xl md:text-3xl font-extrabold text-white mb-2">Schedule a Demo</h3>
+      <p id="modal-subheading" class="text-slate-400 text-sm mb-8">Enter your information and our ecosystem leads will reach out.</p>
+
+      <form class="space-y-5" id="contact-form" onsubmit="handleContactSubmit(event, this)">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">First Name *</label>
+            <input type="text" id="contact-first-name" required
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+              placeholder="John">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Last Name</label>
+            <input type="text" id="contact-last-name"
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+              placeholder="Doe">
+          </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Email Address *</label>
+            <input type="email" id="contact-email" required
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+              placeholder="john@example.com">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Phone Number</label>
+            <input type="tel" id="contact-phone"
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+              placeholder="+91 99999 99999">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Institution / Company Name</label>
+          <input type="text" id="contact-company"
+            class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+            placeholder="e.g., Stanford University or Enterprise Co.">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Message / Details *</label>
+          <textarea id="contact-message" rows="4" required
+            class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-primary-300/50 transition text-sm"
+            placeholder="How can our Platform support you?"></textarea>
+        </div>
+        <button type="submit" id="contact-submit-btn"
+          class="btn-glow w-full bg-primary-300 text-slate-950 font-bold py-3 rounded-xl transition hover:bg-primary-400 hover:scale-[1.01] flex items-center justify-center gap-2 text-sm mt-2">
+          <span>Send Request</span>
+        </button>
+      </form>
+      
+      <!-- Success Message Container -->
+      <div id="contact-success" class="hidden text-center py-6">
+        <div class="w-16 h-16 bg-primary-300/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary-300/30">
+          <i class="fas fa-check text-2xl text-primary-300"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Message Sent!</h3>
+        <p class="text-slate-400 text-xs mb-6 px-4">Thank you for reaching out. We have sent a confirmation email to your inbox.</p>
+        <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-full border border-white/10 text-white text-xs hover:bg-white/5 transition">
+          Send Another Message
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
@@ -867,7 +1443,6 @@
       const message = document.getElementById('contact-message').value;
       const btn = document.getElementById('contact-submit-btn');
       
-      // UI Feedback
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
       btn.disabled = true;
       btn.classList.add('opacity-80', 'cursor-not-allowed');
@@ -904,7 +1479,7 @@
         alert('Failed to connect to the email server. Please make sure the backend is running.');
       })
       .finally(() => {
-        btn.innerHTML = '<span>Send Message</span>';
+        btn.innerHTML = '<span>Send Request</span>';
         btn.disabled = false;
         btn.classList.remove('opacity-80', 'cursor-not-allowed');
       });
@@ -916,8 +1491,61 @@
       document.getElementById('contact-form').classList.remove('hidden');
     }
 
+    /* Modal controls */
+    const contactModal = document.getElementById('contact-modal');
+    const modalHeading = document.getElementById('modal-heading');
+    const modalSubheading = document.getElementById('modal-subheading');
+    const modalSubmitBtnSpan = document.querySelector('#contact-submit-btn span');
+
+    function openContactModal(isDemo = false) {
+      resetContactForm();
+      if (isDemo) {
+        modalHeading.textContent = "Schedule a Demo";
+        modalSubheading.textContent = "Coordinate a personal tour of the Career Intelligence platform.";
+        if (modalSubmitBtnSpan) modalSubmitBtnSpan.textContent = "Schedule Demo";
+      } else {
+        modalHeading.textContent = "Get in Touch";
+        modalSubheading.textContent = "Questions about scaling or custom products? Send us a message.";
+        if (modalSubmitBtnSpan) modalSubmitBtnSpan.textContent = "Send Message";
+      }
+      contactModal.classList.remove('hidden');
+      contactModal.classList.add('flex');
+    }
+
+    function closeContactModal() {
+      contactModal.classList.add('hidden');
+      contactModal.classList.remove('flex');
+    }
+
     const navbar = document.getElementById("navbar");
-    window.addEventListener("scroll", () => navbar.classList.toggle("scrolled", window.scrollY > 30));
+    
+    function updateNavbar() {
+      // Toggle scrolled class
+      navbar.classList.toggle("scrolled", window.scrollY > 30);
+      
+      // Find element at top center (under navbar)
+      const elements = document.elementsFromPoint(window.innerWidth / 2, 40);
+      const section = elements?.find(el => {
+        const tag = el.tagName.toLowerCase();
+        if (tag !== 'section' && tag !== 'div') return false;
+        if (navbar.contains(el)) return false;
+        return true;
+      });
+      
+      if (section && (
+        section.classList.contains('bg-[#F4F9F6]') || 
+        section.classList.contains('bg-light-theme') || 
+        section.classList.contains('bg-slate-50')
+      )) {
+        navbar.classList.add('light-nav');
+      } else {
+        navbar.classList.remove('light-nav');
+      }
+    }
+    
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+    window.addEventListener("resize", updateNavbar, { passive: true });
+    updateNavbar();
 
     /* Cursor Glow */
     const cursorGlow = document.getElementById('cursor-glow');
@@ -940,36 +1568,135 @@
     if (menuClose) menuClose.addEventListener('click', closeMenu);
     if (menuBack) menuBack.addEventListener('click', closeMenu);
 
-    /* Hero Particles */
-    const heroCanvas = document.getElementById('particle-canvas-hero');
+    /* Canvas Particles on Hero Section (Career Network Visualization) */
+    const heroCanvas = document.getElementById('network-canvas-hero');
     if (heroCanvas) {
-      const heroCtx = heroCanvas.getContext('2d');
-      let heroParticles = [];
-      function initHeroParticles() {
+      const ctx = heroCanvas.getContext('2d');
+      let particles = [];
+      let maxDist = 110;
+
+      function resizeHeroCanvas() {
         heroCanvas.width = heroCanvas.parentElement.offsetWidth;
         heroCanvas.height = heroCanvas.parentElement.offsetHeight;
-        heroParticles = [];
-        const count = window.innerWidth < 768 ? 40 : 80;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = window.innerWidth < 768 ? 40 : 100;
         for (let i = 0; i < count; i++) {
-          heroParticles.push({ x: Math.random() * heroCanvas.width, y: Math.random() * heroCanvas.height, r: Math.random() * 1.4 + 0.4, s: Math.random() * 0.35 + 0.15 });
+          particles.push({
+            x: Math.random() * heroCanvas.width,
+            y: Math.random() * heroCanvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 2 + 1
+          });
         }
       }
-      function drawHeroParticles() {
-        heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-        heroCtx.fillStyle = "rgba(255,255,255,0.4)";
-        heroParticles.forEach(p => {
-          p.y -= p.s;
-          if (p.y < 0) p.y = heroCanvas.height;
-          heroCtx.beginPath();
-          heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          heroCtx.fill();
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+        
+        // Draw links
+        ctx.strokeStyle = 'rgba(190, 242, 100, 0.04)';
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              ctx.strokeStyle = `rgba(190, 242, 100, ${0.07 * (1 - dist/maxDist)})`;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw nodes
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > heroCanvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
+
+          ctx.fillStyle = 'rgba(190, 242, 100, 0.3)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         });
-        requestAnimationFrame(drawHeroParticles);
+
+        requestAnimationFrame(drawParticles);
       }
-      initHeroParticles();
-      drawHeroParticles();
-      window.addEventListener('resize', initHeroParticles);
+
+      resizeHeroCanvas();
+      drawParticles();
+      window.addEventListener('resize', resizeHeroCanvas);
     }
+
+    /* Intersection Observer for Scroll Reveals */
+    const scrollElements = document.querySelectorAll('.reveal-on-scroll');
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    scrollElements.forEach(el => scrollObserver.observe(el));
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
   </script>
 </body>
 

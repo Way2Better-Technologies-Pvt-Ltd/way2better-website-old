@@ -21,7 +21,7 @@ export function FeatureCard({ icon: Icon, title, description, isLight }: Feature
   const exploreColor = "text-gradient-premium";
 
   return (
-    <div className={`group h-full p-8 rounded-3xl border transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1 ${cardBg}`}>
+    <div className={`group h-full p-6 sm:p-8 rounded-3xl border transition-all duration-300 cursor-pointer flex flex-col justify-between hover:-translate-y-1 ${cardBg}`}>
       <div>
         <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 border group-hover:scale-110 transition-all duration-300 relative overflow-hidden ${iconBg}`}>
           <Icon className={`w-6 h-6 relative z-10 ${iconColor}`} />

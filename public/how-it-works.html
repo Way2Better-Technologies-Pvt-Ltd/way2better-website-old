@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How Way2Better Works | Way2Better</title>
+  <meta name="description" content="Learn how Way2Better helps students assess skills, build career-ready profiles, discover internships, and connect with employers through AI-powered career intelligence.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#bef264">
+  <script src="/assets/js/pwa-manager.js" defer></script>
+  <script src="/assets/js/config.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 300: '#bef264', 400: '#a3e635' },
+            slate: { 900: '#0B100C', 950: '#050805' }
+          },
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      background-color: #050805;
+      color: #e5e7eb;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #ffffff;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    .text-gradient-premium {
+      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar.scrolled {
+      background: rgba(5, 8, 5, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 8px 24px;
+      top: 10px;
+    }
+    .navbar nav a {
+      transition: all 0.3s ease;
+    }
+    .navbar nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(190, 242, 100, 0.3);
+    }
+    .nav-btn-white {
+      background: #ffffff;
+      color: #050805;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .nav-btn-white:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 24px;
+    }
+    .cursor-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, .06) 0%, rgba(16, 185, 129, .02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -9999px;
+      left: -9999px;
+      will-change: left, top;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+  </style>
+</head>
+
+<body class="dark bg-[#050805]">
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <a href="/" class="flex items-center group">
+      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
+      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+      <a href="/" class="group relative py-1 hover:text-white">Home</a>
+      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
+      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    </div>
+  </header>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 grid-bg opacity-30 pointer-events-none z-0"></div>
+  <div class="fixed top-[20%] left-[-10%] w-[600px] h-[600px] rounded-full bg-primary-300/5 blur-[150px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[20%] right-[-10%] w-[600px] h-[600px] rounded-full bg-emerald-950/20 blur-[150px] pointer-events-none z-0"></div>
+
+  <!-- CONTENT -->
+  <main class="relative z-10 w-full max-w-5xl mx-auto px-6 pt-36 pb-24">
+    <div class="text-center mb-20">
+      <div class="flex flex-wrap justify-center gap-3 mb-6">
+        <span id="journey-type-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+          <span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span>
+          Student Journey
+        </span>
+        <span id="duration-badge" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-blue-950/40 border border-blue-400/20 text-blue-400 text-xs font-bold uppercase tracking-widest shadow-sm">
+          <i class="far fa-clock"></i>
+          5 Steps | ≈10 Minutes
+        </span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6 leading-tight">
+        How <span class="text-gradient-premium">Way2Better</span> Works
+      </h1>
+      <p class="text-slate-400 text-lg max-w-2xl mx-auto font-light leading-relaxed">
+        Learn how Way2Better helps students assess skills, build career-ready profiles, discover internships, and connect with employers through AI-powered career intelligence.
+      </p>
+
+      <!-- TOGGLE SWITCHER -->
+      <div class="flex justify-center mt-12 relative z-20">
+        <div class="inline-flex bg-white/5 border border-white/10 rounded-full p-1 shadow-inner">
+          <button id="toggle-student" class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-primary-300 text-slate-950 shadow-md">
+            For Students
+          </button>
+          <button id="toggle-institution" class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 text-slate-400 hover:text-white">
+            For Colleges & Institutions
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIMELINE CONTAINER -->
+    <div class="relative max-w-3xl mx-auto">
+      <!-- TIMELINE STEPS (STUDENT) -->
+      <div id="student-timeline" class="space-y-0">
+
+        <!-- Step 1 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-6 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-address-card text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 1 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Profile</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Create Your Profile</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Register, verify your account, complete your Career Readiness Assessment, and discover your core strengths. Your college verifies your academic profile.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Career Score Generated
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-brain text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:mr-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 2 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Analysis</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">AI Career Analysis</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Way2Better analyzes your skills, identifies gaps, and recommends personalized learning paths. Your college tracks your growth dynamically.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Skill Gap Identified
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-graduation-cap text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 3 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Learning</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Learn & Build Skills</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Complete courses, projects, certifications, and improve your Career Intelligence Score. Build and log verified achievements directly on the platform.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Resume Ready
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-briefcase text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:mr-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 4 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Opportunities</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Get Career Opportunities</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Receive internship recommendations, placement alerts, referrals, and employer opportunities. Invite friends, earn rewards, and grow your professional network.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Internship Recommendations
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-8">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 h-6 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-rocket text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 5 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Launch</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Launch Your Career</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Build your verified portfolio, track achievements, and continue growing with AI guidance. Connect with recruiters who discover students with the right skills.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Placement Ready
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INSTITUTION TIMELINE STEPS -->
+      <div id="institution-timeline" class="space-y-0 hidden">
+
+        <!-- Step 1 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-6 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-university text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 1 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Onboarding</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Onboard Your Institution</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Establish your secure institutional command center. Verify faculty accounts, map departmental structures, and sync student rosters with double-opt-in protection.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Command Center Active
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-chart-line text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:mr-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 2 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Analytics</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Map Student Competencies</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Monitor class-wide and individual skill progression in real-time. Placement officers and faculty analyze localized skill heatmaps and detect department-level competency gaps automatically.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Competency Maps Generated
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-shield-halved text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 3 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Verification</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Audit & Verify Credentials</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Review and digitally stamp academic records, project accomplishments, and extracurricular certifications. Build a secure, institution-vouched registry of student achievements that employers trust.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Tamper-Proof Directory Logged
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="relative flex flex-col md:flex-row-reverse items-start md:justify-between group pb-16">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-bullhorn text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:mr-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 4 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Placement</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Run Direct Placement Drives</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Coordinate directly with industry partners. Filter placement-ready candidates by scores, distribute targeted, category-classified drive invitations, and host exclusive mock assessments on-platform.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Placement Drives Live
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="relative flex flex-col md:flex-row items-start md:justify-between group pb-8">
+          <!-- Connector Segment -->
+          <div class="absolute left-8 md:left-1/2 top-0 h-6 w-0.5 bg-white/10 -translate-x-1/2 group-hover:bg-primary-300 group-hover:shadow-[0_0_10px_rgba(190,242,100,0.5)] transition-all duration-300 z-10"></div>
+          
+          <!-- Step Indicator -->
+          <div class="absolute left-8 md:left-1/2 -translate-x-1/2 z-20 flex items-center justify-center top-6">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B100C] to-[#16251b] border-2 border-primary-300/80 flex items-center justify-center text-primary-300 shadow-[0_0_20px_rgba(190,242,100,0.15)] group-hover:scale-110 group-hover:bg-primary-300 group-hover:text-slate-950 transition duration-300">
+              <i class="fas fa-award text-base"></i>
+            </div>
+          </div>
+          
+          <!-- Content Box -->
+          <div class="w-full md:w-[44%] ml-20 md:ml-auto">
+            <div class="glass-card-premium p-8 hover:border-primary-300/30 transition-all duration-300 hover:-translate-y-1 shadow-lg">
+              <div class="text-xs font-bold text-primary-300 uppercase tracking-widest mb-2 flex items-center gap-2">
+                <span>Step 5 of 5</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary-300"></span>
+                <span>Outcomes</span>
+              </div>
+              <h3 class="text-xl font-bold text-white mb-4">Scale Employability Metrics</h3>
+              <p class="text-slate-400 text-base font-light leading-relaxed">
+                Access automated institutional performance reports, track employment statistics, and share academic insights with accreditation boards to continuously improve placement results.
+              </p>
+              
+              <!-- Outcome Badge -->
+              <div class="mt-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-300/10 border border-primary-300/25 text-primary-300 text-xs font-semibold">
+                <i class="fas fa-circle-check"></i>
+                Accreditation Reports Ready
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="mt-24 text-center max-w-2xl mx-auto">
+      <div class="glass-card-premium p-12 border border-primary-300/10 hover:border-primary-300/20 transition-all duration-300 relative overflow-hidden group">
+        <!-- Accent Glow -->
+        <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-primary-300/10 blur-3xl group-hover:bg-primary-300/20 transition duration-500"></div>
+        <div class="absolute -left-20 -bottom-20 w-40 h-40 rounded-full bg-emerald-500/10 blur-3xl group-hover:bg-emerald-500/20 transition duration-500"></div>
+        
+        <h2 id="cta-title" class="text-3xl font-black text-white mb-4">Ready to begin your career journey?</h2>
+        <p id="cta-desc" class="text-slate-400 text-base mb-8 leading-relaxed">
+          Start your Career Intelligence Assessment today and accelerate your path to industry success.
+        </p>
+        <a id="cta-btn" href="/index.html?page=register" class="inline-flex items-center gap-2 px-8 py-4 bg-primary-300 hover:bg-primary-400 text-slate-950 font-extrabold rounded-full transition-all duration-300 transform hover:-translate-y-0.5 hover:shadow-[0_0_30px_rgba(190,242,100,0.3)] text-base">
+          Get Started
+          <i class="fas fa-arrow-right font-black"></i>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
+    <div class="w-full max-w-6xl mx-auto px-6 text-center">
+      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="/about.html" class="hover:text-primary-300">About Us</a>
+        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
+        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
+        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
+        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Toggle logic for Student vs Institution journeys
+    const btnStudent = document.getElementById('toggle-student');
+    const btnInstitution = document.getElementById('toggle-institution');
+    const timelineStudent = document.getElementById('student-timeline');
+    const timelineInstitution = document.getElementById('institution-timeline');
+    const badgeType = document.getElementById('journey-type-badge');
+    const badgeDuration = document.getElementById('duration-badge');
+    
+    const ctaTitle = document.getElementById('cta-title');
+    const ctaDesc = document.getElementById('cta-desc');
+    const ctaBtn = document.getElementById('cta-btn');
+
+    btnStudent.addEventListener('click', () => {
+      btnStudent.className = 'px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-primary-300 text-slate-950 shadow-md';
+      btnInstitution.className = 'px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 text-slate-400 hover:text-white';
+      
+      timelineStudent.classList.remove('hidden');
+      timelineInstitution.classList.add('hidden');
+      
+      badgeType.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span> Student Journey';
+      badgeDuration.innerHTML = '<i class="far fa-clock"></i> 5 Steps | ≈10 Minutes';
+      
+      ctaTitle.innerText = 'Ready to begin your career journey?';
+      ctaDesc.innerText = 'Start your Career Intelligence Assessment today and accelerate your path to industry success.';
+      ctaBtn.setAttribute('href', '/index.html?page=register');
+      ctaBtn.innerHTML = 'Get Started <i class="fas fa-arrow-right font-black"></i>';
+    });
+
+    btnInstitution.addEventListener('click', () => {
+      btnInstitution.className = 'px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 bg-primary-300 text-slate-950 shadow-md';
+      btnStudent.className = 'px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 text-slate-400 hover:text-white';
+      
+      timelineInstitution.classList.remove('hidden');
+      timelineStudent.classList.add('hidden');
+      
+      badgeType.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span> Institutional Intelligence';
+      badgeDuration.innerHTML = '<i class="fas fa-bolt"></i> 5 Steps | Quick Integration';
+      
+      ctaTitle.innerText = 'Ready to empower your institution?';
+      ctaDesc.innerText = 'Partner with Way2Better to automate student skills mapping, verify credentials, and boost placement rates.';
+      ctaBtn.setAttribute('href', '/contact.html');
+      ctaBtn.innerHTML = 'Contact for Partnership <i class="fas fa-arrow-right font-black"></i>';
+    });
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

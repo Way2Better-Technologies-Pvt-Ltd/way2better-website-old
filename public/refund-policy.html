@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refund & Cancellation Policy | Way2Better Technologies Pvt Ltd</title>
+  <meta name="description" content="Way2Better Technologies Pvt Ltd Refund & Cancellation Policy. Billing disputes, subscription cancellations, taxes, and money-back guarantee terms.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#bef264">
+  <script src="/assets/js/pwa-manager.js" defer></script>
+  <script src="/assets/js/config.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 300: '#bef264', 400: '#a3e635' },
+            slate: { 900: '#0B100C', 950: '#050805' }
+          },
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      background-color: #050805;
+      color: #e5e7eb;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #ffffff;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    .text-gradient-premium {
+      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar.scrolled {
+      background: rgba(5, 8, 5, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 8px 24px;
+      top: 10px;
+    }
+    .navbar nav a {
+      transition: all 0.3s ease;
+    }
+    .navbar nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(190, 242, 100, 0.3);
+    }
+    .nav-btn-white {
+      background: #ffffff;
+      color: #050805;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .nav-btn-white:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 24px;
+    }
+    .cursor-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, .06) 0%, rgba(16, 185, 129, .02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -9999px;
+      left: -9999px;
+      will-change: left, top;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+
+<body class="dark bg-[#050805]">
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-400 via-primary-300 to-blue-500 z-50 transition-all duration-100 animate-pulse" style="width: 0%;"></div>
+
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <a href="/" class="flex items-center group">
+      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
+      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+      <a href="/" class="group relative py-1 hover:text-white">Home</a>
+      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
+      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    </div>
+  </header>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 grid-bg opacity-35 pointer-events-none z-0"></div>
+  <div class="fixed top-[15%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary-300/5 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[15%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-950/20 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- CONTENT -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-36 pb-24">
+    <div class="text-center mb-12">
+      <span class="inline-flex items-center gap-1.5 mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span>
+        Billing & Payments
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
+        Refund & <span class="text-gradient-premium">Cancellation</span>
+      </h1>
+      
+      <!-- Metadata Badges -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-calendar-alt text-primary-300"></i>
+          Last Updated: June 25, 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="fas fa-glasses text-primary-300"></i>
+          Last Reviewed: June 25, 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-clock text-primary-300"></i>
+          Estimated Reading Time: 3 Minutes
+        </span>
+      </div>
+    </div>
+
+    <!-- Policy at a Glance Summary Card -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div class="glass-card-premium p-6 md:p-8 border border-primary-300/10 hover:border-primary-300/20 transition-all duration-300 relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-primary-300/5 blur-3xl"></div>
+        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fas fa-bolt text-primary-300"></i> Policy at a Glance
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-light text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Cancel anytime.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Access continues until the end of the billing period.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>First-time purchases are eligible for a refund within 7 days (subject to this policy).</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Enterprise plans are governed by separate agreements.</span>
+          </div>
+          <div class="flex items-center gap-2.5 md:col-span-2">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Refunds are returned to the original payment method.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Sticky Navigation Outline -->
+      <aside class="sticky top-32 lg:col-span-3 hidden lg:block space-y-4">
+        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Sections</h4>
+        <nav class="flex flex-col space-y-3 text-sm font-medium border-l border-white/5 pl-4">
+          <a href="#section-1" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">1. Cancellation</a>
+          <a href="#section-2" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">2. Refund Eligibility</a>
+          <a href="#section-3" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">3. Taxes & Fees</a>
+          <a href="#section-4" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">4. Disputes & Chargebacks</a>
+          <a href="#section-5" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">5. Processing Timelines</a>
+          <a href="#section-6" class="nav-link text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">6. Billing Support</a>
+        </nav>
+      </aside>
+
+      <!-- Main Text Block -->
+      <div class="lg:col-span-9 glass-card-premium p-8 md:p-12 space-y-12 text-slate-300 leading-relaxed font-light shadow-xl">
+        
+        <section id="section-1" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">1. Subscription Cancellation</h2>
+          <p>
+            You can cancel your subscription at any time. After cancellation, you will continue to have access to your subscription benefits until the end of your current billing period. After that, your account will revert to the applicable free plan, if available.
+          </p>
+          <p class="mt-4">
+            You can cancel your subscription through your <strong class="text-white">Dashboard Settings -> Subscription Management</strong> or by submitting a cancellation request to our billing support.
+          </p>
+        </section>
+
+        <section id="section-2" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">2. Refund Eligibility Guidelines</h2>
+          <p class="mb-4">We offer refunds under the following specific conditions:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>First-time Purchase:</strong> First-time individual subscriptions may be eligible for a refund if requested within 7 days of purchase and if the request meets the conditions described in this policy.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Service Disruptions:</strong> In the event of a significant verified service disruption that materially prevents access to paid features, eligible users may request an appropriate refund or pro-rated service credit.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-check text-[10px] text-primary-300"></i></span>
+              <span><strong>Enterprise Contracts:</strong> Enterprise subscriptions are governed by separate commercial agreements, which may contain different billing, renewal, and refund terms.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-ban text-[10px] text-red-400"></i></span>
+              <span><strong>Non-eligible:</strong> Renewal payments, promotional purchases, custom institutional accounts, or subscriptions suspended due to violation of our Terms of Service (e.g. email spamming or invitation abuse) are strictly non-refundable.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-3" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">3. Taxes and Fees</h2>
+          <p>
+            Applicable taxes, including GST where required, are included or charged separately as indicated during checkout and on your invoice.
+          </p>
+        </section>
+
+        <section id="section-4" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">4. Billing Disputes and Chargebacks</h2>
+          <p class="mb-4">We resolve payment disputes according to the following guidelines:</p>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-gavel text-[10px] text-primary-300"></i></span>
+              <span><strong>Dispute Notification:</strong> If you believe you have been billed incorrectly or have been double charged, you must report billing disputes within 30 days of the transaction date. We investigate and resolve disputes within 3 business days.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-emerald-950/50 border border-primary-300/20 flex items-center justify-center shrink-0 mt-0.5"><i class="fas fa-shield-halved text-[10px] text-primary-300"></i></span>
+              <span><strong>Chargebacks:</strong> If you believe a payment was made in error, please contact us before initiating a chargeback with your payment provider so we can investigate and resolve the issue promptly.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-5" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">5. Refund Processing Timelines</h2>
+          <p>
+            Refunds are initiated after approval. The time taken for the amount to appear depends on your payment provider or bank and may vary. Refunds are issued to the original payment method whenever possible.
+          </p>
+        </section>
+
+        <section id="section-6" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">6. Billing Support</h2>
+          <p>
+            For cancellation requests, refunds, or billing queries, please contact our billing support team at:
+            <br><strong class="text-white">Way2Better Billing & Support</strong>
+            <br>Email: <a href="mailto:billing@way2better.com" class="text-primary-300 hover:underline transition">billing@way2better.com</a> or <a href="mailto:info@way2better.com" class="text-primary-300 hover:underline transition">info@way2better.com</a>
+            <br>Registered Office: Way2Better Technologies Pvt Ltd, 116, 4th Floor, Kasi Arcade, Thiyagaraya Nagar, Chennai, Tamilnadu, India-600017
+          </p>
+        </section>
+
+        <!-- Dispute/Questions Callout Box -->
+        <div class="mt-8 p-6 rounded-2xl bg-primary-300/5 border border-primary-300/10 text-slate-300 text-sm">
+          <h4 class="font-bold text-white mb-2 flex items-center gap-2">
+            <i class="fas fa-question-circle text-primary-300"></i> Have questions before raising a dispute?
+          </h4>
+          <p class="font-light leading-relaxed">
+            Please contact our billing support desk at <a href="mailto:billing@way2better.com" class="text-primary-300 hover:underline">billing@way2better.com</a> first. 
+            Initiating chargebacks with banks can freeze your account access automatically due to fraud prevention rules, while our support team can resolve genuine billing errors within 3 business days.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-slate-900/80 border border-white/10 hover:border-primary-300/30 text-slate-400 hover:text-primary-300 flex items-center justify-center shadow-lg backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
+    <div class="w-full max-w-6xl mx-auto px-6 text-center">
+      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="/about.html" class="hover:text-primary-300">About Us</a>
+        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
+        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
+        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
+        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor glow follow logic
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+      
+      // Back to Top Button visibility
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (winScroll > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.remove('opacity-100');
+      }
+    });
+
+    // Back to Top click
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // IntersectionObserver to highlight current active section in sidebar
+    const sections = document.querySelectorAll('section[id^="section-"]');
+    const navLinks = document.querySelectorAll('aside nav a');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('text-primary-300', 'border-primary-300', 'border-l-2');
+              link.classList.remove('text-slate-400', 'border-transparent', 'border-l');
+              const icon = link.querySelector('i');
+              if (icon) {
+                icon.classList.add('text-primary-300');
+                icon.classList.remove('text-slate-500');
+              }
+            } else {
+              link.classList.remove('text-primary-300', 'border-primary-300', 'border-l-2');
+              link.classList.add('text-slate-400', 'border-transparent', 'border-l');
+              const icon = link.querySelector('i');
+              if (icon) {
+                icon.classList.remove('text-primary-300');
+                icon.classList.add('text-slate-500');
+              }
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Communication & Notification Policy | Way2Better</title>
+  <meta name="description" content="Way2Better Technologies Pvt Ltd Communication & Notification Policy. Read about our communication channels, notification preference settings, and anti-spam commitments.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#bef264">
+  <script src="/assets/js/pwa-manager.js" defer></script>
+  <script src="/assets/js/config.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { 300: '#bef264', 400: '#a3e635' },
+            slate: { 900: '#0B100C', 950: '#050805' }
+          },
+          fontFamily: { 
+            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      overflow-x: hidden;
+      background-color: #050805;
+      color: #e5e7eb;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      color: #ffffff;
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    .text-gradient-premium {
+      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientFlow 4s linear infinite;
+    }
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50% }
+      50% { background-position: 100% 50% }
+      100% { background-position: 0% 50% }
+    }
+    .navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 1200px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      padding: 10px 24px;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .navbar.scrolled {
+      background: rgba(5, 8, 5, 0.85);
+      border-color: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+      padding: 8px 24px;
+      top: 10px;
+    }
+    .navbar nav a {
+      transition: all 0.3s ease;
+    }
+    .navbar nav a:hover {
+      color: #ffffff;
+      text-shadow: 0 0 15px rgba(190, 242, 100, 0.3);
+    }
+    .nav-btn-white {
+      background: #ffffff;
+      color: #050805;
+      padding: 8px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .nav-btn-white:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+    .glass-card-premium {
+      background: rgba(255, 255, 255, .02);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .05);
+      border-radius: 24px;
+    }
+    .cursor-glow {
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190, 242, 100, .06) 0%, rgba(16, 185, 129, .02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      top: -9999px;
+      left: -9999px;
+      will-change: left, top;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050805;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1b261b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #bef264;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+  </style>
+</head>
+
+<body class="dark bg-[#050805]">
+  <!-- Reading Progress Bar -->
+  <div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-emerald-400 via-primary-300 to-blue-500 z-50 transition-all duration-100 animate-pulse" style="width: 0%;"></div>
+
+  <div id="cursor-glow" class="cursor-glow"></div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="navbar">
+    <a href="/" class="flex items-center group">
+      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
+      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+      <a href="/" class="group relative py-1 hover:text-white">Home</a>
+      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
+      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+    </nav>
+    <div class="flex items-center gap-6">
+      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    </div>
+  </header>
+
+  <!-- BACKGROUND DECORATIONS -->
+  <div class="fixed inset-0 grid-bg opacity-35 pointer-events-none z-0"></div>
+  <div class="fixed top-[15%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary-300/5 blur-[130px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[15%] right-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-950/20 blur-[130px] pointer-events-none z-0"></div>
+
+  <!-- CONTENT -->
+  <main class="relative z-10 w-full max-w-6xl mx-auto px-6 pt-36 pb-24">
+    <div class="text-center mb-12">
+      <span class="inline-flex items-center gap-1.5 mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-bold uppercase tracking-widest shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-primary-300 animate-pulse"></span>
+        Communication & Notification Policy
+      </span>
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight text-white mb-6">
+        Communication <span class="text-gradient-premium">Policy</span>
+      </h1>
+      
+      <!-- Metadata Badges -->
+      <div class="flex flex-wrap justify-center gap-3">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-calendar-alt text-primary-300"></i>
+          Last Updated: June 25, 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="fas fa-glasses text-primary-300"></i>
+          Last Reviewed: June 25, 2026
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium">
+          <i class="far fa-clock text-primary-300"></i>
+          Estimated Reading Time: 3 Minutes
+        </span>
+      </div>
+    </div>
+
+    <!-- Communication at a Glance Summary Card -->
+    <div class="max-w-4xl mx-auto mb-16">
+      <div class="glass-card-premium p-6 md:p-8 border border-primary-300/10 hover:border-primary-300/20 transition-all duration-300 relative overflow-hidden group">
+        <div class="absolute -right-20 -top-20 w-40 h-40 rounded-full bg-primary-300/5 blur-3xl"></div>
+        <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+          <i class="fas fa-bolt text-primary-300"></i> Communication at a Glance
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm font-light text-slate-300">
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>We only email registered or verified users.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>We never send unsolicited bulk or marketing emails.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Marketing and informational notifications can be disabled anytime.</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Service-critical and security alerts cannot be disabled.</span>
+          </div>
+          <div class="flex items-center gap-2.5 md:col-span-2">
+            <i class="fas fa-circle-check text-primary-300 text-base shrink-0"></i>
+            <span>Every non-transactional email includes a single-click unsubscribe option.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DOCUMENT LAYOUT -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Sticky Navigation Outline -->
+      <aside class="sticky top-32 lg:col-span-3 hidden lg:block space-y-4">
+        <h4 class="text-xs font-bold text-slate-500 uppercase tracking-widest mb-6">Sections</h4>
+        <nav class="flex flex-col space-y-3 text-sm font-medium border-l border-white/5 pl-4">
+          <a href="#section-1" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">1. Commitments</a>
+          <a href="#section-2" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">2. When We Contact You</a>
+          <a href="#section-3" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">3. Categorization</a>
+          <a href="#section-4" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">4. Preferences</a>
+          <a href="#section-5" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">5. One-Click Opt-Out</a>
+          <a href="#section-6" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">6. Bounce & Spam</a>
+          <a href="#section-7" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">7. Report Abuse</a>
+          <a href="#section-8" class="text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent">8. Questions & Contact</a>
+        </nav>
+      </aside>
+
+      <!-- Main Text Block -->
+      <div class="lg:col-span-9 glass-card-premium p-8 md:p-12 space-y-12 text-slate-300 leading-relaxed font-light shadow-xl">
+        
+        <section id="section-1" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">1. Our Commitment to Responsible Communications</h2>
+          <p>
+            At Way2Better, we believe in high-integrity, anti-spam, and responsible communication practices. 
+            We send notifications exclusively to users who have registered accounts, verified their email addresses via double opt-in (OTP), 
+            or have been directly invited by their verified educational institution. We continuously monitor delivery quality, bounce rates, spam complaints, and unsubscribe requests to maintain responsible and robust communication practices across all channels.
+          </p>
+        </section>
+
+        <section id="section-2" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">2. When We Contact You</h2>
+          <p class="mb-4">You can expect to receive notification messages from Way2Better in specific situations, including:</p>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-2.5">
+              <i class="fas fa-check text-xs text-primary-300 mt-1.5 shrink-0"></i>
+              <span><strong>Account Creation & Management:</strong> Verification OTPs, setup confirmation, or credential changes.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fas fa-check text-xs text-primary-300 mt-1.5 shrink-0"></i>
+              <span><strong>Academic Roster Onboarding:</strong> Direct invites from your verified college placement officers or coordinators.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fas fa-check text-xs text-primary-300 mt-1.5 shrink-0"></i>
+              <span><strong>Subscription & Transactions:</strong> Invoices, payment confirmations, and renewals managed via Razorpay.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fas fa-check text-xs text-primary-300 mt-1.5 shrink-0"></i>
+              <span><strong>Career Alignments:</strong> Real-time matching alerts for internship recommendations or placement referrals matching your readiness score.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i class="fas fa-check text-xs text-primary-300 mt-1.5 shrink-0"></i>
+              <span><strong>Platform Updates & Assessment:</strong> Learning reminders, skill gap progress updates, and platform announcements.</span>
+            </li>
+          </ul>
+        </section>
+
+        <section id="section-3" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">3. Categorization of Notifications</h2>
+          <p class="mb-6">We classify all outgoing notifications into two distinct categories to maintain clear boundaries:</p>
+          
+          <div class="grid md:grid-cols-2 gap-6 mt-4">
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                  <i class="fas fa-shield-alt text-primary-300"></i> Transactional Alerts
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  These are critical messages triggered by user actions or platform security requirements, including:
+                </p>
+                <ul class="list-disc pl-4 mt-2 text-xs text-slate-500 space-y-1.5">
+                  <li>Account verification OTPs</li>
+                  <li>Login verifications and security alerts</li>
+                  <li>Password reset instructions</li>
+                  <li>Payment confirmations & billing invoices</li>
+                  <li>Important legal policy updates</li>
+                </ul>
+              </div>
+              <p class="text-[10px] text-primary-300/80 mt-4 italic font-semibold border-t border-white/5 pt-2">
+                Note: Because these are system-critical, you cannot opt out of transactional communications.
+              </p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/10 flex flex-col justify-between">
+              <div>
+                <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                  <i class="fas fa-bullhorn text-primary-300"></i> Informational Content
+                </h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                  These keep you updated on learning pathways, assessment outputs, and opportunities, including:
+                </p>
+                <ul class="list-disc pl-4 mt-2 text-xs text-slate-500 space-y-1.5">
+                  <li>Internship alerts & matching job referrals</li>
+                  <li>Personalized career recommendations</li>
+                  <li>AI assessment reports & skill gap analysis</li>
+                  <li>Learning reminders & platform announcements</li>
+                  <li>Webinar & institutional event invitations</li>
+                </ul>
+              </div>
+              <p class="text-[10px] text-emerald-400 mt-4 font-semibold border-t border-white/5 pt-2">
+                These can be fully customized or disabled at any time.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-4" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">4. Managing Notification Preferences</h2>
+          <p class="mb-4">
+            You are in full control of the non-essential notifications you receive. To customize your settings:
+          </p>
+          <ol class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#16251b] border border-primary-300/25 flex items-center justify-center shrink-0 mt-0.5"><span class="text-xs font-bold text-primary-300">1</span></span>
+              <span>Log in to your account.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#16251b] border border-primary-300/25 flex items-center justify-center shrink-0 mt-0.5"><span class="text-xs font-bold text-primary-300">2</span></span>
+              <span>Navigate to your <strong>Dashboard -> Settings -> Notifications</strong> page.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#16251b] border border-primary-300/25 flex items-center justify-center shrink-0 mt-0.5"><span class="text-xs font-bold text-primary-300">3</span></span>
+              <span>Toggle on or off individual categories (e.g. Career Alerts, Newsletters) according to your preferences.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-5 h-5 rounded-full bg-[#16251b] border border-primary-300/25 flex items-center justify-center shrink-0 mt-0.5"><span class="text-xs font-bold text-primary-300">4</span></span>
+              <span>Click "Save Preferences" to update your delivery settings instantly.</span>
+            </li>
+          </ol>
+          
+          <p class="mt-6 text-sm text-slate-400 italic">
+            <strong>Communication Frequency:</strong> We strive to send only relevant communications and avoid excessive messaging. The frequency of informational notifications depends entirely on your settings and active engagement on the platform.
+          </p>
+        </section>
+
+        <section id="section-5" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">5. One-Click Opt-Out</h2>
+          <p>
+            Every informational or non-essential email sent by Way2Better contains a clear, visible **"Unsubscribe"** link in the footer. You can unsubscribe with a single click. Requests are processed promptly, and you will stop receiving the selected category of informational emails without needing to log in.
+          </p>
+        </section>
+
+        <section id="section-6" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">6. Handling Bounces and Complaints</h2>
+          <p>
+            We strictly respect recipient mailboxes. If an email address bounces (due to invalid or deactivated mailboxes), we immediately mark it as inactive and add it to our suppression list to prevent future sending attempts. Additionally, if a user flags our emails as spam, we process feedback loops instantly and unsubscribe the user from that category of communication.
+          </p>
+        </section>
+
+        <section id="section-7" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">7. Report Abuse & Suspicious Activity</h2>
+          <p>
+            If you receive a communication that appears suspicious, claims to be from Way2Better but contains links that do not match our domain, or if you believe someone has used your email address without authorization, contact us immediately at 
+            <a href="mailto:abuse@way2better.com" class="text-primary-300 hover:underline transition">abuse@way2better.com</a>. We will investigate the logs and take immediate remedial action.
+          </p>
+        </section>
+
+        <section id="section-8" class="scroll-mt-32">
+          <h2 class="text-2xl font-bold text-white mb-6 border-l-4 border-primary-300 pl-4">8. Questions & Support</h2>
+          <p>
+            If you have questions about our communication policies or want to report an issue, please reach out to:
+            <br><strong class="text-white">Way2Better Compliance Team</strong>
+            <br>Support Contact: <a href="mailto:info@way2better.com" class="text-primary-300 hover:underline transition">info@way2better.com</a>
+            <br>Abuse Desk: <a href="mailto:abuse@way2better.com" class="text-primary-300 hover:underline transition">abuse@way2better.com</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-slate-900/80 border border-white/10 hover:border-primary-300/30 text-slate-400 hover:text-primary-300 flex items-center justify-center shadow-lg backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300 z-50">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
+    <div class="w-full max-w-6xl mx-auto px-6 text-center">
+      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="/about.html" class="hover:text-primary-300">About Us</a>
+        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
+        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
+        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
+        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
+        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cursor glow follow logic
+    const cursor = document.getElementById('cursor-glow');
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+    });
+
+    // Reading Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      document.getElementById('progress-bar').style.width = scrolled + '%';
+      
+      // Back to Top Button visibility
+      const backToTopBtn = document.getElementById('back-to-top');
+      if (winScroll > 300) {
+        backToTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.add('opacity-100');
+      } else {
+        backToTopBtn.classList.add('opacity-0', 'pointer-events-none');
+        backToTopBtn.classList.remove('opacity-100');
+      }
+    });
+
+    // Back to Top click
+    document.getElementById('back-to-top').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // IntersectionObserver to highlight current active section in sidebar
+    const sections = document.querySelectorAll('section[id^="section-"]');
+    const navLinks = document.querySelectorAll('aside nav a');
+
+    const observerOptions = {
+      root: null,
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: 0
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            if (link.getAttribute('href') === `#${id}`) {
+              link.className = 'text-primary-300 hover:text-primary-400 transition pl-1 border-l-2 border-primary-300';
+            } else {
+              link.className = 'text-slate-400 hover:text-primary-300 transition pl-1 border-l border-transparent';
+            }
+          });
+        }
+      });
+    }, observerOptions);
+
+    sections.forEach(section => observer.observe(section));
+  </script>
+  <script>
+    document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const btn = document.getElementById('newsletter-btn');
+      const successMsg = document.getElementById('newsletter-success');
+      const errorMsg = document.getElementById('newsletter-error');
+      
+      if (!emailInput || !emailInput.value) return;
+      
+      const email = emailInput.value;
+      btn.disabled = true;
+      successMsg.classList.add('hidden');
+      errorMsg.classList.add('hidden');
+      
+      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+        ? 'http://localhost:5500/api' 
+        : '/api';
+        
+      try {
+        const response = await fetch(`${API_BASE}/subscribe`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ email }),
+        });
+        
+        const data = await response.json();
+        if (response.ok && data.success) {
+          successMsg.classList.remove('hidden');
+          emailInput.value = '';
+        } else {
+          errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
+          errorMsg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error('Subscription error:', err);
+        errorMsg.textContent = 'Network error. Please try again.';
+        errorMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>
+</body>
+
+</html>

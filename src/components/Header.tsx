@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { CONFIG } from '../config/urls';
 
 export function Header() {
   const [navDarkText, setNavDarkText] = useState(false);
@@ -62,18 +61,12 @@ export function Header() {
         </div>
 
         <div className="relative z-10 flex items-center gap-2 md:gap-4">
-          <a
-            href={CONFIG.LOGIN_URL}
-            className={`hidden md:block text-sm font-bold transition-colors duration-500 ${navDarkText ? 'text-slate-700 hover:text-primary-600' : 'text-slate-300 hover:text-white'}`}
-          >
-            Log in
-          </a>
-          <a
-            href={CONFIG.REGISTER_URL}
-            className="hidden md:flex bg-white text-slate-950 px-5 py-2 rounded-full text-sm font-bold hover:bg-slate-200 transition-all items-center gap-2 shadow-sm"
-          >
-            Get Started
-          </a>
+          <span className={`hidden md:inline-block text-xs font-bold px-3 py-1.5 rounded-full border select-none ${navDarkText ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-white/5 text-slate-400 border-white/10'}`}>
+            Platform Under Final Testing
+          </span>
+          <span className="hidden md:inline-block bg-[#65a30d] text-white px-5 py-2 rounded-full text-sm font-bold select-none shadow-sm">
+            Launching Soon
+          </span>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -85,16 +78,24 @@ export function Header() {
         </div>
       </nav>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Menu Drawer with Backdrop */}
       <AnimatePresence>
         {isMenuOpen && (
-          <motion.div
-            initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 w-[280px] border-l border-white/10 z-[110] p-8 flex flex-col md:hidden backdrop-blur-2xl bg-black/80 shadow-2xl overflow-y-auto"
-          >
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMenuOpen(false)}
+              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[105] md:hidden"
+            />
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="fixed inset-y-0 right-0 w-[280px] border-l border-white/10 z-[110] p-8 flex flex-col md:hidden backdrop-blur-2xl bg-black/80 shadow-2xl overflow-y-auto"
+            >
             <div className="flex items-center justify-between mb-12">
               <span className="text-xl font-black text-gradient-premium">Menu</span>
               <button
@@ -119,22 +120,23 @@ export function Header() {
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.1 * i }}
                   onClick={() => setIsMenuOpen(false)}
-                  className={`transition-colors ${link.active ? 'text-primary-300 underline underline-offset-8 decoration-2' : 'text-slate-300 hover:text-primary-300'}`}
+                  className={`transition-colors ${link.active && link.name === "Home" ? 'text-primary-300 underline underline-offset-8 decoration-2' : 'text-slate-300 hover:text-primary-300'}`}
                 >
                   {link.name}
                 </motion.a>
               ))}
             </div>
 
-            <div className="mt-auto space-y-4">
-              <a
-                href={CONFIG.REGISTER_URL}
-                className="flex items-center justify-center gap-2 w-full bg-white text-slate-950 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-              >
-                Get Started
-              </a>
+            <div className="mt-auto space-y-3 flex flex-col items-center">
+              <span className="text-xs text-slate-400 font-bold text-center">
+                Platform Under Final Testing
+              </span>
+              <span className="w-full text-center bg-[#65a30d] text-white py-4 rounded-2xl font-black text-sm select-none shadow-md">
+                Launching Soon
+              </span>
             </div>
           </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

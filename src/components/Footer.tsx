@@ -12,6 +12,7 @@ export function Footer() {
   const [sessionId, setSessionId] = useState('');
   const [formSessionToken, setFormSessionToken] = useState('');
   const [turnstileEnabled, setTurnstileEnabled] = useState(false);
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState('');
   const formLoadedAtRef = useRef<number>(Date.now());
   const turnstileRef = useRef<HTMLDivElement | null>(null);
@@ -19,27 +20,44 @@ export function Footer() {
 
   useEffect(() => {
     let active = true;
-    fetchFormSecurityConfig('newsletter').then(async (cfg) => {
+    fetchFormSecurityConfig('newsletter').then((cfg) => {
       if (!active) return;
       setSessionId(cfg.sessionId);
       setFormSessionToken(cfg.formSessionToken);
       if (cfg.turnstileEnabled && cfg.turnstileSiteKey) {
+        setTurnstileSiteKey(cfg.turnstileSiteKey);
         setTurnstileEnabled(true);
-        const ok = await loadTurnstileScript();
-        if (active && ok && window.turnstile && turnstileRef.current && !turnstileWidgetIdRef.current) {
-          turnstileWidgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-            sitekey: cfg.turnstileSiteKey,
-            theme: 'dark',
-            action: 'newsletter_subscribe',
-            callback: (tok) => setTurnstileToken(tok),
-            'expired-callback': () => setTurnstileToken(''),
-            'error-callback': () => setTurnstileToken('')
-          });
-        }
       }
     });
     return () => { active = false; };
   }, []);
+
+  useEffect(() => {
+    if (!turnstileEnabled || !turnstileSiteKey) return;
+    let active = true;
+    loadTurnstileScript().then((ok) => {
+      if (!active || !ok || !window.turnstile || !turnstileRef.current || turnstileWidgetIdRef.current) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'dark',
+        action: 'newsletter_subscribe',
+        callback: (tok) => setTurnstileToken(tok),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken('')
+      });
+    });
+    return () => {
+      active = false;
+      if (window.turnstile && turnstileWidgetIdRef.current) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {
+          // Ignore cleanup errors
+        }
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [turnstileEnabled, turnstileSiteKey]);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();

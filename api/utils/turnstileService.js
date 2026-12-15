@@ -180,7 +180,8 @@ export async function verifyTurnstileToken({
   let verifyRes;
   try {
     if (typeof customVerifier === 'function') {
-      verifyRes = await customVerifier({ token: cleanToken, ip, expectedAction });
+      const primaryExpectedAction = Array.isArray(expectedAction) ? expectedAction[0] || '' : expectedAction;
+      verifyRes = await customVerifier({ token: cleanToken, ip, expectedAction: primaryExpectedAction });
     } else {
       const secret = String(process.env.TURNSTILE_SECRET_KEY || '').trim();
       if (!secret) {
@@ -232,7 +233,10 @@ export async function verifyTurnstileToken({
   // Verify expected action when both expectedAction and response action are present
   if (expectedAction && verifyRes.action) {
     const returnedAction = String(verifyRes.action).trim().toLowerCase();
-    if (returnedAction !== String(expectedAction).trim().toLowerCase()) {
+    const allowedActions = (Array.isArray(expectedAction) ? expectedAction : [expectedAction])
+      .map((a) => String(a || '').trim().toLowerCase())
+      .filter(Boolean);
+    if (allowedActions.length > 0 && !allowedActions.includes(returnedAction)) {
       return {
         valid: false,
         code: 'TURNSTILE_ACTION_MISMATCH',

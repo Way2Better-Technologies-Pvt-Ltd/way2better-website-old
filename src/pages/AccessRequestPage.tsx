@@ -231,9 +231,21 @@ export function AccessRequestPage() {
   const [captchaAnswer, setCaptchaAnswer] = useState('');
   const [formSessionToken, setFormSessionToken] = useState('');
   const [turnstileEnabled, setTurnstileEnabled] = useState(false);
+  const [turnstileSiteKey, setTurnstileSiteKey] = useState<string | null>(null);
   const [turnstileToken, setTurnstileToken] = useState('');
   const turnstileRef = useRef<HTMLDivElement | null>(null);
   const turnstileWidgetIdRef = useRef<string | null>(null);
+
+  const resetTurnstileWidget = () => {
+    setTurnstileToken('');
+    if (window.turnstile && turnstileWidgetIdRef.current) {
+      try {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      } catch {
+        // Ignore reset errors if widget was unmounted
+      }
+    }
+  };
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
@@ -243,26 +255,44 @@ export function AccessRequestPage() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     document.title = 'Free Trial & Platform Access Request | Way2Better';
     let active = true;
-    fetchFormSecurityConfig('access_request', sessionId).then(async (cfg) => {
+    fetchFormSecurityConfig('access_request', sessionId).then((cfg) => {
       if (!active) return;
       if (cfg.formSessionToken) setFormSessionToken(cfg.formSessionToken);
       if (cfg.turnstileEnabled && cfg.turnstileSiteKey) {
+        setTurnstileSiteKey(cfg.turnstileSiteKey);
         setTurnstileEnabled(true);
-        const ok = await loadTurnstileScript();
-        if (active && ok && window.turnstile && turnstileRef.current && !turnstileWidgetIdRef.current) {
-          turnstileWidgetIdRef.current = window.turnstile.render(turnstileRef.current, {
-            sitekey: cfg.turnstileSiteKey,
-            theme: 'light',
-            action: 'access_request',
-            callback: (tok) => setTurnstileToken(tok),
-            'expired-callback': () => setTurnstileToken(''),
-            'error-callback': () => setTurnstileToken('')
-          });
-        }
       }
     });
     return () => { active = false; };
   }, [sessionId]);
+
+  // Mount Cloudflare Turnstile widget strictly after the container ref is in the DOM
+  useEffect(() => {
+    if (!turnstileEnabled || !turnstileSiteKey) return;
+    let active = true;
+    loadTurnstileScript().then((ok) => {
+      if (!active || !ok || !window.turnstile || !turnstileRef.current || turnstileWidgetIdRef.current) return;
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: turnstileSiteKey,
+        theme: 'light',
+        action: 'access_request',
+        callback: (tok) => setTurnstileToken(tok),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken('')
+      });
+    });
+    return () => {
+      active = false;
+      if (window.turnstile && turnstileWidgetIdRef.current) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {
+          // Ignore cleanup errors
+        }
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, [turnstileEnabled, turnstileSiteKey]);
 
   // Resend OTP 60-second countdown timer
   useEffect(() => {
@@ -342,6 +372,8 @@ export function AccessRequestPage() {
       });
 
       const data = await response.json();
+      // Reset single-use Turnstile widget so a fresh token is ready for final form submission (or retry)
+      resetTurnstileWidget();
 
       if (response.status === 428 && data.captchaRequired && data.captcha) {
         setCaptchaPrompt({

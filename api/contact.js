@@ -26,7 +26,7 @@ export default async function handler(req, res) {
       requireName: true,
       requireMessage: true,
       existingRecords: existingEnquiries,
-      turnstileAction: 'contact_form'
+      turnstileAction: ['contact', 'contact_form']
     });
 
     if (!guard.ok) {

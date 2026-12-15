@@ -115,7 +115,7 @@ export default async function handler(req, res) {
       requireTurnstile: true,
       requireName: false,
       requireMessage: false,
-      turnstileAction: 'newsletter_subscribe'
+      turnstileAction: ['newsletter', 'newsletter_subscribe']
     });
 
     if (!guard.ok) {

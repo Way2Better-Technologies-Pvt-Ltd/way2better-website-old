@@ -165,7 +165,7 @@ export default async function handler(req, res) {
       const turnstileCheck = await verifyTurnstileToken({
         token: turnstileToken,
         ip: clientIp,
-        expectedAction: 'otp_send',
+        expectedAction: ['otp_send', formType],
         customVerifier: typeof req._turnstileVerifier === 'function' ? req._turnstileVerifier : null
       });
       if (!turnstileCheck.valid) {

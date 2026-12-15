@@ -2,41 +2,37 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/assets/css/navigation.css">
+  <script src="/assets/js/navigation.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="/logo.png" fetchpriority="high">
   <title>Way2Better - Plans & Pricing</title>
   <meta name="description"
     content="Explore Way2Better's pricing plans — from a free 3-day trial to premium AI-powered career intelligence. Find the plan that scales with your ambition.">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#bef264">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <script src="/assets/js/pwa-manager.js" defer></script>
   <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/form-security.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/scroll-reveal.css">
+  <link rel="stylesheet" href="/assets/css/brand-theme.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css">
+  <link rel="stylesheet" href="/assets/css/navbar-theme.css">
+  <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=a621bac277b5">
+  <script src="/assets/js/scroll-reveal.js" defer></script>
+  <script src="/assets/js/navbar-theme.js" defer></script>
+  <script src="/assets/js/mobile-nav.js?v=a621bac277b5" defer></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
     rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: { 300: '#bef264', 400: '#a3e635' },
-            slate: { 900: '#0B100C', 950: '#050805' }
-          },
-          fontFamily: { sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif'] }
-        }
-      }
-    }
-  </script>
 
   <style>
     :root {
-      --primary: #bef264;
+      --primary: #67e8f9;
       --primary-dark: #050805;
     }
 
@@ -58,7 +54,7 @@
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #3b82f6, #818cf8, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -68,7 +64,7 @@
 
     /* ================= PREMIUM GRADIENT TEXT ================= */
     .text-gradient-premium {
-      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #3b82f6, #818cf8, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -93,21 +89,31 @@
     /* ================= PILL NAVBAR ================= */
     .navbar {
       position: fixed;
-      top: 20px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 90%;
+      width: 95%;
       max-width: 1200px;
       z-index: 100;
       background: rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      padding: 10px 24px;
+      border-radius: 9999px;
+      padding: 6px 16px;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        top: 20px;
+        width: 90%;
+        padding: 10px 24px;
+      }
     }
 
     .navbar.scrolled {
@@ -159,7 +165,7 @@
       width: 800px;
       height: 800px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(190, 242, 100, .15) 0%, rgba(16, 185, 129, .07) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(34, 211, 238, .12) 0%, rgba(56, 189, 248, .05) 40%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       transform: translate(-50%, -50%);
@@ -173,11 +179,11 @@
 
       0%,
       100% {
-        box-shadow: 0 0 10px 2px rgba(190, 242, 100, 0.25);
+        box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.16);
       }
 
       50% {
-        box-shadow: 0 0 50px 18px rgba(190, 242, 100, 0.5), 0 0 80px 25px rgba(190, 242, 100, 0.15);
+        box-shadow: 0 0 35px 12px rgba(34, 211, 238, 0.28), 0 0 60px 18px rgba(56, 189, 248, 0.08);
       }
     }
 
@@ -190,11 +196,11 @@
 
       0%,
       100% {
-        box-shadow: 0 0 20px rgba(190, 242, 100, 0.25), 0 0 40px rgba(190, 242, 100, 0.1);
+        box-shadow: 0 0 20px rgba(6, 78, 59, 0.25), 0 0 40px rgba(6, 78, 59, 0.1);
       }
 
       50% {
-        box-shadow: 0 0 45px rgba(190, 242, 100, 0.55), 0 0 80px rgba(190, 242, 100, 0.2);
+        box-shadow: 0 0 40px rgba(6, 78, 59, 0.5), 0 0 70px rgba(6, 78, 59, 0.2);
       }
     }
 
@@ -204,12 +210,12 @@
 
     @keyframes cardHighlight {
       0%, 100% {
-        border-color: rgba(190, 242, 100, 0.3);
-        box-shadow: 0 0 20px rgba(190, 242, 100, 0.2);
+        border-color: rgba(37, 99, 235, 0.3);
+        box-shadow: 0 0 20px rgba(37, 99, 235, 0.16);
       }
       50% {
-        border-color: rgba(190, 242, 100, 1);
-        box-shadow: 0 0 40px rgba(190, 242, 100, 0.6);
+        border-color: rgba(56, 189, 248, 0.75);
+        box-shadow: 0 0 35px rgba(37, 99, 235, 0.3);
       }
     }
 
@@ -232,75 +238,275 @@
       animation: iconPulseGlow 3s ease-in-out infinite !important;
     }
 
-    @media (max-width: 1100px) {
-
-      main {
-        padding-top: 100px !important;
-      }
-
-      section {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
-      }
+    /* Grid background overlay */
+    .bg-grid-overlay {
+      background-size: 50px 50px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
     }
 
+    /* ================= LIGHT THEME SECTION OVERRIDES ================= */
+    .bg-light-theme {
+      background-color: #f4f8fc !important;
+      color: #334155 !important;
+    }
 
-    section {
-      padding: 2rem 0;
+    .bg-light-theme h1, 
+    .bg-light-theme h2, 
+    .bg-light-theme h3, 
+    .bg-light-theme h4, 
+    .bg-light-theme h5, 
+    .bg-light-theme h6 {
+      color: #0f172a !important;
+    }
+
+    /* Pricing Cards in Light Theme */
+    .bg-light-theme .pricing-card {
+      background: #ffffff !important;
+      border: 1px solid rgba(51, 65, 85, 0.12) !important;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05) !important;
+    }
+
+    .bg-light-theme .pricing-card:hover {
+      box-shadow: 0 16px 40px rgba(30, 64, 175, 0.10) !important;
+      border-color: rgba(37, 99, 235, 0.35) !important;
+      transform: translateY(-5px);
+    }
+
+    .bg-light-theme .card-title {
+      color: #0f172a !important;
+    }
+
+    .bg-light-theme .card-desc {
+      color: #475569 !important;
+    }
+
+    .bg-light-theme .current-price {
+      color: #0f172a !important;
+    }
+
+    .bg-light-theme .old-price {
+      color: #64748B !important;
+    }
+
+    .bg-light-theme .price-period {
+      color: #475569 !important;
+    }
+
+    .bg-light-theme .price-subtext {
+      color: #64748B !important;
+    }
+
+    .bg-light-theme .feature-list {
+      border-top: 1px solid rgba(51, 65, 85, 0.10) !important;
+    }
+
+    .bg-light-theme .feature-item {
+      color: #334155 !important;
+    }
+
+    .bg-light-theme .feature-item strong {
+      color: #0f172a !important;
+    }
+
+    .bg-light-theme .feature-icon {
+      color: #0369a1 !important;
+    }
+
+    .bg-light-theme .feature-icon.cross {
+      color: #94A3B8 !important;
+    }
+
+    .bg-light-theme .card-btn.btn-outline {
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 50%, #e2e8f0 100%) !important;
+      border-radius: 9999px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+    }
+
+    .bg-light-theme .card-btn.btn-outline:hover {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #cbd5e1 100%) !important;
+      color: #0284c7 !important;
+      border-color: #94a3b8 !important;
+    }
+
+    .bg-light-theme .card-btn.btn-solid {
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 9999px !important;
+      font-weight: 800 !important;
+      box-shadow: 0 4px 15px rgba(29, 78, 216, 0.35) !important;
+    }
+
+    .bg-light-theme .card-btn.btn-solid:hover {
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0369a1 100%) !important;
+      box-shadow: 0 8px 25px rgba(29, 78, 216, 0.5) !important;
+    }
+
+    .bg-light-theme .role-basic {
+      background: #eff6ff !important;
+      color: #1d4ed8 !important;
+    }
+
+    .bg-light-theme .role-pro {
+      background: #ecfeff !important;
+      color: #0e7490 !important;
+    }
+
+    .bg-light-theme .role-premium {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+    }
+
+    .bg-light-theme .role-enterprise {
+      background: #f0f9ff !important;
+      color: #075985 !important;
+    }
+
+    .bg-light-theme .savings-badge {
+      background: #eff6ff !important;
+      color: #1e40af !important;
+      border: 1px solid #bfdbfe !important;
+    }
+
+    .bg-light-theme .yearly-benefit-badge {
+      background: #E0F2FE !important;
+      color: #075985 !important;
+      border: 1px solid #BAE6FD !important;
+    }
+
+    /* Pro Plan in Light Theme */
+    .bg-light-theme .premium-pricing-card {
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-color: #2563eb;
+      background: #ffffff !important;
+      box-shadow: 0 12px 40px rgba(37, 99, 235, 0.10);
+    }
+
+    .bg-light-theme .premium-pricing-card:hover {
+      border-color: #1e40af !important;
+      box-shadow: 0 20px 50px rgba(37, 99, 235, 0.16) !important;
+      animation-play-state: paused;
+    }
+
+    .bg-light-theme .premium-pricing-card .card-title,
+    .bg-light-theme .premium-pricing-card .current-price {
+      color: #1e40af !important;
+    }
+
+    .bg-light-theme .most-popular {
+      background: #1e40af !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 15px rgba(30, 64, 175, 0.24) !important;
+    }
+
+    /* Institution Card in Light Theme */
+    .bg-light-theme .institution-card {
+      background: #f8fafc !important;
+      border: 1.5px solid rgba(51, 65, 85, 0.18) !important;
+    }
+
+    .bg-light-theme .institution-btn {
+      border: 1.5px solid #0e7490 !important;
+      color: #0e7490 !important;
+      background: transparent !important;
+    }
+
+    .bg-light-theme .institution-btn:hover {
+      background: #0e7490 !important;
+      color: #ffffff !important;
+    }
+
+    /* Revert dark elements nested in light theme */
+    .bg-light-theme .dark-card-override h1,
+    .bg-light-theme .dark-card-override h2,
+    .bg-light-theme .dark-card-override h3,
+    .bg-light-theme .dark-card-override h4,
+    .bg-light-theme .dark-card-override h5,
+    .bg-light-theme .dark-card-override h6 {
+      color: #ffffff !important;
+    }
+
+    .bg-light-theme .dark-card-override {
+      color: #e5e7eb !important;
+    }
+
+    /* FAQ in Light Theme */
+    .bg-light-theme .faq-item {
+      background: #ffffff !important;
+      border: 1px solid rgba(51, 65, 85, 0.12) !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03) !important;
+    }
+
+    .bg-light-theme .faq-item:hover {
+      border-color: rgba(37, 99, 235, 0.35) !important;
+      box-shadow: 0 6px 20px rgba(30, 64, 175, 0.08) !important;
+    }
+
+    .bg-light-theme .faq-summary {
+      color: #0f172a !important;
+      font-weight: 700 !important;
+    }
+
+    .bg-light-theme .faq-icon {
+      color: #0369a1 !important;
+    }
+
+    .bg-light-theme details[open] .faq-icon {
+      color: #2563eb !important;
+    }
+
+    .bg-light-theme .faq-answer {
+      color: #334155 !important;
+      line-height: 1.6 !important;
+    }
+
+    .bg-light-theme details[open] .faq-answer {
+      border-top: 1px solid rgba(51, 65, 85, 0.10) !important;
     }
 
     /* ================= TOGGLE ================= */
     .toggle-wrapper {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 1.5rem;
-      margin-bottom: 2rem;
+      display: inline-flex;
+      padding: 6px;
+      gap: 6px;
+      margin: 1.5rem 0 1rem;
+      border: 1px solid rgba(56, 189, 248, .3);
+      border-radius: 999px;
+      background: #0f172a;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, .25);
     }
-
     .toggle-label {
-      font-weight: 700;
-      color: #475569;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-size: .85rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      background: transparent;
       cursor: pointer;
-      transition: color 0.3s ease;
-      font-size: 0.95rem;
+      transition: background .2s, color .2s;
     }
-
-    .toggle-label.active {
-      color: #ffffff;
+    .toggle-label.active { background: #1d4ed8; color: white; }
+    .toggle-label:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+    .best-value {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      font-size: .6rem;
+      background: #cffafe;
+      color: #164e63;
     }
-
-    .toggle-switch {
-      position: relative;
-      width: 56px;
-      height: 30px;
-      background: #1e293b;
-      border-radius: 99px;
-      cursor: pointer;
-      transition: background 0.3s ease;
-      border: 1px solid rgba(255, 255, 255, .1);
-    }
-
-    .toggle-switch.active {
-      background: #bef264;
-    }
-
-    .toggle-handle {
-      position: absolute;
-      top: 3px;
-      left: 3px;
-      width: 24px;
-      height: 24px;
-      background: white;
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    }
-
-    .toggle-switch.active .toggle-handle {
-      transform: translateX(26px);
-    }
+    .pricing-card[data-plan] .price-row { flex-wrap: wrap; }
+    .pricing-card[data-plan] .current-price { font-size: clamp(2rem, 2.8vw, 2.75rem); }
+    .billing-note, .reference-note { font-size: .72rem; color: #64748b; line-height: 1.5; margin-top: 6px; }
+    @media (max-width: 380px) { .toggle-label { padding: 12px; } }
 
     /* ================= PRICING CARDS ================= */
     .pricing-card {
@@ -318,7 +524,7 @@
     .pricing-card:hover {
       transform: translateY(-5px);
       box-shadow: 0 20px 40px rgba(0, 0, 0, .4);
-      border-color: rgba(190, 242, 100, .2);
+      border-color: rgba(56, 189, 248, .25);
       z-index: 10;
     }
 
@@ -352,13 +558,13 @@
     }
 
     .role-premium {
-      background: rgba(190, 242, 100, .1);
-      color: #bef264;
+      background: rgba(56, 189, 248, .1);
+      color: #38bdf8;
     }
 
     .role-enterprise {
-      background: rgba(52, 211, 153, .1);
-      color: #34d399;
+      background: rgba(34, 211, 238, .1);
+      color: #22d3ee;
     }
 
     .card-desc {
@@ -403,14 +609,22 @@
       color: #6b7280;
       font-weight: 500;
       font-size: 0.85rem;
+      transition: opacity .2s;
+    }
+
+    .price-subtext {
+      color: #94a3b8;
+      font-weight: 400;
+      font-size: 0.75rem;
+      transition: opacity .2s;
     }
 
     .savings-badge {
       font-size: 0.75rem;
       font-weight: 700;
-      color: #bef264;
-      background-color: rgba(190, 242, 100, .1);
-      border: 1px solid rgba(190, 242, 100, .2);
+      color: #67e8f9;
+      background-color: rgba(56, 189, 248, .10);
+      border: 1px solid rgba(56, 189, 248, .22);
       padding: 4px 8px;
       border-radius: 4px;
       margin-top: 6px;
@@ -423,6 +637,30 @@
     }
 
     .savings-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
+      height: auto;
+      margin-top: 6px;
+    }
+
+    .yearly-benefit-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background-color: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-5px);
+      transition: all 0.3s ease;
+      height: 0;
+      overflow: hidden;
+    }
+
+    .yearly-benefit-badge.visible {
       opacity: 1;
       transform: translateY(0);
       height: auto;
@@ -449,7 +687,7 @@
     }
 
     .feature-icon {
-      color: #bef264;
+      color: #67e8f9;
       margin-top: 2px;
       flex-shrink: 0;
       font-size: 0.85rem;
@@ -461,8 +699,8 @@
 
     .card-btn {
       margin-top: 1.5rem;
-      padding: 0.85rem;
-      border-radius: 10px;
+      padding: 0.85rem 1.5rem;
+      border-radius: 9999px !important;
       font-weight: 700;
       text-align: center;
       transition: all 0.2s ease;
@@ -475,40 +713,64 @@
     }
 
     .btn-outline {
-      border: 1px solid rgba(255, 255, 255, .15);
-      color: #e5e7eb;
-      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%) !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
     }
 
     .btn-outline:hover {
-      border-color: rgba(190, 242, 100, .4);
-      background: rgba(190, 242, 100, .05);
-      color: #bef264;
+      border-color: rgba(255, 255, 255, 0.3) !important;
+      background: linear-gradient(135deg, #1e293b 0%, #334155 50%, #1e293b 100%) !important;
+      color: #ffffff !important;
     }
 
     .btn-solid {
-      background: #bef264;
-      color: #050805;
-      box-shadow: 0 4px 20px rgba(190, 242, 100, .2);
+      background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0284c7 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+      border-radius: 9999px !important;
+      box-shadow: 0 4px 20px rgba(29, 78, 216, 0.35) !important;
     }
 
     .btn-solid:hover {
-      background: #a3e635;
+      background: linear-gradient(135deg, #1e40af 0%, #1d4ed8 50%, #0369a1 100%) !important;
+      color: #ffffff !important;
       transform: translateY(-1px);
-      box-shadow: 0 8px 25px rgba(190, 242, 100, .3);
+      box-shadow: 0 8px 25px rgba(29, 78, 216, 0.5) !important;
+    }
+
+    @keyframes premium-card-glow {
+      0%, 100% {
+        border-color: #2563eb;
+        box-shadow: 0 12px 40px rgba(37, 99, 235, 0.10);
+      }
+      50% {
+        border-color: #38bdf8;
+        box-shadow: 0 16px 44px rgba(37, 99, 235, 0.20), 0 0 22px rgba(56, 189, 248, 0.12);
+      }
     }
 
     /* PREMIUM CARD */
     .premium-pricing-card {
-      border: 2px solid rgba(190, 242, 100, .3) !important;
-      background: rgba(190, 242, 100, .04) !important;
-      box-shadow: 0 10px 40px rgba(190, 242, 100, .1);
+      border-width: 1px !important;
+      border-style: solid !important;
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, .025) !important;
+      box-shadow: 0 10px 40px rgba(30, 64, 175, .10);
       transform: scale(1.02);
       z-index: 5;
+      animation: premium-card-glow 4s ease-in-out infinite;
     }
 
     .premium-pricing-card:hover {
       transform: scale(1.03) translateY(-5px);
+      animation-play-state: paused;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .premium-pricing-card { animation: none; }
     }
 
     .most-popular {
@@ -516,8 +778,8 @@
       top: -14px;
       left: 50%;
       transform: translateX(-50%);
-      background: #bef264;
-      color: #050805;
+      background: #1e40af;
+      color: #ffffff;
       padding: 4px 14px;
       border-radius: 99px;
       font-size: 0.75rem;
@@ -525,7 +787,7 @@
       white-space: nowrap;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      box-shadow: 0 4px 15px rgba(190, 242, 100, .4);
+      box-shadow: 0 4px 15px rgba(30, 64, 175, .24);
     }
 
     /* ================= TOOLTIP ================= */
@@ -538,7 +800,7 @@
     }
 
     .tooltip-icon:hover {
-      color: #bef264;
+      color: #67e8f9;
     }
 
     .tooltip-icon:hover::after {
@@ -630,7 +892,7 @@
     }
 
     .check-icon {
-      color: #bef264 !important;
+      color: #67e8f9 !important;
     }
 
     /* ================= FAQ ================= */
@@ -647,14 +909,22 @@
     }
 
     .faq-summary {
-      padding: 1.25rem;
+      padding: 0.85rem 1rem;
       cursor: pointer;
       list-style: none;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 700;
+      font-size: 0.875rem;
       color: #e5e7eb;
+    }
+
+    @media (min-width: 640px) {
+      .faq-summary {
+        padding: 1.25rem;
+        font-size: 1rem;
+      }
     }
 
     .faq-summary::-webkit-details-marker {
@@ -668,28 +938,28 @@
 
     details[open] .faq-icon {
       transform: rotate(180deg);
-      color: #bef264;
+      color: #67e8f9;
     }
 
     .faq-answer {
-      padding: 0 1.25rem 1.25rem;
+      padding: 0 1rem 1rem;
       color: #9ca3af;
-      line-height: 1.6;
+      font-size: 0.8rem;
+      line-height: 1.5;
       border-top: 1px solid transparent;
+    }
+
+    @media (min-width: 640px) {
+      .faq-answer {
+        padding: 0 1.25rem 1.25rem;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
     }
 
     details[open] .faq-answer {
       border-color: rgba(255, 255, 255, .06);
       padding-top: 1rem;
-    }
-
-    /* ================= AUTH REQUIRED MODAL ================= */
-    @keyframes modalSlideIn {
-      from { opacity: 0; transform: translateY(20px) scale(0.96); }
-      to   { opacity: 1; transform: translateY(0)    scale(1);    }
-    }
-    #auth-modal-card {
-      animation: modalSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     /* ================= TOAST NOTIFICATION ================= */
@@ -759,155 +1029,166 @@
         padding: 0.75rem 1rem !important;
         font-size: 0.8rem !important;
       }
+
+      .navbar {
+        top: 8px !important;
+        padding: 6px 16px !important;
+        width: 95% !important;
+      }
+      .navbar a img {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .navbar a span {
+        font-size: 1.125rem !important;
+      }
+      #mobile-menu #menu-sidebar {
+        padding: 24px !important;
+      }
+      #mobile-menu #menu-sidebar nav {
+        gap: 20px !important;
+      }
     }
   </style>
   <!-- Razorpay Standard Web Checkout SDK -->
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <link rel="stylesheet" href="/assets/css/brand-theme.css">
+  <link rel="stylesheet" href="/assets/css/dual-heading-theme.css">
+  <link rel="stylesheet" href="/assets/css/pricing-theme.css">
 </head>
 
-<body class="dark flex flex-col min-h-screen">
+<body class="pricing-page dark flex flex-col min-h-screen">
   <div id="cursor-glow" class="cursor-glow"></div>
 
-  <header id="navbar" class="navbar">
+  <header id="navbar" class="fixed top-2 md:top-5 left-1/2 -translate-x-1/2 z-[100] w-[95%] md:w-[90%] max-w-[1200px] px-4 py-1.5 md:px-6 md:py-[10px] backdrop-blur-xl rounded-full flex items-center justify-between shadow-lg transition-all duration-500 border bg-white/5 border-white/10 navbar">
 
     <!-- Logo -->
-    <a href="/" class="flex items-center group">
-      <img src="logo.png" alt="Way2Better Logo"
-        class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
-      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    <a href="/" class="relative z-10 flex items-center font-black tracking-tight cursor-pointer transition-colors duration-500 group text-white">
+      <img src="/logo.png" alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow"
+        class="w-7 h-7 md:w-10 md:h-10 object-contain transform group-hover:scale-105 transition duration-300" fetchpriority="high" decoding="sync" width="36" height="36">
+      <span class="text-lg md:text-2xl pt-1 -ml-1 font-bold text-gradient-premium brand-gradient-text">ay2Better</span>
     </a>
 
     <!-- Nav links (Desktop) -->
-    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+    <nav class="relative z-10 hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
       <a href="/"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
         Home
         <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+          class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-      <a href="products.html"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
-        Products
+      <a href="/features"
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
+        Features
         <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+          class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-      <a href="pricing.html"
-        class="group relative py-1 transition-all duration-300 drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] text-primary-300 font-black">
+      <a href="/pricing"
+        class="group relative py-1 transition-all duration-300 drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] text-sky-300 font-black">
         Pricing
         <span
-          class="absolute bottom-0 left-0 w-full h-[2px] bg-primary-300 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
+          class="absolute bottom-0 left-0 w-full h-[2px] bg-sky-400 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
       </a>
-
-      <a href="about.html"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
+      <a href="/about"
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
         About Us
         <span
-          class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+          class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
     </nav>
 
     <!-- UI Actions -->
-    <div class="flex items-center gap-6">
-      <a href="login.html" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log
-        in</a>
-      <a href="signup.html" class="hidden md:block nav-btn-white">Get Started</a>
+    <div class="relative z-10 flex items-center gap-2 md:gap-4">
+      <a href="/request-access?source=login"
+        class="hidden sm:inline-block text-sm font-bold transition-colors py-2 px-4 rounded-full text-slate-300 hover:text-white hover:bg-white/5">
+        Log In
+      </a>
+      <a href="/request-access?source=get-started"
+        class="brand-gradient-fill hidden rounded-full border border-white/30 px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] sm:inline-block sm:px-5 sm:text-sm">
+        Get Started
+      </a>
 
-      <!-- Hamburger -->
-      <button id="menu-toggle" class="lg:hidden text-white text-xl focus:outline-none ml-2">
-        <i class="fas fa-bars"></i>
+      <!-- Hamburger Toggle -->
+      <button id="menu-toggle" aria-label="Open mobile menu"
+        class="md:hidden p-2 rounded-full transition-colors text-white hover:bg-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
       </button>
     </div>
 
   </header>
 
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
-    <div id="menu-backdrop" class="absolute inset-0 bg-transparent/40 backdrop-blur-sm"></div>
-    <div id="menu-sidebar"
-      class="fixed inset-y-0 right-0 w-[280px] h-full bg-black/40 border-l border-white/10 backdrop-blur-2xl shadow-2xl flex flex-col p-8 transform translate-x-full transition-transform duration-300 overflow-y-auto">
-      <div class="flex items-center justify-between mb-12">
-        <span class="text-xl font-black text-gradient-premium">Menu</span>
-        <button id="menu-close" class="p-2 text-slate-400 hover:text-white transition-colors"><i
-            class="fas fa-times"></i></button>
-      </div>
-      <nav class="flex flex-col gap-6 text-lg font-bold">
-        <a href="/" class="text-slate-300 hover:text-primary-300 transition">Home</a>
-        <a href="products.html" class="text-slate-300 hover:text-primary-300 transition">Products</a>
-        <a id="pricing-link-mobile" href="pricing.html"
-          style="color: #bef264 !important; display: flex !important; visibility: visible !important; opacity: 1 !important;"
-          class="underline underline-offset-8 decoration-2 font-black">Pricing</a>
 
-        <a href="about.html" class="text-slate-300 hover:text-primary-300 transition">About Us</a>
-      </nav>
-      <div class="mt-auto space-y-4">
-        <a href="signup.html"
-          class="flex items-center justify-center gap-2 w-full bg-white text-slate-950 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-          Get Started
-        </a>
-      </div>
-    </div>
-  </div>
+  <main class="flex-grow">
 
-
-  <main class="flex-grow pt-28">
-
-    <!-- HERO HEADER (Expanded End-to-End) -->
-    <section class="relative w-full overflow-hidden text-center mb-12 py-10 border-b border-white/5 bg-slate-900/40">
-      <canvas id="particle-canvas-hero"
-        class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+    <!-- ================= SECTION 1: BLACK HERO SECTION ================= -->
+    <section class="relative w-full overflow-hidden text-center pt-28 md:pt-36 pb-16 md:pb-24 border-b border-white/10 bg-[#050805] z-10">
+      <canvas id="network-canvas-hero" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-70"></canvas>
+      <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/10 blur-[100px] pointer-events-none z-0"></div>
+      <div class="absolute bottom-[20%] right-[20%] w-[400px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px] pointer-events-none z-0"></div>
       <div class="relative z-10 px-6 py-4 max-w-7xl mx-auto">
         <div
-          class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold text-sm">
+          class="chip-glow inline-flex items-center mb-6 px-5 py-2 rounded-full bg-cyan-950/60 text-cyan-200 border border-cyan-400/30 font-semibold text-sm">
           Feature Upgrading Plans
         </div>
-        <h1 class="text-5xl md:text-6xl font-black text-white mb-6 tracking-tight">
+        <h1 class="hero-white-cyan-gradient text-4xl sm:text-5xl md:text-6xl font-black text-white mb-6 tracking-tight">
           Plans that Scale with your <span class="gradient-text">Ambition</span>
         </h1>
-        <p class="text-xl text-slate-400 font-normal max-w-3xl mx-auto">
+        <p class="text-base sm:text-lg md:text-xl text-slate-400 font-normal max-w-3xl mx-auto mb-8">
           Unlock the intelligence you need to accelerate your career.
         </p>
 
-        <!-- TOGGLE -->
-        <div class="toggle-wrapper select-none">
-          <span class="toggle-label active" id="label-monthly" onclick="setMonthly()">Monthly</span>
-          <div class="toggle-switch" onclick="togglePricing()">
-            <div class="toggle-handle"></div>
-          </div>
-          <span class="toggle-label" id="label-yearly" onclick="setYearly()">Yearly <span
-              class="text-[10px] text-primary-300 font-bold ml-1 bg-primary-300/10 px-1.5 py-0.5 rounded-md border border-primary-300/20">-20%</span></span>
-        </div>
+
       </div>
     </section>
 
-    <div class="pb-20 px-4 md:px-16 max-w-[1400px] mx-auto w-full">
+    <!-- ================= SECTION 2: WHITE PRICING CARDS SECTION ================= -->
+    <section class="w-full py-16 sm:py-20 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#F4F8FC] bg-light-theme border-b border-slate-200 relative overflow-hidden">
+      <div class="absolute top-[10%] right-[-5%] w-[400px] h-[400px] rounded-full bg-blue-700/5 blur-[90px] pointer-events-none z-0"></div>
+      <div class="absolute bottom-[10%] left-[-5%] w-[350px] h-[350px] rounded-full bg-cyan-600/5 blur-[80px] pointer-events-none z-0"></div>
 
-      <!-- LIMITED DEAL BANNER -->
-      <div class="mb-12 relative overflow-hidden rounded-3xl border border-primary-300/30 bg-gradient-to-r from-primary-900/20 via-[#0B100C] to-emerald-950/30 p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_0_50px_rgba(190,242,100,0.1)]">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-primary-300/5 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none"></div>
-        
-        <div class="z-10 text-center md:text-left">
-          <div class="inline-flex items-center gap-2 mb-2 px-3 py-1 rounded-full bg-red-500/20 border border-red-500/30 text-red-400 text-xs font-black uppercase tracking-wider animate-pulse">
-            <span class="w-2 h-2 rounded-full bg-red-500"></span> Limited Deal
+      <div class="max-w-[1400px] mx-auto w-full relative z-10">
+
+        <!-- ANNUAL VALUE BANNER -->
+        <div id="annual-value-banner" class="mb-8 relative overflow-hidden rounded-3xl border border-blue-400/30 bg-gradient-to-r from-[#0f172a] via-[#172554] to-[#0f172a] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_10px_30px_rgba(15,23,42,0.28)] dark-card-override">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <div class="z-10 text-center md:text-left">
+            <div class="annual-banner-label">
+              Annual Starter Plan
+            </div>
+            <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
+              Get the Starter Annual Plan for <span class="annual-daily-highlight">less than ₹10/day.</span>
+            </h2>
+            <p class="text-slate-300 mt-2 text-sm md:text-base font-medium">
+              ₹3,499 paid once for 1 year, inclusive of GST. Approx. ₹9.59/day equivalent.
+            </p>
           </div>
-          <h2 class="text-2xl md:text-3xl font-extrabold text-white tracking-tight">
-            Unlock your true potential for just <span class="text-primary-300">₹4/day</span> with the Starter Annual Plan
-          </h2>
-          <p class="text-slate-400 mt-2 text-sm md:text-base">
-            Special offer for students. Accelerate your career intelligence journey with full access to core tools.
-          </p>
+          
+          <div class="z-10 shrink-0 w-full md:w-auto">
+            <button onclick="selectStarterAnnual()" class="pricing-purchase-action w-full md:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white border border-white/20 px-8 py-4 rounded-full font-extrabold text-base hover:scale-105 transition-all shadow-lg shadow-blue-900/30">
+              Choose Starter Annual <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
         </div>
-        
-        <div class="z-10 shrink-0 w-full md:w-auto">
-          <button onclick="selectStarterAnnual()" class="btn-glow w-full md:w-auto inline-flex items-center justify-center gap-3 bg-primary-300 text-slate-950 px-8 py-4 rounded-2xl font-extrabold text-base hover:scale-105 hover:bg-primary-400 transition-all shadow-[0_0_30px_rgba(190,242,100,0.2)]">
-            Claim Offer <i class="fas fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
 
-      <!-- PRICING CARDS -->
-      <section class="mb-12 py-0">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 items-stretch">
+        <div id="pricing-duration" class="text-center mb-12">
+          <p class="duration-heading">Choose your subscription duration</p>
+        <!-- TERM SELECTOR: controls the pricing cards immediately below -->
+        <div class="toggle-wrapper select-none" role="group" aria-label="Subscription duration">
+          <button type="button" class="toggle-label" id="label-six-months" aria-pressed="false" onclick="setSixMonths()">6 MONTHS</button>
+          <button type="button" class="toggle-label active" id="label-yearly" aria-pressed="true" onclick="setYearly()">1 YEAR <span class="best-value">BEST VALUE</span></button>
+        </div>
+        <p class="text-sm text-slate-600">One payment for your full term. All prices include GST. No monthly billing.</p>
+        <p class="text-xs text-slate-600 mt-2">Monthly equivalents and discount percentages are rounded. Your term total is the amount charged.</p>
+        </div>
+
+        <!-- PRICING CARDS -->
+        <div id="pricing-cards" class="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6 items-stretch">
 
           <!-- 1. FREE TRIAL -->
           <div class="pricing-card">
@@ -926,7 +1207,7 @@
             <ul class="feature-list">
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full AI Tutor (Knott) Access</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full AI Recommendations</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Target Roles Access</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Access to All Target Roles</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full AI Skill Gap Analysis</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full AI Roadmaps</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full AI Interview Support</li>
@@ -934,40 +1215,42 @@
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Smart Calendar</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Portfolio Builder</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Smart Dashboard</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Resume Builder</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Portfolio Builder</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Resume Downloads</li>
               <li class="feature-item"><i class="fas fa-times feature-icon cross"></i> Referral Program</li>
               <li class="feature-item"><i class="fas fa-times feature-icon cross"></i> Priority Support</li>
             </ul>
             <div class="mt-auto pt-4 text-xs text-slate-500 italic mb-2">Best for: Ambitious learners starting out.</div>
-            <button onclick="initiatePayment('free', 0)" class="card-btn btn-outline">Start Trial</button>
+            <button onclick="window.location.assign('/request-access?source=get-started')" class="card-btn btn-outline">Start Trial</button>
           </div>
 
           <!-- 2. 🌱 STARTER PLAN -->
-          <div class="pricing-card">
+          <div class="pricing-card" data-plan="starter">
             <div class="card-header">
               <span class="card-role-tag role-basic">Starter</span>
               <h3 class="card-title">Starter Plan</h3>
               <p class="card-desc">Perfect for students and early professionals who want structured career guidance and AI-powered learning tools.</p>
-              <div class="price-block">
+              <div class="price-block" aria-live="polite" aria-atomic="true">
                 <div class="price-row">
-                  <span class="old-price text-slate-400">₹299</span>
-                  <span class="current-price">₹149</span>
+                  <span class="old-price text-slate-400">₹8,999</span>
+                  <span class="current-price">₹3,499</span>
+                  <span class="price-period">/year</span>
                 </div>
-                <span class="price-period">/mo</span>
-                <div class="savings-badge">Save ₹288/year</div>
+                <span class="price-subtext">Approx. ₹292/month equivalent</span>
+                <div class="savings-badge visible">Save 61% · ₹5,500</div>
+                <p class="billing-note">Paid once for 1 year · GST included</p>
               </div>
             </div>
             <ul class="feature-list">
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Resume Builder</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Portfolio Builder</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> 10 Resume Downloads per Month</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Portfolio Builder</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Smart Dashboard Access</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Up to 20 Target Roles</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Access to 1,000+ Target Roles</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> 20 AI Skill Gap Analyses</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> 100 AI Credits per Month with Knott AI Tutor</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> 400 AI Credits with Knott AI Tutor</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> AI Career Recommendations</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Standard AI Career Roadmaps</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Up to 20 Career Roadmaps</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Standard Career Certifications</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Referral Program Access</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Smart Calendar</li>
@@ -975,71 +1258,75 @@
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Assessments & Readiness Tracking</li>
             </ul>
             <div class="mt-auto pt-4 text-xs text-slate-500 italic mb-2">Best for: Students beginning their career preparation journey.</div>
-            <button onclick="initiatePayment('starter', isYearly ? 1500 : 149)" class="card-btn btn-outline">Buy Now</button>
+            <button type="button" onclick="initiatePayment('starter')" class="pricing-purchase-action card-btn btn-outline">Buy Now</button>
           </div>
 
           <!-- 3. PRO PLAN -->
-          <div class="pricing-card">
+          <div class="pricing-card premium-pricing-card" data-plan="pro">
+            <div class="most-popular">Most Popular</div>
             <div class="card-header">
               <span class="card-role-tag role-pro">Accelerate Your Career Growth</span>
-              <h3 class="card-title">Pro Plan</h3>
+              <h3 class="card-title text-[#1e40af]">Pro Plan</h3>
               <p class="card-desc">Designed for serious learners, job seekers, and professionals who want deeper insights and enhanced AI support.</p>
-              <div class="price-block">
+              <div class="price-block" aria-live="polite" aria-atomic="true">
                 <div class="price-row">
-                  <span class="old-price text-slate-400">₹399</span>
-                  <span class="current-price">₹199</span>
+                  <span class="old-price text-slate-400">₹11,999</span>
+                  <span class="current-price text-[#1e40af]">₹3,999</span>
+                  <span class="price-period">/year</span>
                 </div>
-                <span class="price-period">/mo</span>
-                <div class="savings-badge">Save ₹389/year</div>
+                <span class="price-subtext">Approx. ₹333/month equivalent</span>
+                <div class="savings-badge visible">Save 67% · ₹8,000</div>
+                <p class="billing-note">Paid once for 1 year · GST included</p>
               </div>
             </div>
             <ul class="feature-list">
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> <strong class="text-white">Everything in Starter +</strong></li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> <strong class="text-[#1e40af] font-bold">Everything in Starter +</strong></li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Resume Downloads</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Up to 40 Target Roles</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Access to Up to 40 Target Roles</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> 40 AI Skill Gap Analyses</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> 200 AI Credits per Month with Knott AI Tutor</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Advanced AI Career Roadmaps</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> 700 AI Credits with Knott AI Tutor</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Generate Up to 40 Career Roadmaps</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Advanced Career Certifications</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Priority Support</li>
             </ul>
             <div class="mt-auto pt-4 text-xs text-slate-500 italic mb-2">Ideal For: Professionals preparing for multiple career paths, certifications, and job opportunities simultaneously.</div>
-            <button onclick="initiatePayment('pro', isYearly ? 1999 : 199)" class="card-btn btn-outline">Buy Now</button>
+            <button type="button" onclick="initiatePayment('pro')" class="pricing-purchase-action card-btn btn-solid">Buy Now</button>
           </div>
 
           <!-- 4.PREMIUM PLAN -->
-          <div class="pricing-card premium-pricing-card">
-            <div class="most-popular">Most Popular</div>
+          <div class="pricing-card" data-plan="premium">
             <div class="card-header">
               <span class="card-role-tag role-premium">Unlimited Career Intelligence</span>
-              <h3 class="card-title text-primary-300">Premium AI</h3>
+              <h3 class="card-title">Premium AI</h3>
               <p class="card-desc">Unlock the complete power of Way2Better with unlimited AI assistance, advanced career intelligence, and premium support.</p>
-              <div class="price-block">
+              <div class="price-block" aria-live="polite" aria-atomic="true">
                 <div class="price-row">
-                  <span class="old-price text-slate-400">₹599</span>
-                  <span class="current-price text-primary-300">₹299</span>
+                  <span class="old-price text-slate-400">₹14,999</span>
+                  <span class="current-price">₹4,999</span>
+                  <span class="price-period">/year</span>
                 </div>
-                <span class="price-period">/mo</span>
-                <div class="savings-badge">Save ₹589/year</div>
+                <span class="price-subtext">Approx. ₹417/month equivalent</span>
+                <div class="savings-badge visible">Save 67% · ₹10,000</div>
+                <p class="billing-note">Paid once for 1 year · GST included</p>
               </div>
             </div>
             <ul class="feature-list">
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> <strong class="text-white">Everything in Pro +</strong></li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Target Roles</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Access to Target Roles</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited AI Skill Gap Analyses</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited AI Tutor (Knott)</li>
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited AI Career Roadmaps</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited AI Credits with Knott AI Tutor</li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> Unlimited Career Roadmap Generation</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Premium AI-Powered Recommendations</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Advanced Certifications</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Priority Support</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Full Career Intelligence Platform Access</li>
             </ul>
             <div class="mt-auto pt-4 text-xs text-slate-500 italic mb-2">Ideal For: Placement-focused students, career switchers, ambitious professionals, and anyone serious about accelerating career growth.</div>
-            <button onclick="initiatePayment('premium', isYearly ? 2999 : 299)" class="card-btn btn-solid">Upgrade Now</button>
+            <button type="button" onclick="initiatePayment('premium')" class="pricing-purchase-action card-btn btn-outline">Buy Now</button>
           </div>
 
           <!-- 5.INSTITUTION PLAN -->
-          <div class="pricing-card" style="background: rgba(52,211,153,.03); border-color: rgba(52,211,153,.15);">
+          <div id="institution-plan" class="pricing-card institution-card scroll-mt-28">
             <div class="card-header">
               <span class="card-role-tag role-enterprise">Empower Every Student</span>
               <h3 class="card-title">Institution Plan</h3>
@@ -1049,7 +1336,7 @@
               </div>
             </div>
             <ul class="feature-list">
-              <li class="feature-item"><i class="fas fa-check feature-icon"></i> <strong class="text-white">Everything in Premium AI for students +</strong></li>
+              <li class="feature-item"><i class="fas fa-check feature-icon"></i> <strong class="text-blue-950 font-bold">Everything in Premium AI for students +</strong></li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> AI-Powered College Health Dashboard</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Placement Readiness Analytics</li>
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Automated Institutional Reports</li>
@@ -1065,18 +1352,24 @@
               <li class="feature-item"><i class="fas fa-check feature-icon"></i> Dedicated Success Manager & Priority Support</li>
             </ul>
             <div class="mt-auto pt-4 text-xs text-slate-500 italic mb-2">"The Complete AI-Powered Career Intelligence & Placement Operating System for Educational Institutions."</div>
-            <button onclick="initiatePayment('enterprise', 0)" class="card-btn btn-outline"
-              style="border-color: rgba(52,211,153,.3); color: #34d399;">Contact Sales</button>
+            <button onclick="window.location.assign('/contact?intent=sales#contact-form')" class="card-btn btn-outline institution-btn">Contact Sales</button>
           </div>
 
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- COMPARISON MATRIX -->
-      <section class="max-w-5xl mx-auto py-0">
-        <div class="text-center mb-8">
-          <h2 class="text-2xl font-bold text-white">Feature Upgrading Matrix</h2>
-          <p class="text-slate-500 mt-2">Compare the features across all plans.</p>
+    <!-- ================= SECTION 3: BLACK MATRIX SECTION ================= -->
+    <section id="feature-matrix" class="content-visibility-auto w-full py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#050805] bg-grid-overlay border-b border-white/5 relative overflow-hidden">
+      <div class="absolute top-[20%] right-[10%] w-[350px] h-[350px] rounded-full bg-blue-500/5 blur-[100px] pointer-events-none z-0"></div>
+
+      <div class="max-w-5xl mx-auto w-full relative z-10">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-blue-950/60 border border-blue-500/40 text-cyan-300 font-semibold text-xs uppercase tracking-wider">
+            Detailed Comparison
+          </div>
+          <h2 class="hero-white-cyan-gradient text-3xl sm:text-4xl font-black text-white tracking-tight">Feature Upgrading Matrix</h2>
+          <p class="text-slate-400 mt-3 text-base">Compare the features across all plans to find the right fit for your journey.</p>
         </div>
 
         <div class="matrix-wrapper">
@@ -1085,217 +1378,238 @@
               <tr>
                 <th style="width: 25%;">Feature</th>
                 <th class="matrix-header-cell">Free Trial (3 Days)</th>
-                <th class="matrix-header-cell">Starter ₹149</th>
-                <th class="matrix-header-cell">Pro ₹199</th>
-                <th class="matrix-header-cell" style="color:#bef264; background:rgba(190,242,100,.05);">Premium AI ₹299</th>
+                <th class="matrix-header-cell">Starter ₹3,499/year</th>
+                <th class="matrix-header-cell" style="color:#22d3ee; background:rgba(30,64,175,0.22); border-color: rgba(56,189,248,0.3);">Pro ₹3,999/year ⭐</th>
+                <th class="matrix-header-cell">Premium AI ₹4,999/year</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>AI Tutor (Knott)</td>
                 <td class="matrix-cell-center text-slate-400">10 AI Credits</td>
-                <td class="matrix-cell-center text-slate-400">100 AI Credits / Month</td>
-                <td class="matrix-cell-center text-slate-400">200 AI Credits / Month</td>
-                <td class="matrix-cell-center font-bold text-primary-300" style="background:rgba(190,242,100,.03);">Unlimited</td>
+                <td class="matrix-cell-center text-slate-400">400 AI Credits</td>
+                <td class="matrix-cell-center font-bold text-cyan-300" style="background:rgba(30,64,175,0.12);">700 AI Credits</td>
+                <td class="matrix-cell-center text-slate-400">Unlimited</td>
               </tr>
               <tr>
                 <td>AI Career Recommendations</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400" style="background:rgba(190,242,100,.03);">Full</td>
               </tr>
               <tr>
-                <td>Target Roles</td>
+                <td>Access to Target Roles</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400">20</td>
-                <td class="matrix-cell-center text-slate-400">40</td>
-                <td class="matrix-cell-center font-bold text-primary-300" style="background:rgba(190,242,100,.03);">Unlimited</td>
+                <td class="matrix-cell-center text-slate-400">1,000+</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Up to 40</td>
+                <td class="matrix-cell-center font-bold text-slate-200">Unlimited</td>
               </tr>
               <tr>
                 <td>AI Skill Gap Analysis</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">20</td>
-                <td class="matrix-cell-center text-slate-400">40</td>
-                <td class="matrix-cell-center font-bold text-primary-300" style="background:rgba(190,242,100,.03);">Unlimited</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">40</td>
+                <td class="matrix-cell-center font-bold text-slate-200">Unlimited</td>
               </tr>
               <tr>
-                <td>AI Roadmaps</td>
+                <td>Career Roadmaps</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400">Standard</td>
-                <td class="matrix-cell-center text-slate-400">Advanced</td>
-                <td class="matrix-cell-center font-bold text-primary-300" style="background:rgba(190,242,100,.03);">Unlimited</td>
+                <td class="matrix-cell-center text-slate-400">Up to 20</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Up to 40</td>
+                <td class="matrix-cell-center font-bold text-slate-200">Unlimited</td>
               </tr>
               <tr>
                 <td>AI Interview Support</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center check-icon"><i class="fas fa-check"></i></td>
+                <td class="matrix-cell-center check-icon" style="background:rgba(30,64,175,0.10);"><i class="fas fa-check"></i></td>
                 <td class="matrix-cell-center check-icon"><i class="fas fa-check"></i></td>
-                <td class="matrix-cell-center check-icon" style="background:rgba(190,242,100,.03);"><i class="fas fa-check"></i></td>
               </tr>
               <tr>
                 <td>Certifications</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">Standard</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Advanced</td>
                 <td class="matrix-cell-center text-slate-400">Advanced</td>
-                <td class="matrix-cell-center text-slate-400" style="background:rgba(190,242,100,.03);">Advanced</td>
               </tr>
               <tr>
                 <td>Smart Calendar</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400" style="background:rgba(190,242,100,.03);">Full</td>
               </tr>
               <tr>
                 <td>Portfolio Builder</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400" style="background:rgba(190,242,100,.03);">Full</td>
               </tr>
               <tr>
                 <td>Smart Dashboard</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
+                <td class="matrix-cell-center text-slate-400" style="background:rgba(30,64,175,0.10);">Full</td>
                 <td class="matrix-cell-center text-slate-400">Full</td>
-                <td class="matrix-cell-center text-slate-400" style="background:rgba(190,242,100,.03);">Full</td>
               </tr>
               <tr>
-                <td>Resume Builder</td>
+                <td>Portfolio Builder</td>
                 <td class="matrix-cell-center text-slate-400">Unlimited</td>
                 <td class="matrix-cell-center font-bold text-white">Unlimited</td>
+                <td class="matrix-cell-center font-bold text-white" style="background:rgba(30,64,175,0.10);">Unlimited</td>
                 <td class="matrix-cell-center font-bold text-white">Unlimited</td>
-                <td class="matrix-cell-center font-bold text-white" style="background:rgba(190,242,100,.03);">Unlimited</td>
               </tr>
               <tr>
                 <td>Resume Downloads</td>
                 <td class="matrix-cell-center text-slate-400">Unlimited</td>
                 <td class="matrix-cell-center text-slate-400">10 / Month</td>
                 <td class="matrix-cell-center font-bold text-white">Unlimited</td>
-                <td class="matrix-cell-center font-bold text-white" style="background:rgba(190,242,100,.03);">Unlimited</td>
+                <td class="matrix-cell-center font-bold text-white" style="background:rgba(30,64,175,0.10);">Unlimited</td>
               </tr>
               <tr>
                 <td>Referral Program</td>
                 <td class="matrix-cell-center text-slate-600"><i class="fas fa-times"></i></td>
                 <td class="matrix-cell-center check-icon"><i class="fas fa-check"></i></td>
                 <td class="matrix-cell-center check-icon"><i class="fas fa-check"></i></td>
-                <td class="matrix-cell-center check-icon" style="background:rgba(190,242,100,.03);"><i class="fas fa-check"></i></td>
+                <td class="matrix-cell-center check-icon" style="background:rgba(30,64,175,0.10);"><i class="fas fa-check"></i></td>
               </tr>
               <tr>
                 <td>Priority Support</td>
                 <td class="matrix-cell-center text-slate-600"><i class="fas fa-times"></i></td>
                 <td class="matrix-cell-center text-slate-600"><i class="fas fa-times"></i></td>
                 <td class="matrix-cell-center check-icon"><i class="fas fa-check"></i></td>
-                <td class="matrix-cell-center check-icon" style="background:rgba(190,242,100,.03);"><i class="fas fa-check"></i></td>
+                <td class="matrix-cell-center check-icon" style="background:rgba(30,64,175,0.10);"><i class="fas fa-check"></i></td>
               </tr>
             </tbody>
           </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- FAQ -->
-      <section class="max-w-4xl mx-auto mt-16 mb-12">
-        <div class="text-center mb-10">
-          <h3 class="text-3xl font-bold text-white">Frequently Asked Questions</h3>
-          <p class="text-slate-500 mt-2">Answers to common questions about plans and features.</p>
+    <!-- ================= SECTION 4: WHITE FAQ SECTION ================= -->
+    <section id="pricing-faq" class="content-visibility-auto w-full py-20 sm:py-24 px-4 sm:px-6 md:px-12 lg:px-16 bg-[#F4F8FC] bg-light-theme border-b border-slate-200 relative overflow-hidden">
+      <div class="absolute top-[15%] left-[-5%] w-[350px] h-[350px] rounded-full bg-blue-700/5 blur-[80px] pointer-events-none z-0"></div>
+
+      <div class="max-w-4xl mx-auto w-full relative z-10">
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-blue-700/10 border border-blue-700/20 text-blue-900 text-xs font-semibold uppercase tracking-widest">
+            Help Center
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
+          <p class="text-slate-600 mt-3 text-base">Answers to common questions about plans, institutional access, and features.</p>
         </div>
 
         <div class="faq-container">
           <details class="faq-item">
             <summary class="faq-summary">
-              1. What happens after my 3-day Free Trial ends?
+              1. What is included in the 3-day free trial?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">After the trial expires, your account remains active but restricted. You will be
-              prompted to choose a plan to unlock resume downloads, unlimited resumes, Smart Calendar, and AI Tutor
-              (Knott).</div>
+            <div class="faq-answer">The free trial provides 3 days of access to explore Agent Knott, AI career recommendations, all target roles, skill gap analysis, career roadmaps, interview support, career certifications, the Smart Calendar, and Portfolio Builder. Select the free trial option to get started in the application.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              2. Will I lose my data if I don't upgrade immediately?
+              2. How do Starter, Pro, and Premium AI differ?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">No. All your resumes, portfolios, and role mappings remain safely stored. You can
-              upgrade anytime to regain full access.</div>
+            <div class="faq-answer">Starter includes 400 AI Credits, access to 1,000+ target roles, up to 20 career roadmaps, and 10 resume downloads per month. Pro includes 700 AI Credits, access to up to 40 target roles, the ability to generate up to 40 career roadmaps, unlimited resume downloads, advanced certifications, and priority support. Premium AI includes unlimited AI Credits, unlimited access to target roles, and unlimited career roadmap generation.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              3. What is Target Role Access?
+              3. What are the current subscription prices?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Target Role Access lets you select and track specific job roles you want to prepare
-              for. Each role comes with required skills, learning paths, and readiness tracking.</div>
+            <div class="faq-answer">For 6 months, Starter is ₹1,999, Pro is ₹2,499, and Premium AI is ₹2,999. For 1 year, Starter is ₹3,499, Pro is ₹3,999, and Premium AI is ₹4,999. All prices include GST. Use the subscription duration selector to compare the total for your chosen term.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              4. What is AI-Powered Skill Analysis?
+              4. Are subscriptions billed monthly or paid upfront?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">It analyzes your profile and compares it with your target role to show skill gaps,
-              strengths, and improvement recommendations.</div>
+            <div class="faq-answer">Paid individual plans use one payment for the full 6-month or 1-year term. There is no monthly billing. The monthly and daily figures shown on this page are approximate equivalents to help you compare value; the displayed term total is the amount charged.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              5. Is AI Tutor (Knott) included in all plans?
+              5. Does access to target roles describe the entire career catalog?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">No. AI Tutor (Knott) is included only in the Premium and Institution / Enterprise
-              plans. Pro users focus on core career-building tools.</div>
+            <div class="faq-answer">No. The Career Taxonomy Explorer covers 1,000+ career roles across sectors and domains. Starter Plan provides access to 1,000+ target roles, Pro includes access to up to 40 target roles, and Premium AI provides unlimited access. The free trial provides access to all target roles during its 3-day period.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              6. Can I upgrade or downgrade my plan anytime?
+              6. How much AI Tutor access does each paid plan include?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Yes. You can upgrade or downgrade your plan at any time from your account dashboard.
-              Changes take effect immediately.</div>
+            <div class="faq-answer">Starter includes 400 AI Credits with Knott AI Tutor, and Pro includes 700 AI Credits. Premium AI includes unlimited AI Credits. Choose a plan based on your expected study needs and the allowances listed in the comparison table.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              7. Do you offer discounts for students or yearly billing?
+              7. Do paid plans include portfolios, interview preparation, and study planning?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Yes. We offer discounted yearly plans and special pricing for students and
-              institutions. Contact our sales team for details.</div>
+            <div class="faq-answer">Yes. Starter includes Portfolio Builder, Smart Calendar, AI Interview Support, assessments and readiness tracking, career recommendations, up to 20 career roadmaps, and standard career certifications. Pro and Premium AI build on these features with the additional allowances and advanced capabilities listed in their plan cards.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              8. What is the Skill Matrix in the Institution / Enterprise plan?
+              8. How do I purchase a plan?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Skill Matrix is an organization-level dashboard that tracks skills, progress, and
-              readiness across all students or employees in one place.</div>
+            <div class="faq-answer">Choose a 6-month or 1-year term, then select Buy Now on your preferred plan. If you are not signed in, you will be taken to the application signup flow with your plan and duration preserved. The signed-in purchase flow uses Razorpay checkout, and subscription activation follows payment verification.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              9. Can institutions get custom features or integrations?
+              9. What is included in the Institution Plan?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Yes. Enterprise customers can request custom workflows, integrations, reporting
-              formats, and branding.</div>
+            <div class="faq-answer">The Institution Plan combines Premium AI access for students with college health dashboards, placement readiness analytics, automated institutional reports, an AI College Administrator, smart alerts, a communication hub, bulk student management, role-based access, and a dedicated success manager. Pricing is custom; contact sales to discuss your campus requirements or request a demo.</div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-summary">
-              10. How does billing work for Institution / Enterprise plans?
+              10. Where can I get help choosing a plan?
               <i class="fas fa-chevron-down faq-icon"></i>
             </summary>
-            <div class="faq-answer">Pricing is quote-based depending on number of users, features, and customization
-              needs. A dedicated account manager will guide setup and onboarding.</div>
+            <div class="faq-answer">Compare the plan cards and feature table for target role access, AI Tutor allowances, resume downloads, and support levels. Use the contact page if you need help selecting an individual plan. Colleges, universities, and training institutes can use Contact Sales for a custom institutional proposal.</div>
           </details>
         </div>
-      </section>
+      </div>
+    </section>
 
-    </div>
+    <!-- ================= SECTION 5: BLACK FINAL CTA SECTION ================= -->
+    <section class="content-visibility-auto w-full py-20 sm:py-24 px-6 bg-[#050805] border-b border-white/10 relative overflow-hidden">
+      <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-emerald-500/5 blur-[100px] pointer-events-none z-0"></div>
+
+      <div class="max-w-4xl mx-auto text-center relative z-10 reveal-on-scroll">
+        <div class="inline-flex items-center mb-6 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-700/40 text-emerald-400 text-xs font-semibold uppercase tracking-widest">
+          Join the Future
+        </div>
+        <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+          Ready to Accelerate Your Career Intelligence?
+        </h2>
+        <p class="text-slate-400 text-base md:text-lg mb-10 max-w-xl mx-auto font-light leading-relaxed">
+          Equip yourself, your institution, or your students with data-driven career forecasting and skill mastery.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="/request-access?source=get-started" class="pricing-primary-action px-8 py-4 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white border border-white/20 rounded-full font-bold text-base transition-all hover:scale-[1.02] shadow-lg shadow-blue-900/30">
+            Get Started Free
+          </a>
+          <button onclick="window.location.assign('/contact?intent=sales#contact-form')" class="px-8 py-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 border border-white/15 text-white rounded-full font-bold text-base transition-all hover:from-slate-800 hover:to-slate-900 shadow-md">
+            Contact Institutional Sales
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ================= FOOTER ================= -->
@@ -1310,8 +1624,8 @@
         <!-- Company Info -->
         <div class="lg:col-span-3">
           <a href="/" class="flex items-center group mb-6 cursor-pointer transition-opacity">
-            <img src="logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300"
-              alt="W Logo">
+            <img src="/logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300"
+              alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow" decoding="async" loading="lazy">
             <span class="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
@@ -1323,27 +1637,28 @@
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Product</h4>
           <ul class="space-y-3">
-            <li><a href="/pricing.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
-            <li><a href="/security-privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
-            <li><a href="/how-it-works.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
+            <li><a href="/pricing" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
+            <li><a href="/security-privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
+            <li><a href="/how-it-works" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Company</h4>
           <ul class="space-y-3">
-            <li><a href="/about.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
-            <li><a href="/contact.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
+            <li><a href="/about" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
+            <li><a href="/contact" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6">Legal</h4>
           <ul class="space-y-3">
-            <li><a href="/privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
-            <li><a href="/terms.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
-            <li><a href="/refund-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
-            <li><a href="/communication-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
+            <li><a href="/privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
+            <li><a href="/terms" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
+            <li><a href="/refund-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
+            <li><a href="/communication-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
+            <li><a href="/copyright" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Copyright Policy</a></li>
           </ul>
         </div>
               <!-- Newsletter Column -->
@@ -1356,12 +1671,12 @@
               required
               placeholder="Enter your email"
               id="newsletter-email"
-              class="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-[20px] placeholder-slate-500 focus:outline-none focus:border-primary-400/50 text-sm transition"
+              class="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-full placeholder-slate-500 focus:outline-none focus:border-blue-400/50 text-sm transition"
             />
             <button
               type="submit"
               id="newsletter-btn"
-              class="p-4 bg-[#70ad12] hover:bg-[#5d900f] text-white rounded-[20px] flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+              class="p-4 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full flex items-center justify-center transition flex-shrink-0 cursor-pointer shadow-md shadow-blue-900/30 border border-white/20"
               aria-label="Subscribe"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1385,7 +1700,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8">
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-map-marker-alt text-lg text-primary-400/70"></i>
-          <span>116, 4th Floor, Kasi Aracade, Thiyagaraya Nagar<br />Chennai, Tamilnadu, India-600017</span>
+          <span>Suite No. 1, 6th Floor, Kasi Arcade, 116, Thyagarayanagar,<br />Chennai - 600017, Tamil Nadu</span>
         </div>
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-envelope text-lg text-primary-400/70"></i>
@@ -1404,15 +1719,7 @@
         </p>
 
         <div class="flex gap-6">
-          <a href="#twitter" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
-            aria-label="Twitter">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84">
-              </path>
-            </svg>
-          </a>
-          <a href="#linkedin" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
+          <a href="https://www.linkedin.com/company/way2better-technologies/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
             aria-label="LinkedIn">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd"
@@ -1420,11 +1727,11 @@
                 clip-rule="evenodd"></path>
             </svg>
           </a>
-          <a href="#github" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
-            aria-label="GitHub">
+          <a href="https://www.instagram.com/way2better_technologies?igsh=OXlpeGx4M2Q4NGVj" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200"
+            aria-label="Instagram">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
                 clip-rule="evenodd"></path>
             </svg>
           </a>
@@ -1434,48 +1741,11 @@
   </footer>
 
   <script>
-    const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'http://localhost:5500/api'
-      : '/api';
+    const hostname = window.location.hostname;
+    const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1';
+    const BACKEND_URL = '/api';
 
-    function handleNewsletterSubscribe(event, form) {
-      event.preventDefault();
-      const emailInput = form.querySelector('input[type="email"]');
-      if (!emailInput || !emailInput.value) return;
 
-      const email = emailInput.value;
-      const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
-      const subscriberInfo = {
-        email: email,
-        subscribedAt: new Date().toISOString(),
-        pageUrl: window.location.href,
-        userAgent: navigator.userAgent,
-        language: navigator.language,
-        screenResolution: `${window.screen.width}x${window.screen.height}`,
-        referrer: document.referrer || 'direct',
-        currentUser: currentUser,
-      };
-
-      const existing = JSON.parse(localStorage.getItem('newsletterSubscribers') || '[]');
-      existing.push(subscriberInfo);
-      localStorage.setItem('newsletterSubscribers', JSON.stringify(existing));
-
-      console.log('Newsletter subscription successful. Captured info:', subscriberInfo);
-
-      const container = form.parentElement;
-      if (container) {
-        container.innerHTML = `
-          <h4 class="text-sm font-semibold text-white mb-3">Subscribe to our newsletter</h4>
-          <div class="bg-primary-950/30 border border-primary-500/30 rounded-2xl p-4 text-center">
-            <p class="text-sm font-medium text-primary-400 flex items-center justify-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-primary-400 animate-ping"></span>
-              Thank you! You are subscribed.
-            </p>
-          </div>
-          <p class="text-xs text-slate-500 mt-2">Get the latest career insights and platform updates.</p>
-        `;
-      }
-    }
 
     /* ================= SCROLL NAV ================= */
     window.addEventListener('scroll', () => {
@@ -1485,75 +1755,53 @@
 
     /* ================= CURSOR GLOW ================= */
     const cursorGlow = document.getElementById('cursor-glow');
-    document.addEventListener('mousemove', (e) => { cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px'; });
+    if (cursorGlow && matchMedia('(pointer: fine)').matches) document.addEventListener('mousemove', (e) => { cursorGlow.style.left = e.clientX + 'px'; cursorGlow.style.top = e.clientY + 'px'; }, { passive: true });
 
     /* ================= TOGGLE PRICING ================= */
-    let isYearly = false;
-    const switchEl = document.querySelector('.toggle-switch');
-    const labelMonthly = document.getElementById('label-monthly');
-    const labelYearly = document.getElementById('label-yearly');
-
-    const starterPrices = { m: { c: 149, o: 299 }, y: { c: 125, o: 249 } };
-    const proPrices = { m: { c: 199, o: 399 }, y: { c: 166, o: 329 } };
-    const premPrices = { m: { c: 299, o: 599 }, y: { c: 249, o: 499 } };
-
-    function togglePricing() { isYearly = !isYearly; updateState(); }
-    function setMonthly() { isYearly = false; updateState(); }
+    let isYearly = true;
+    const pricingVersion = 'six-twelve-months-v1';
+    // Business-approved selling totals: never derive these from references or discounts.
+    const APPROVED_ANNUAL_PRICES = Object.freeze({ starter: 3499, pro: 3999, premium: 4999 });
+    const planPrices = Object.freeze({
+      starter: Object.freeze({ label: 'Starter', annualReference: 8999, six_months: 1999, yearly: APPROVED_ANNUAL_PRICES.starter }),
+      pro: Object.freeze({ label: 'Pro', annualReference: 11999, six_months: 2499, yearly: APPROVED_ANNUAL_PRICES.pro }),
+      premium: Object.freeze({ label: 'Premium AI', annualReference: 14999, six_months: 2999, yearly: APPROVED_ANNUAL_PRICES.premium })
+    });
+    const rupees = value => '₹' + value.toLocaleString('en-IN');
+    function selectedTerm() {
+      return { billingCycle: isYearly ? 'yearly' : 'six_months', durationMonths: isYearly ? 12 : 6 };
+    }
+    function setSixMonths() { isYearly = false; updateState(); }
     function setYearly() { isYearly = true; updateState(); }
-
     function updateState() {
-      if (isYearly) {
-        switchEl.classList.add('active');
-        labelMonthly.classList.remove('active');
-        labelYearly.classList.add('active');
-      } else {
-        switchEl.classList.remove('active');
-        labelMonthly.classList.add('active');
-        labelYearly.classList.remove('active');
+      for (const [id, selected] of [['label-six-months', !isYearly], ['label-yearly', isYearly]]) {
+        const button = document.getElementById(id);
+        button.classList.toggle('active', selected);
+        button.setAttribute('aria-pressed', String(selected));
       }
-      const cards = document.querySelectorAll('.pricing-card');
-      const starterCard = cards[1];
-      const proCard = cards[2];
-      const premCard = cards[3];
-      updatePrice(starterCard, starterPrices, isYearly);
-      updatePrice(proCard, proPrices, isYearly);
-      updatePrice(premCard, premPrices, isYearly);
+      const { billingCycle, durationMonths } = selectedTerm();
+      for (const [name, plan] of Object.entries(planPrices)) {
+        const card = document.querySelector(`[data-plan="${name}"]`);
+        const price = plan[billingCycle];
+        const reference = isYearly ? plan.annualReference : Math.round(plan.annualReference / 2);
+        const savings = reference - price;
+        const savingsPercent = Math.round(savings / reference * 100);
+        card.querySelector('.current-price').textContent = rupees(price);
+        card.querySelector('.old-price').textContent = rupees(reference);
+        card.querySelector('.price-period').textContent = isYearly ? '/year' : '/6 months';
+        card.querySelector('.price-subtext').textContent = `Approx. ${rupees(Math.round(price / durationMonths))}/month equivalent`;
+        card.querySelector('.savings-badge').textContent = `Save ${savingsPercent}% · ${rupees(savings)}`;
+        card.querySelector('.billing-note').textContent = `Paid once for ${isYearly ? '1 year' : '6 months'} · GST included`;
+        card.querySelector('.old-price').setAttribute('aria-label', `Reference comparison price ${rupees(reference)} for ${durationMonths} months`);
+      }
+      const headers = document.querySelectorAll('.matrix-header-cell');
+      Object.values(planPrices).forEach((plan, index) => {
+        headers[index + 1].textContent = `${plan.label} ${rupees(plan[billingCycle])}/${isYearly ? 'year' : '6 months'}${index === 1 ? ' ⭐' : ''}`;
+      });
     }
-
-    function updatePrice(card, priceObj, yearly) {
-      const currentEl = card.querySelector('.current-price');
-      const oldEl = card.querySelector('.old-price');
-      const periodEl = card.querySelector('.price-period');
-      const savingsEl = card.querySelector('.savings-badge');
-      const data = yearly ? priceObj.y : priceObj.m;
-
-      currentEl.style.opacity = 0;
-      oldEl.style.opacity = 0;
-
-      setTimeout(() => {
-        currentEl.textContent = '₹' + data.c;
-        oldEl.textContent = '₹' + data.o;
-        periodEl.textContent = yearly ? '/mo (billed yearly)' : '/mo';
-        if (yearly) { savingsEl.classList.add('visible'); }
-        else { savingsEl.classList.remove('visible'); }
-        currentEl.style.opacity = 1;
-        oldEl.style.opacity = 1;
-      }, 200);
-    }
-
-    /* ================= MOBILE MENU ================= */
-    const menuToggle = document.getElementById('menu-toggle');
-    const menuClose = document.getElementById('menu-close');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuBack = document.getElementById('menu-backdrop');
-    const menuSidebar = document.getElementById('menu-sidebar');
-
-    function openMenu() { mobileMenu.classList.remove('hidden'); setTimeout(() => menuSidebar.classList.remove('translate-x-full'), 10); }
-    function closeMenu() { menuSidebar.classList.add('translate-x-full'); setTimeout(() => mobileMenu.classList.add('hidden'), 300); }
-
-    menuToggle.addEventListener('click', openMenu);
-    menuClose.addEventListener('click', closeMenu);
-    menuBack.addEventListener('click', closeMenu);
+    updateState();
+    const starterAnnual = APPROVED_ANNUAL_PRICES.starter;
+    document.querySelector('#annual-value-banner p').textContent = `${rupees(starterAnnual)} paid once for 1 year, inclusive of GST. Approx. ${rupees(Number((starterAnnual / 365).toFixed(2)))}/day equivalent.`;
 
     /* ================= HIDE CURRENT PAGE FROM MENU ================= */
     document.addEventListener('DOMContentLoaded', () => {
@@ -1561,57 +1809,46 @@
       const urlParams = new URLSearchParams(window.location.search);
       const userParam = urlParams.get('user');
       const planParam = urlParams.get('plan');
+      const billingParam = urlParams.get('billing');
+      const durationParam = urlParams.get('durationMonths');
       const yearlyParam = urlParams.get('yearly');
+      // Restore current term links; legacy monthly links require a fresh selection.
+      const validTerm = (billingParam === 'yearly' && (!durationParam || durationParam === '12')) ||
+        (billingParam === 'six_months' && (!durationParam || durationParam === '6')) ||
+        (!billingParam && !durationParam && yearlyParam === 'true');
+      if (validTerm) { isYearly = billingParam !== 'six_months'; updateState(); }
 
+      // URL account data is not proof of authentication. Never persist it.
       if (userParam) {
-        try {
-          const userData = JSON.parse(decodeURIComponent(userParam));
-          userData._pricingSessionAt = Date.now(); // Stamp session time for auth validation
-          localStorage.setItem("currentUser", JSON.stringify(userData));
-          console.log("Logged in user from redirect:", userData);
-        } catch (e) {
-          console.error("Failed to parse user data from redirect URL", e);
-        }
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete('user');
+        window.history.replaceState({}, document.title, cleanUrl);
       }
 
-      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+      const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
       document.querySelectorAll('#mobile-menu nav a').forEach(link => {
-        if (link.getAttribute('href') === currentPath) link.classList.add('hidden');
+        const href = link.getAttribute('href');
+        if (href === currentPath || href === currentPath + '.html' || href === currentPath.split('/').pop()) link.classList.add('hidden');
       });
 
-      checkActiveSubscription().then(() => {
-        // If a plan was selected before redirecting to login, trigger payment automatically
-        if (planParam) {
-          const isPlanYearly = yearlyParam === 'true';
-          let amount = 0;
-          if (planParam === 'starter') {
-            amount = isPlanYearly ? 1500 : 149;
-          } else if (planParam === 'pro') {
-            amount = isPlanYearly ? 1999 : 199;
-          } else if (planParam === 'premium') {
-            amount = isPlanYearly ? 2999 : 299;
-          }
-
-          // Ensure the yearly switch matches the plan's billing type
-          if (isPlanYearly !== isYearly) {
-            isYearly = isPlanYearly;
-            updateState();
-          }
-
+      (() => {
+        // A restored selection opens order review; it never creates a payment order.
+        if (planParam && Object.hasOwn(planPrices, planParam) && validTerm) {
           // Clean URL parameters using history API so they aren't visible or re-triggered
           const cleanUrl = new URL(window.location.href);
           cleanUrl.search = '';
           window.history.replaceState({}, document.title, cleanUrl.toString());
 
-          // Trigger checkout
-          initiatePayment(planParam, amount);
-        } else if (userParam) {
+          // Review selected plan
+          initiatePayment(planParam);
+        } else if (planParam || userParam) {
+          if (planParam) showToast('Choose a 6-month or 1-year plan to continue.', 'info');
           // If logged in via redirect but no pending plan, just clean the user param from URL
           const cleanUrl = new URL(window.location.href);
           cleanUrl.searchParams.delete('user');
           window.history.replaceState({}, document.title, cleanUrl.toString());
         }
-      });
+      })();
     });
 
     function selectStarterAnnual() {
@@ -1620,145 +1857,18 @@
       if (starterCard) {
         starterCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         starterCard.classList.add('card-highlight-glow');
-        setTimeout(() => {
-          initiatePayment('starter', 1500);
-        }, 800);
+        initiatePayment('starter');
       }
     }
 
     /* ================= SUBSCRIPTION & PAYMENT ================= */
-    async function initiatePayment(planName, amount) {
-      // Only treat as authenticated if the session was established via a fresh login redirect
-      // (has a _pricingSessionAt stamp set within the last 24 hours).
-      // This prevents stale or manually-set localStorage data from bypassing the auth gate.
-      const _stored = JSON.parse(localStorage.getItem("currentUser") || "null");
-      const _sessionAge = _stored?._pricingSessionAt
-        ? (Date.now() - _stored._pricingSessionAt)
-        : Infinity;
-      const currentUser = (_stored && _sessionAge < 86400000) ? _stored : null;
-      if (!currentUser) {
-        if (_stored) {
-          localStorage.removeItem("currentUser"); // Purge stale / unauthenticated session
-          console.warn('Stale pricing session cleared — auth required.');
-        }
-        showAuthModal(planName, amount);
-        return;
-      }
-      if (planName === 'free') { showToast('You are already on the Free Trial. Select a paid plan to upgrade.', 'info'); return; }
-      if (planName === 'enterprise') { window.location.href = "mailto:sales@way2better.com"; return; }
-
-      try {
-        // 1. Create order on the backend (amount converted to paise)
-        const orderRes = await fetch(`${BACKEND_URL}/create-order`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            amount: amount * 100, // INR to Paise
-            currency: 'INR',
-            receipt: `rcpt_${currentUser.id || currentUser.userId || 'usr'}_${Date.now()}`
-          })
-        });
-
-        if (!orderRes.ok) {
-          const errorData = await orderRes.json();
-          throw new Error(errorData.message || 'Failed to create order on server.');
-        }
-
-        const orderData = await orderRes.json();
-
-        // 2. Fetch public Razorpay Key ID dynamically
-        const keyRes = await fetch(`${BACKEND_URL}/razorpay-key`);
-        if (!keyRes.ok) {
-          throw new Error('Failed to retrieve Razorpay Key configuration from server.');
-        }
-        const { keyId } = await keyRes.json();
-
-        // 3. Launch Razorpay Checkout Modal
-        const options = {
-          key: keyId,
-          amount: orderData.amount,
-          currency: orderData.currency,
-          name: "Way2Better",
-          description: `Subscription: ${planName.toUpperCase()} Plan`,
-          image: "/logo.png",
-          order_id: orderData.order_id,
-          handler: async function (response) {
-            try {
-              const startDate = new Date();
-              const endDate = new Date();
-              if (isYearly) {
-                endDate.setFullYear(endDate.getFullYear() + 1);
-              } else {
-                endDate.setMonth(endDate.getMonth() + 1);
-              }
-
-              // 4. Send payment signatures to verify-payment endpoint
-              const verifyRes = await fetch(`${BACKEND_URL}/verify-payment`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_signature: response.razorpay_signature,
-                  userId: currentUser.id || currentUser.userId,
-                  planName: planName,
-                  price: amount,
-                  startDate: startDate.toISOString(),
-                  endDate: endDate.toISOString()
-                })
-              });
-
-              const verifyData = await verifyRes.json();
-
-              if (verifyRes.ok && verifyData.success) {
-                // Update local storage status
-                const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
-                user.isSubscribed = true;
-                user.trialExpired = false;
-                localStorage.setItem('currentUser', JSON.stringify(user));
-
-                showToast('🎉 Subscription activated! Redirecting to your dashboard…', 'success');
-                setTimeout(() => { window.location.href = '/myaccount.html'; }, 1800);
-              } else {
-                showToast('Payment verification failed: ' + (verifyData.message || 'Unknown error.'), 'error');
-              }
-            } catch (verifyErr) {
-              console.error('Signature verification call failed:', verifyErr);
-              showToast('Server error verifying payment. Please contact support.', 'error');
-            }
-          },
-          prefill: {
-            name: currentUser.name || currentUser.full_name || "",
-            email: currentUser.email || "",
-            contact: currentUser.phone || currentUser.contact_number || ""
-          },
-          theme: {
-            color: "#65a30d"
-          },
-          modal: {
-            ondismiss: function () {
-              console.log("Razorpay Checkout Modal dismissed by customer.");
-            }
-          }
-        };
-
-        const rzp = new window.Razorpay(options);
-
-        rzp.on('payment.failed', function (response) {
-          console.error("Payment transaction failed:", response.error);
-          showToast('Payment failed: ' + (response.error.description || 'Transaction declined.'), 'error');
-        });
-
-        rzp.open();
-
-      } catch (err) {
-        console.error('Razorpay Checkout error:', err);
-        showToast('Checkout error: ' + err.message, 'error');
-      }
+    function initiatePayment(planName) {
+      if (planName === 'enterprise') { window.location.assign('/contact?intent=sales#contact-form'); return; }
+      if (planName === 'free') { window.location.assign(window.CONFIG?.REGISTER_URL || '/request-access?source=get-started'); return; }
+      if (!Object.hasOwn(planPrices, planName)) return;
+      const planId = `${planName}-${selectedTerm().billingCycle}`;
+      try { localStorage.setItem('w2b.checkout.plan', JSON.stringify(planId)); } catch { /* URL retains selection. */ }
+      window.location.assign('/checkout?plan=' + encodeURIComponent(planId));
     }
 
     /* ================= AUTH REQUIRED MODAL ================= */
@@ -1769,7 +1879,7 @@
       _authPendingPlan  = planName;
       _authPendingAmount = amount;
       const planLabel   = planName.charAt(0).toUpperCase() + planName.slice(1);
-      const billingText = isYearly ? '/ year (billed annually)' : '/ month';
+      const billingText = isYearly ? 'for 1 year (paid once, GST included)' : 'for 6 months (paid once, GST included)';
       document.getElementById('auth-plan-badge').textContent = planLabel + ' Plan';
       document.getElementById('auth-plan-desc').innerHTML =
         `You've selected the <strong class="text-white">${planLabel} Plan</strong> —
@@ -1783,18 +1893,35 @@
     }
 
     function authModalSignup() {
-      const redirectUrl = new URL(window.location.href);
+      const currentOrigin = window.location.origin;
+      const redirectUrl = new URL(window.location.pathname, currentOrigin);
       redirectUrl.searchParams.set('plan', _authPendingPlan);
-      redirectUrl.searchParams.set('yearly', isYearly);
-      window.location.href = `${window.CONFIG.REGISTER_URL}?redirect=${encodeURIComponent(redirectUrl.toString())}`;
+      redirectUrl.searchParams.set('billing', selectedTerm().billingCycle);
+      redirectUrl.searchParams.set('durationMonths', String(selectedTerm().durationMonths));
+      
+      const registerBase = (window.CONFIG && window.CONFIG.REGISTER_URL)
+        ? window.CONFIG.REGISTER_URL
+        : '/request-access?source=get-started';
+      const targetUrl = new URL(registerBase);
+      targetUrl.searchParams.set('redirect', redirectUrl.toString());
+      window.location.href = targetUrl.toString();
     }
 
     function authModalLogin() {
-      const redirectUrl = new URL(window.location.href);
+      const currentOrigin = window.location.origin;
+      const redirectUrl = new URL(window.location.pathname, currentOrigin);
       redirectUrl.searchParams.set('plan', _authPendingPlan);
-      redirectUrl.searchParams.set('yearly', isYearly);
-      window.location.href = `${window.CONFIG.LOGIN_URL}?redirect=${encodeURIComponent(redirectUrl.toString())}`;
+      redirectUrl.searchParams.set('billing', selectedTerm().billingCycle);
+      redirectUrl.searchParams.set('durationMonths', String(selectedTerm().durationMonths));
+      
+      const loginBase = (window.CONFIG && window.CONFIG.LOGIN_URL)
+        ? window.CONFIG.LOGIN_URL
+        : (isLocalHost ? '/request-access?source=login' : '/request-access?source=login');
+      const targetUrl = new URL(loginBase);
+      targetUrl.searchParams.set('redirect', redirectUrl.toString());
+      window.location.href = targetUrl.toString();
     }
+
 
     /* ================= TOAST NOTIFICATION ================= */
     let _toastTimer = null;
@@ -1807,103 +1934,150 @@
       _toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
     }
 
-    async function checkActiveSubscription() {
-      const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
-      if (!currentUser) return;
-      try {
-        const res = await fetch(`${BACKEND_URL}/subscription/${currentUser.id || currentUser.userId}`);
-        const data = await res.json();
-        let activePlan = null;
-        if (data.success && data.data && new Date(data.data.endDate) > new Date()) {
-          activePlan = data.data.planName;
-        } else if (!currentUser.trialExpired) { activePlan = 'free'; }
+    /* Canvas Particles on Hero Section (Career Network Visualization) */
+    const heroCanvas = document.getElementById('network-canvas-hero');
+    if (heroCanvas && !matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches) {
+      const ctx = heroCanvas.getContext('2d');
+      let particles = [];
+      let maxDist = 110;
 
-        if (activePlan) {
-          document.querySelectorAll('.card-btn').forEach(btn => {
-            const attr = btn.getAttribute('onclick');
-            if (attr && attr.includes(`'${activePlan}'`)) {
-              btn.textContent = 'Current Plan';
-              btn.classList.add('opacity-50', 'pointer-events-none');
-              btn.removeAttribute('onclick');
-              const card = btn.closest('.pricing-card');
-              if (card) {
-                card.style.borderColor = 'rgba(190,242,100,.4)';
-                const title = card.querySelector('.card-title');
-                if (title) { title.innerHTML += ' <span class="text-xs ml-2 bg-primary-300/10 text-primary-300 border border-primary-300/20 px-2 py-1 rounded-full uppercase tracking-wide inline-block relative -top-1">Active</span>'; }
-              }
-            }
-          });
-        }
-      } catch (e) { console.error('Error checking subscription', e); }
-    }
-
-    /* Hero Particles */
-    const heroCanvas = document.getElementById('particle-canvas-hero');
-    if (heroCanvas) {
-      const heroCtx = heroCanvas.getContext('2d');
-      let heroParticles = [];
-      function initHeroParticles() {
+      function resizeHeroCanvas() {
         heroCanvas.width = heroCanvas.parentElement.offsetWidth;
         heroCanvas.height = heroCanvas.parentElement.offsetHeight;
-        heroParticles = [];
-        const count = window.innerWidth < 768 ? 30 : 80;
+        initParticles();
+      }
+
+      function initParticles() {
+        particles = [];
+        const count = window.innerWidth < 768 ? 40 : 100;
         for (let i = 0; i < count; i++) {
-          heroParticles.push({ x: Math.random() * heroCanvas.width, y: Math.random() * heroCanvas.height, r: Math.random() * 1.4 + 0.4, s: Math.random() * 0.35 + 0.15 });
+          particles.push({
+            x: Math.random() * heroCanvas.width,
+            y: Math.random() * heroCanvas.height,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            r: Math.random() * 2 + 1
+          });
         }
       }
-      function drawHeroParticles() {
-        heroCtx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
-        heroCtx.fillStyle = "rgba(255,255,255,0.4)";
-        heroParticles.forEach(p => {
-          p.y -= p.s;
-          if (p.y < 0) p.y = heroCanvas.height;
-          heroCtx.beginPath();
-          heroCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          heroCtx.fill();
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+        
+        // Draw links
+        ctx.strokeStyle = 'rgba(190, 242, 100, 0.04)';
+        ctx.lineWidth = 0.8;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < maxDist) {
+              ctx.strokeStyle = `rgba(190, 242, 100, ${0.07 * (1 - dist/maxDist)})`;
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw nodes
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > heroCanvas.width) p.vx *= -1;
+          if (p.y < 0 || p.y > heroCanvas.height) p.vy *= -1;
+
+          ctx.fillStyle = 'rgba(190, 242, 100, 0.3)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
         });
-        requestAnimationFrame(drawHeroParticles);
+
+        requestAnimationFrame(drawParticles);
       }
-      initHeroParticles();
-      drawHeroParticles();
-      window.addEventListener('resize', initHeroParticles);
+
+      resizeHeroCanvas();
+      drawParticles();
+      window.addEventListener('resize', resizeHeroCanvas);
     }
+
   </script>
 
-  <!-- ===== AUTH REQUIRED MODAL ===== -->
-  <div id="auth-required-modal" class="fixed inset-0 z-[200] hidden">
-    <!-- Backdrop -->
-    <div class="absolute inset-0 bg-black/70 backdrop-blur-md" onclick="hideAuthModal()"></div>
-    <!-- Card -->
-    <div class="absolute inset-0 flex items-center justify-center p-4">
-      <div id="auth-modal-card" class="relative w-full max-w-[440px] bg-[#0B100C] border border-white/10 rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.7)] overflow-hidden">
-        <!-- Gradient top bar -->
-        <div class="h-[3px] bg-gradient-to-r from-emerald-400 via-primary-300 to-blue-400"></div>
-        <div class="p-8">
-          <!-- Lock icon -->
-          <div class="w-14 h-14 rounded-2xl bg-primary-300/10 border border-primary-300/20 flex items-center justify-center mb-5 mx-auto">
-            <i class="fas fa-lock text-primary-300 text-xl"></i>
+  <!-- ================= CONTACT FORM MODAL ================= -->
+  <div id="contact-modal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/70 backdrop-blur-md transition-all duration-300">
+    <div class="absolute inset-0" onclick="closeContactModal()"></div>
+    
+    <div class="border border-white/10 p-6 md:p-10 rounded-3xl w-full max-w-xl mx-auto relative z-10 max-h-[90vh] overflow-y-auto shadow-2xl bg-[#0B100C]">
+      <!-- Close button -->
+      <button onclick="closeContactModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 text-lg transition-colors">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <h3 id="modal-heading" class="text-2xl md:text-3xl font-extrabold text-white mb-2">Get in Touch</h3>
+      <p id="modal-subheading" class="text-slate-400 text-sm mb-8">Questions about enterprise plans or custom solutions? Send us a message.</p>
+
+      <form class="space-y-5" id="contact-form" onsubmit="handleContactSubmit(event, this)">
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">First Name *</label>
+            <input type="text" id="contact-first-name" required
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+              placeholder="John">
           </div>
-          <!-- Plan badge -->
-          <p id="auth-plan-badge" class="text-center text-xs font-bold uppercase tracking-widest text-primary-300 bg-primary-300/10 border border-primary-300/20 rounded-full px-4 py-1.5 mb-4 mx-auto w-fit"></p>
-          <h2 class="text-2xl font-black text-white text-center mb-2">One step away!</h2>
-          <p id="auth-plan-desc" class="text-slate-400 text-sm text-center mb-7 leading-relaxed"></p>
-          <!-- Action buttons -->
-          <div class="space-y-3">
-            <button onclick="authModalSignup()"
-              class="w-full flex items-center justify-center gap-2 bg-primary-300 text-slate-950 py-3.5 rounded-xl font-black text-sm transition-all hover:bg-primary-400 hover:shadow-[0_0_25px_rgba(190,242,100,0.35)] active:scale-95">
-              <i class="fas fa-user-plus"></i> Create Account &amp; Continue
-            </button>
-            <button onclick="authModalLogin()"
-              class="w-full flex items-center justify-center gap-2 border border-white/15 text-white py-3.5 rounded-xl font-bold text-sm transition-all hover:border-primary-300/40 hover:bg-white/5 active:scale-95">
-              <i class="fas fa-sign-in-alt"></i> Sign In to Existing Account
-            </button>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Last Name</label>
+            <input type="text" id="contact-last-name"
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+              placeholder="Doe">
           </div>
-          <p class="text-xs text-slate-600 text-center mt-5">Your selected plan will be waiting after you sign in.</p>
         </div>
-        <!-- Close button -->
-        <button onclick="hideAuthModal()"
-          class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-500 hover:text-white transition-all">
-          <i class="fas fa-times text-xs"></i>
+        
+        <div class="grid md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Email Address *</label>
+            <input type="email" id="contact-email" required
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+              placeholder="john@example.com">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Phone Number</label>
+            <input type="tel" id="contact-phone"
+              class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+              placeholder="+91 99999 99999">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Institution / Company Name</label>
+          <input type="text" id="contact-company"
+            class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+            placeholder="e.g., Stanford University or Enterprise Co.">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-400 mb-1.5 uppercase tracking-wider">Message / Details *</label>
+          <textarea id="contact-message" rows="4" required
+            class="w-full bg-white/[0.03] border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500/50 transition text-sm"
+            placeholder="How can our Platform support your institution?"></textarea>
+        </div>
+        <button type="submit" id="contact-submit-btn"
+          class="w-full bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white border border-white/20 font-bold py-3.5 rounded-full transition hover:scale-[1.01] flex items-center justify-center gap-2 text-sm mt-2 shadow-lg shadow-blue-900/30">
+          <span>Send Message</span>
+        </button>
+      </form>
+      
+      <!-- Success Message Container -->
+      <div id="contact-success" class="hidden text-center py-6">
+        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/30">
+          <i class="fas fa-check text-2xl text-blue-400"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Message Sent!</h3>
+        <p class="text-slate-400 text-xs mb-6 px-4">Thank you for reaching out. Our team will contact you shortly.</p>
+        <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 border border-white/15 text-white text-xs hover:from-slate-800 hover:to-slate-900 shadow-md transition">
+          Send Another Message
         </button>
       </div>
     </div>
@@ -1913,6 +2087,110 @@
   <div id="toast-notif" class="toast-notif"></div>
 
   <script>
+    function openDemoModal() {
+      window.location.assign('/request-access?source=get-started');
+    }
+
+    function closeContactModal() {
+      const modal = document.getElementById('contact-modal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function resetContactForm() {
+      const form = document.getElementById('contact-form');
+      const success = document.getElementById('contact-success');
+      if (form) {
+        form.reset();
+        form.classList.remove('hidden');
+      }
+      if (success) {
+        success.classList.add('hidden');
+      }
+    }
+
+    let pricingContactSecurity = null;
+    window.addEventListener('DOMContentLoaded', () => {
+      const cf = document.getElementById('contact-form');
+      if (cf && window.W2BFormSecurity) {
+        pricingContactSecurity = window.W2BFormSecurity.attach(cf, {
+          formType: 'contact',
+          requireOtp: true,
+          emailInput: document.getElementById('contact-email'),
+          nameInput: document.getElementById('contact-first-name')
+        });
+      }
+    });
+
+    function handleContactSubmit(e, form) {
+      e.preventDefault();
+      if (pricingContactSecurity) {
+        const ready = pricingContactSecurity.isReadyForSubmit();
+        if (!ready.ok) {
+          alert(ready.message);
+          return;
+        }
+      }
+      const btn = document.getElementById('contact-submit-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-80', 'cursor-not-allowed');
+        btn.innerHTML = '<span>Sending... <i class="fas fa-spinner animate-spin"></i></span>';
+      }
+
+      const firstName = document.getElementById('contact-first-name')?.value || '';
+      const lastName = document.getElementById('contact-last-name')?.value || '';
+      const email = document.getElementById('contact-email')?.value || '';
+      const phone = document.getElementById('contact-phone')?.value || '';
+      const company = document.getElementById('contact-company')?.value || '';
+      const message = document.getElementById('contact-message')?.value || '';
+      const secPayload = pricingContactSecurity ? pricingContactSecurity.getSecurityPayload() : {};
+
+      fetch(`${BACKEND_URL}/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(secPayload.sessionId ? { 'X-W2B-Session': secPayload.sessionId } : {})
+        },
+        body: JSON.stringify({
+          first_name: firstName,
+          last_name: lastName,
+          email: email,
+          phone: phone,
+          company: company,
+          message: message,
+          ...secPayload
+        })
+      })
+      .then(response => response.json().then(data => ({ status: response.status, body: data })))
+      .then(({ status, body }) => {
+        if (status === 200 || status === 202) {
+          form.classList.add('hidden');
+          document.getElementById('contact-success')?.classList.remove('hidden');
+          if (pricingContactSecurity) pricingContactSecurity.resetAfterSubmit();
+        } else {
+          let errorMsg = body.message || 'An error occurred. Please try again.';
+          if (body.errors && body.errors.length > 0) {
+            errorMsg = body.errors.map(err => err.message).join('\n');
+          }
+          alert('Failed to send message:\n' + errorMsg);
+        }
+      })
+      .catch(err => {
+        console.error('API Error:', err);
+        alert('Failed to connect to the email server. Please try again.');
+      })
+      .finally(() => {
+        if (btn) {
+          btn.innerHTML = '<span>Send Message</span>';
+          btn.disabled = false;
+          btn.classList.remove('opacity-80', 'cursor-not-allowed');
+        }
+      });
+    }
+
     document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
       e.preventDefault();
       const emailInput = document.getElementById('newsletter-email');
@@ -1928,7 +2206,7 @@
       errorMsg.classList.add('hidden');
       
       const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-        ? 'http://localhost:5500/api' 
+        ? '/api' 
         : '/api';
         
       try {

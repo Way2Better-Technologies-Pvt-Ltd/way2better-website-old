@@ -2,39 +2,34 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/assets/css/navigation.css">
+  <script src="/assets/js/navigation.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="/logo.png" fetchpriority="high">
   <title>About Us | Way2Better</title>
   <meta name="description"
     content="Learn about the story, vision, and mission behind Way2Better — the AI-powered career intelligence platform.">
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#bef264">
-  <link class="apple-touch-icon" rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
   <script src="/assets/js/pwa-manager.js" defer></script>
   <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/form-security.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/scroll-reveal.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css">
+  <link rel="stylesheet" href="/assets/css/navbar-theme.css">
+  <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=a621bac277b5">
+  <link rel="stylesheet" href="/assets/css/awards-recognition.css">
+  <script src="/assets/js/scroll-reveal.js" defer></script>
+  <script src="/assets/js/navbar-theme.js" defer></script>
+  <script src="/assets/js/mobile-nav.js?v=a621bac277b5" defer></script>
+  <script src="/assets/js/awards-recognition.js" defer></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link
-    href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@300;400;500;700;900&display=swap"
     rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: { 300: '#bef264', 400: '#a3e635' },
-            slate: { 900: '#0B100C', 950: '#050805' }
-          },
-          fontFamily: { 
-            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     body {
@@ -51,7 +46,7 @@
     }
 
     .gradient-text {
-      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #67e8f9, #3b82f6, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -60,7 +55,7 @@
     }
 
     .text-gradient-premium {
-      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #3b82f6, #818cf8, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -77,21 +72,31 @@
     /* Navbar styling */
     .navbar {
       position: fixed;
-      top: 20px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 90%;
+      width: 95%;
       max-width: 1200px;
       z-index: 100;
       background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      padding: 10px 24px;
+      border-radius: 9999px;
+      padding: 6px 16px;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (min-width: 768px) {
+      .navbar {
+        top: 20px;
+        width: 90%;
+        padding: 10px 24px;
+      }
     }
 
     .navbar.scrolled {
@@ -142,7 +147,7 @@
       width: 800px;
       height: 800px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(190, 242, 100, .12) 0%, rgba(16, 185, 129, .05) 40%, transparent 70%);
+      background: radial-gradient(circle, rgba(34, 211, 238, .12) 0%, rgba(56, 189, 248, .05) 40%, transparent 70%);
       pointer-events: none;
       z-index: 0;
       transform: translate(-50%, -50%);
@@ -152,8 +157,8 @@
     }
 
     @keyframes chipPulse {
-      0%, 100% { box-shadow: 0 0 10px 2px rgba(190, 242, 100, 0.2); }
-      50% { box-shadow: 0 0 35px 12px rgba(190, 242, 100, 0.4), 0 0 60px 18px rgba(190, 242, 100, 0.1); }
+      0%, 100% { box-shadow: 0 0 10px 2px rgba(34, 211, 238, 0.16); }
+      50% { box-shadow: 0 0 35px 12px rgba(34, 211, 238, 0.28), 0 0 60px 18px rgba(56, 189, 248, 0.08); }
     }
 
     .chip-glow {
@@ -215,7 +220,7 @@
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #bef264;
+      background: #67e8f9;
     }
 
     /* Hero animation delay */
@@ -303,81 +308,90 @@
       border-color: rgba(11, 16, 12, 0.15) !important;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
     }
+
+    @media (max-width: 768px) {
+      .navbar {
+        top: 8px !important;
+        padding: 6px 16px !important;
+        width: 95% !important;
+      }
+      .navbar a img {
+        width: 28px !important;
+        height: 28px !important;
+      }
+      .navbar a span {
+        font-size: 1.125rem !important;
+      }
+      #mobile-menu #menu-sidebar {
+        padding: 24px !important;
+      }
+      #mobile-menu #menu-sidebar nav {
+        gap: 20px !important;
+      }
+    }
   </style>
+  <link rel="stylesheet" href="/assets/css/brand-theme.css">
+  <link rel="stylesheet" href="/assets/css/dual-heading-theme.css">
 </head>
 
 <body class="dark bg-[#050805]">
   <div id="cursor-glow" class="cursor-glow"></div>
 
   <!-- ================= NAVBAR ================= -->
-  <header id="navbar" class="navbar">
+  <header id="navbar" class="fixed top-2 md:top-5 left-1/2 -translate-x-1/2 z-[100] w-[95%] md:w-[90%] max-w-[1200px] px-4 py-1.5 md:px-6 md:py-[10px] backdrop-blur-xl rounded-full flex items-center justify-between shadow-lg transition-all duration-500 border bg-white/5 border-white/10 navbar">
     <!-- Logo -->
-    <a href="/" class="flex items-center group">
-      <img src="logo.png" alt="Way2Better Logo"
-        class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
-      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+    <a href="/" class="relative z-10 flex items-center font-black tracking-tight cursor-pointer transition-colors duration-500 group text-white">
+      <img src="/logo.png" alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow"
+        class="w-7 h-7 md:w-10 md:h-10 object-contain transform group-hover:scale-105 transition duration-300" fetchpriority="high" decoding="sync" width="36" height="36">
+      <span class="text-lg md:text-2xl pt-1 -ml-1 font-bold text-gradient-premium brand-gradient-text">ay2Better</span>
     </a> 
     
     <!-- Nav links -->
-    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+    <nav class="relative z-10 hidden md:flex items-center gap-8 text-sm font-bold text-slate-300">
       <a href="/"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
         Home
-        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-      <a href="products.html"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
-        Products
-        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+      <a href="/features"
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
+        Features
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-      <a href="pricing.html"
-        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] hover:text-white">
+      <a href="/pricing"
+        class="group relative py-1 transition-all duration-300 hover:drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] hover:text-white">
         Pricing
-        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-primary-300 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-sky-400 transition-all duration-200 ease-out group-hover:w-full tracking-tighter rounded-full"></span>
       </a>
-      <a href="about.html"
-        class="group relative py-1 transition-all duration-300 drop-shadow-[0_0_8px_rgba(190,242,100,0.4)] text-primary-300 font-black">
+      <a href="/about"
+        class="group relative py-1 transition-all duration-300 drop-shadow-[0_0_8px_rgba(56,189,248,0.4)] text-sky-300 font-black">
         About Us
-        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-primary-300 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
+        <span class="absolute bottom-0 left-0 w-full h-[2px] bg-sky-400 transition-all duration-200 ease-out tracking-tighter rounded-full"></span>
       </a>
     </nav>
 
     <!-- UI Actions -->
-    <div class="flex items-center gap-6">
-      <a href="login.html" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
-      <a href="signup.html" class="hidden md:block nav-btn-white">Get Started</a>
+    <div class="relative z-10 flex items-center gap-2 md:gap-4">
+      <a href="/request-access?source=login"
+        class="hidden sm:inline-block text-sm font-bold transition-colors py-2 px-4 rounded-full text-slate-300 hover:text-white hover:bg-white/5">
+        Log In
+      </a>
+      <a href="/request-access?source=get-started"
+        class="brand-gradient-fill hidden rounded-full border border-white/30 px-4 py-2 text-xs font-bold text-white shadow-md transition-all hover:scale-[1.02] hover:shadow-lg active:scale-[0.98] sm:inline-block sm:px-5 sm:text-sm">
+        Get Started
+      </a>
 
-      <!-- Hamburger -->
-      <button id="menu-toggle" class="lg:hidden text-white text-xl focus:outline-none ml-2">
-        <i class="fas fa-bars"></i>
+      <!-- Hamburger Toggle -->
+      <button id="menu-toggle" aria-label="Open mobile menu"
+        class="md:hidden p-2 rounded-full transition-colors text-white hover:bg-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
       </button>
     </div>
   </header>
-
-  <!-- Mobile Menu -->
-  <div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
-    <div id="menu-backdrop" class="absolute inset-0 bg-transparent/40 backdrop-blur-sm"></div>
-    <div id="menu-sidebar"
-      class="fixed inset-y-0 right-0 w-[280px] h-full bg-black/40 border-l border-white/10 backdrop-blur-2xl shadow-2xl flex flex-col p-8 transform translate-x-full transition-transform duration-300 overflow-y-auto">
-      <div class="flex items-center justify-between mb-12">
-        <span class="text-xl font-black text-gradient-premium">Menu</span>
-        <button id="menu-close" class="p-2 text-slate-400 hover:text-white transition-colors"><i
-            class="fas fa-times"></i></button>
-      </div>
-      <nav class="flex flex-col gap-6 text-lg font-bold">
-        <a href="/" class="text-slate-300 hover:text-primary-300 transition">Home</a>
-        <a href="products.html" class="text-slate-300 hover:text-primary-300 transition">Products</a>
-        <a href="pricing.html" class="text-slate-300 hover:text-primary-300 transition">Pricing</a>
-        <a href="about.html" class="text-primary-300 underline underline-offset-8 decoration-2">About Us</a>
-      </nav>
-      <div class="mt-auto space-y-4">
-        <a href="signup.html"
-          class="flex items-center justify-center gap-2 w-full bg-white text-slate-950 py-4 rounded-2xl font-black hover:bg-slate-100 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-          Get Started
-        </a>
-      </div>
-    </div>
-  </div>
 
   <!-- ================= SECTION 1: HERO (DARK BACKGROUND) ================= -->
   <section class="relative w-full min-h-[65vh] md:min-h-[540px] overflow-hidden flex items-center pt-32 pb-16 z-10 bg-[#050805]">
@@ -385,36 +399,36 @@
     
     <!-- Background glows -->
     <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/10 blur-[100px] pointer-events-none z-0"></div>
-    <div class="absolute bottom-[20%] right-[20%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
+    <div class="absolute bottom-[20%] right-[20%] w-[400px] h-[400px] rounded-full bg-cyan-500/5 blur-[120px] pointer-events-none z-0"></div>
 
     <div class="relative z-10 w-full max-w-6xl mx-auto px-6 text-center">
       <div class="hero-animate hero-delay-1 inline-block">
-        <div class="chip-glow inline-flex items-center mb-5 px-5 py-1.5 rounded-full bg-emerald-950/60 border border-primary-300/30 text-primary-300 font-semibold text-xs uppercase tracking-wider">
-          <span class="w-1.5 h-1.5 rounded-full bg-primary-300 mr-2.5 animate-pulse"></span>
+        <div class="chip-glow inline-flex items-center mb-5 px-5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-300/30 text-cyan-300 font-semibold text-xs uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-cyan-300 mr-2.5 animate-pulse"></span>
           Our Story & Vision
         </div>
       </div>
-      <h1 class="text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight hero-animate hero-delay-2 max-w-4xl mx-auto text-white">
-        Driven by Passion.<br>
-        <span class="gradient-text">Powered by Intelligence.</span>
+      <h1 class="hero-white-cyan-gradient text-4xl md:text-6xl font-extrabold leading-[1.1] tracking-tight hero-animate hero-delay-2 max-w-4xl mx-auto text-white">
+        We make career growth<br>
+        <span class="gradient-text">clearer for everyone.</span>
       </h1>
       <p class="mt-6 text-base md:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto hero-animate hero-delay-3 font-light">
         We built Way2Better to ensure no one wastes years guessing their career path. Every feature is designed with precision, purpose, and people in mind.
       </p>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 hero-animate hero-delay-3">
-        <button onclick="openContactModal(true)" class="btn-glow px-7 py-3.5 bg-primary-300 text-slate-950 rounded-full font-bold text-sm transition-all hover:bg-primary-400 hover:scale-[1.02]">
+      <div class="mt-8 sm:mt-10 flex flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-sm sm:max-w-none mx-auto w-full hero-animate hero-delay-3">
+        <button onclick="window.location.assign('/contact')" class="flex-1 sm:flex-initial sm:min-w-[170px] min-w-0 px-4 py-2.5 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full font-bold text-xs sm:text-sm transition-all shadow-md shadow-blue-900/30 border border-white/20 hover:scale-[1.02] active:scale-95 cursor-pointer text-center inline-flex items-center justify-center whitespace-nowrap">
           Schedule a Demo
         </button>
-        <a href="products.html" class="px-7 py-3.5 bg-white/5 border border-white/10 text-white rounded-full font-bold text-sm transition-all hover:bg-white/10 hover:border-white/20">
-          Explore Products
+        <a href="/features" class="flex-1 sm:flex-initial sm:min-w-[170px] min-w-0 px-4 py-2.5 sm:px-7 sm:py-3.5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 border border-white/15 text-white rounded-full font-bold text-xs sm:text-sm transition-all hover:from-slate-800 hover:to-slate-900 shadow-sm active:scale-95 text-center inline-flex items-center justify-center whitespace-nowrap cursor-pointer">
+          Explore Features
         </a>
       </div>
     </div>
   </section>
 
   <!-- ================= SECTION 2: WHO WE ARE (LIGHT BACKGROUND) ================= -->
-  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-t border-b border-[#16382D]/10">
+  <section id="who-we-are" class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-t border-b border-[#16382D]/10">
     <div class="absolute top-[20%] right-[-10%] w-[300px] h-[300px] rounded-full bg-[#16382D]/5 blur-[80px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -427,7 +441,7 @@
             Way2Better Technologies Pvt. Ltd. is an AI-powered Career Intelligence company focused on transforming the way students, educational institutions, and employers connect.
           </p>
           <p class="text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
-            Founded in 2026, we are building an intelligent ecosystem that combines artificial intelligence, skill analytics, personalized learning, and career guidance to help learners become industry-ready professionals.
+            Founded in 2024, we are building an intelligent ecosystem that combines artificial intelligence, skill analytics, personalized learning, and career guidance to help learners become industry-ready professionals.
           </p>
           <div class="pt-2 flex flex-wrap gap-4 text-xs font-bold text-[#16382D]">
             <span class="px-3 py-1.5 rounded-lg bg-[#16382D]/5 border border-[#16382D]/10 flex items-center gap-2"><i class="fas fa-brain text-xs"></i> AI & EdTech</span>
@@ -444,7 +458,7 @@
                 <span class="w-3.5 h-3.5 rounded-full bg-yellow-400"></span>
                 <span class="w-3.5 h-3.5 rounded-full bg-green-400"></span>
               </div>
-              <span class="text-[10px] text-[#4A635B] font-mono">w2b-platform-v1.0</span>
+              <span class="text-[10px] text-[#4A635B] font-mono">w2b-platform-v2.8</span>
             </div>
             <div class="space-y-4">
               <div class="space-y-2">
@@ -482,7 +496,7 @@
   </section>
 
   <!-- ================= SECTION 3: WHAT WE DO (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 relative bg-[#050805] bg-grid-overlay overflow-hidden border-b border-white/5">
+  <section class="content-visibility-auto py-24 px-6 relative bg-[#050805] bg-grid-overlay overflow-hidden border-b border-white/5">
     <div class="absolute top-[20%] left-[10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
     <div class="absolute bottom-[20%] right-[10%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
@@ -490,7 +504,7 @@
         <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
           What We Do
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">We build AI-powered products that help:</h2>
+        <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-bold text-white tracking-tight">We build AI-powered products that help:</h2>
         <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
           Providing structured solutions for students, colleges, and recruiters to bridge the employment readiness gap.
         </p>
@@ -549,7 +563,7 @@
   </section>
 
   <!-- ================= SECTION 4: OUR STORY (LIGHT BACKGROUND) ================= -->
-  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+  <section id="our-story" class="content-visibility-auto py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
     <div class="absolute top-[10%] left-[-10%] w-[350px] h-[350px] rounded-full bg-[#16382D]/5 blur-[100px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -616,13 +630,13 @@
   </section>
 
   <!-- ================= SECTION 5: WHY WAY2BETTER EXISTS (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 relative overflow-hidden bg-[#050805] border-b border-white/5">
+  <section class="content-visibility-auto py-24 px-6 relative overflow-hidden bg-[#050805] border-b border-white/5">
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="text-center mb-16 reveal-on-scroll">
         <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
           The Problem space
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white">Why Way2Better Exists</h2>
+        <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-bold tracking-tight text-white">Why Way2Better Exists</h2>
         <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
           Traditional education operates blindly. We bridge the guidance vacuum with verified intelligence.
         </p>
@@ -702,7 +716,7 @@
   </section>
 
   <!-- ================= SECTION 6: COMPANY SNAPSHOT & VISION/MISSION (LIGHT BACKGROUND) ================= -->
-  <section id="vision-mission" class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+  <section id="vision-mission" class="content-visibility-auto py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
     <div class="absolute bottom-[10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-[#16382D]/5 blur-[100px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-start">
@@ -719,7 +733,7 @@
               <tbody>
                 <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
                   <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Founded</td>
-                  <td class="px-5 py-3.5 text-[#4A635B]">2026</td>
+                  <td class="px-5 py-3.5 text-[#4A635B]">2024</td>
                 </tr>
                 <tr class="border-b border-[#16382D]/5 hover:bg-[#F4F9F6] transition">
                   <td class="px-5 py-3.5 font-bold text-[#0A1A14]">Headquarters</td>
@@ -758,7 +772,7 @@
               <div>
                 <h3 class="text-xl font-bold text-[#0A1A14] mb-2">Our Vision</h3>
                 <p class="text-sm md:text-base text-[#4A635B] leading-relaxed font-light">
-                  To build a global technology-driven ecosystem that democratizes career success, ensuring every learner's potential is recognized, nurtured, and matched with the right opportunities.
+                  To become the world's most trusted employability ecosystem, ensuring every student has equal access to career opportunities regardless of geography, Language,or economic background.
                 </p>
               </div>
             </div>
@@ -783,13 +797,13 @@
   </section>
 
   <!-- ================= SECTION 7: CORE VALUES (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
+  <section class="content-visibility-auto py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="text-center mb-16 reveal-on-scroll">
         <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
           DNA
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Core Values</h2>
+        <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-bold text-white tracking-tight">Core Values</h2>
         <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
           The foundational principles guiding every development decision.
         </p>
@@ -845,7 +859,7 @@
   </section>
 
   <!-- ================= SECTION 8: WHY CHOOSE WAY2BETTER (LIGHT BACKGROUND) ================= -->
-  <section class="py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
+  <section class="content-visibility-auto py-24 px-6 relative overflow-hidden bg-[#F4F9F6] bg-light-theme border-b border-[#16382D]/10">
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="text-center mb-16 reveal-on-scroll">
         <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
@@ -916,14 +930,14 @@
   </section>
 
   <!-- ================= SECTION 9: WHY TRUST US (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
+  <section id="why-trust-us" class="content-visibility-auto py-24 px-6 bg-[#050805] bg-grid-overlay relative overflow-hidden border-b border-white/5">
     <div class="absolute top-[20%] right-[10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="text-center mb-16 reveal-on-scroll">
         <div class="inline-flex items-center mb-4 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
           Trust & Compliance
         </div>
-        <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">Why Trust Us</h2>
+        <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-bold text-white tracking-tight">Why Trust Us</h2>
         <p class="mt-4 text-slate-400 text-base md:text-lg max-w-2xl mx-auto font-light">
           Because we handle critical student developmental data, data governance and integrity are our highest priorities.
         </p>
@@ -979,7 +993,7 @@
   </section>
 
   <!-- ================= SECTION 10: MEET OUR LEADERSHIP (LIGHT BACKGROUND) ================= -->
-  <section id="founders-note" class="py-24 px-6 relative bg-[#F4F9F6] bg-light-theme overflow-hidden border-b border-[#16382D]/10">
+  <section id="founders-note" class="content-visibility-auto py-24 px-6 relative bg-[#F4F9F6] bg-light-theme overflow-hidden border-b border-[#16382D]/10">
     <div class="absolute top-[10%] right-[-10%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[120px] pointer-events-none z-0"></div>
     <div class="absolute bottom-[20%] left-[-15%] w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10 reveal-on-scroll">
@@ -992,7 +1006,7 @@
           <div class="bg-white border border-[#16382D]/10 rounded-3xl p-6 shadow-xl relative overflow-hidden group mb-8">
             <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#16382D]/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
             <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <img src="/images/founder.png" alt="Vignesh C.R." class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0">
+              <img src="/images/founder.png" alt="Portrait of Vignesh C.R., Founder and Chief Architect of Way2Better, smiling in professional black suit and white shirt with arms crossed" class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0" decoding="async" loading="lazy">
               <div class="text-center sm:text-left flex-1 flex flex-col justify-between sm:min-h-[176px]">
                 <div>
                   <h3 class="text-2xl font-bold mb-1 text-[#0A1A14] leading-tight">Vignesh C.R.</h3>
@@ -1029,7 +1043,7 @@
           <div class="bg-white border border-[#16382D]/10 rounded-3xl p-6 shadow-xl relative overflow-hidden group mb-8">
             <div class="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[#16382D]/5 via-transparent to-transparent opacity-50 pointer-events-none"></div>
             <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <img src="/images/director.png" alt="Vani Vignesh" class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0">
+              <img src="/images/director.png" alt="Portrait of Vani Vignesh, Director and Co-Founder of Way2Better, smiling in professional business attire with black blazer and white shirt" class="w-32 h-44 object-cover object-top rounded-2xl border border-[#16382D]/10 shadow-md transform group-hover:scale-[1.03] transition duration-300 shrink-0" decoding="async" loading="lazy">
               <div class="text-center sm:text-left flex-1 flex flex-col justify-between sm:min-h-[176px]">
                 <div>
                   <h3 class="text-2xl font-bold mb-1 text-[#0A1A14] leading-tight">Vani Vignesh</h3>
@@ -1067,7 +1081,7 @@
   </section>
 
   <!-- ================= SECTION 11: WHAT WE'RE WORKING TOWARDS (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 bg-[#050805] relative overflow-hidden border-b border-white/5">
+  <section id="future-impact" class="content-visibility-auto py-24 px-6 bg-[#050805] relative overflow-hidden border-b border-white/5">
     <div class="absolute bottom-[10%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
     <div class="max-w-6xl mx-auto relative z-10">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
@@ -1075,7 +1089,7 @@
           <div class="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
             Future Impact
           </div>
-          <h2 class="text-3xl md:text-5xl font-bold text-white tracking-tight">What We're Working Towards</h2>
+          <h2 class="hero-white-cyan-gradient text-3xl md:text-5xl font-bold text-white tracking-tight">What We're Working Towards</h2>
           <p class="text-base text-slate-400 font-light leading-relaxed">
             As an early-stage company, we focus our development pipelines on long-term systemic impact. Here are the core objectives guiding our product roadmap.
           </p>
@@ -1133,26 +1147,511 @@
     </div>
   </section>
 
-  <!-- ================= SECTION 5: FINAL CTA (DARK BACKGROUND) ================= -->
-  <section class="py-24 px-6 bg-[#050805] relative overflow-hidden">
-    <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-primary-300/5 blur-[100px] pointer-events-none z-0"></div>
+  <!-- ================= SECTION 12: AWARDS & MEDIA RECOGNITION (LIGHT PREMIUM BANNER) ================= -->
+  <section id="awards-media-recognition" data-nav-theme="light" class="w2b-recognition-section bg-light-theme" aria-labelledby="recognition-heading">
+    <div class="w2b-recognition-shell">
+      <div class="w2b-recognition-banner">
+        <!-- Subtle decorative champagne-gold background wave patterns -->
+        <svg class="w2b-recognition-waves" viewBox="0 0 1200 380" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="w2b-wave-fill-l" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#e9c87a" stop-opacity="0.34" />
+              <stop offset="48%" stop-color="#f3dca0" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#fffdf7" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="w2b-wave-fill-r" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#e9c87a" stop-opacity="0.34" />
+              <stop offset="48%" stop-color="#f3dca0" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#fffdf7" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="w2b-wave-stroke-l" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#d4a23c" stop-opacity="0.38" />
+              <stop offset="65%" stop-color="#e6c46d" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#f7e7ba" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="w2b-wave-stroke-r" x1="100%" y1="50%" x2="0%" y2="50%">
+              <stop offset="0%" stop-color="#d4a23c" stop-opacity="0.38" />
+              <stop offset="65%" stop-color="#e6c46d" stop-opacity="0.16" />
+              <stop offset="100%" stop-color="#f7e7ba" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <!-- Left flowing silky golden waves -->
+          <path d="M-40 130 C 110 70, 240 165, 430 225 C 290 250, 110 245, -40 285 Z" fill="url(#w2b-wave-fill-l)" />
+          <path d="M-40 185 C 125 140, 255 210, 470 250 C 310 295, 130 290, -40 330 Z" fill="url(#w2b-wave-fill-l)" opacity="0.65" />
+          <path d="M-30 142 C 115 86, 238 174, 430 228" stroke="url(#w2b-wave-stroke-l)" stroke-width="1.35" />
+          <path d="M-30 176 C 125 128, 252 198, 455 244" stroke="url(#w2b-wave-stroke-l)" stroke-width="1" />
+          <path d="M-30 218 C 135 178, 260 232, 440 264" stroke="url(#w2b-wave-stroke-l)" stroke-width="0.9" />
+          <!-- Right flowing silky golden waves (symmetrical) -->
+          <path d="M1240 130 C 1090 70, 960 165, 770 225 C 910 250, 1090 245, 1240 285 Z" fill="url(#w2b-wave-fill-r)" />
+          <path d="M1240 185 C 1075 140, 945 210, 730 250 C 890 295, 1070 290, 1240 330 Z" fill="url(#w2b-wave-fill-r)" opacity="0.65" />
+          <path d="M1230 142 C 1085 86, 962 174, 770 228" stroke="url(#w2b-wave-stroke-r)" stroke-width="1.35" />
+          <path d="M1230 176 C 1075 128, 948 198, 745 244" stroke="url(#w2b-wave-stroke-r)" stroke-width="1" />
+          <path d="M1230 218 C 1065 178, 940 232, 760 264" stroke="url(#w2b-wave-stroke-r)" stroke-width="0.9" />
+        </svg>
+
+        <div class="w2b-recognition-header">
+          <div class="w2b-recognition-emblem">
+            <!-- Left Metallic Golden Laurel Branch -->
+            <div class="w2b-recognition-laurel-col w2b-recognition-laurel-col--left" aria-hidden="true">
+              <svg class="w2b-recognition-laurel w2b-recognition-laurel--left" viewBox="0 0 156 236" fill="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="w2b-laurel-lit-l" x1="0%" y1="0%" x2="100%" y2="80%">
+                    <stop offset="0%" stop-color="#fff3bf" />
+                    <stop offset="35%" stop-color="#f2cc66" />
+                    <stop offset="75%" stop-color="#d8a338" />
+                    <stop offset="100%" stop-color="#b8801e" />
+                  </linearGradient>
+                  <linearGradient id="w2b-laurel-shade-l" x1="10%" y1="0%" x2="90%" y2="100%">
+                    <stop offset="0%" stop-color="#e0ad40" />
+                    <stop offset="55%" stop-color="#be8520" />
+                    <stop offset="100%" stop-color="#946010" />
+                  </linearGradient>
+                  <linearGradient id="w2b-laurel-stem-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#edd07a" />
+                    <stop offset="55%" stop-color="#c48b24" />
+                    <stop offset="100%" stop-color="#966212" />
+                  </linearGradient>
+                </defs>
+                <g class="w2b-laurel-branch">
+                  <path d="M146 218 C 44 206, 14 72, 110 22" stroke="url(#w2b-laurel-stem-l)" stroke-width="1.85" stroke-linecap="round" />
+                  <g transform="translate(122.9 212.9) rotate(-185.5)">
+                    <path d="M0 0 C 7.4 -8.7, 19.8 -7.9, 31 0 Q 15.5 -2.2, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 15.5 -2.2, 31 0 C 19.8 4.9, 7.4 6.9, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 15.5 -2.2, 28.5 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(107.5 206.4) rotate(-126.5)">
+                    <path d="M0 0 C 7 -6.6, 18.6 -4.7, 29 0 Q 14.5 1.8, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 14.5 1.8, 29 0 C 18.6 7.2, 7 8, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 14.5 1.8, 26.7 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(91.8 196.2) rotate(-168)">
+                    <path d="M0 0 C 8.4 -9.8, 22.4 -9, 35 0 Q 17.5 -2.5, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 17.5 -2.5, 35 0 C 22.4 5.5, 8.4 7.8, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 17.5 -2.5, 32.2 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(78.4 183.7) rotate(-106.8)">
+                    <path d="M0 0 C 7.9 -7.5, 21.1 -5.4, 33 0 Q 16.5 2, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 16.5 2, 33 0 C 21.1 8.2, 7.9 9.1, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 16.5 2, 30.4 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(67.7 169.4) rotate(-148.9)">
+                    <path d="M0 0 C 9.4 -10.9, 25 -10, 39 0 Q 19.5 -2.8, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 19.5 -2.8, 39 0 C 25 6.1, 9.4 8.7, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 19.5 -2.8, 35.9 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(59.6 153.6) rotate(-87.3)">
+                    <path d="M0 0 C 8.6 -8.1, 23 -5.8, 36 0 Q 18 2.2, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 18 2.2, 36 0 C 23 8.9, 8.6 9.9, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 18 2.2, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(54.3 136.7) rotate(-129.7)">
+                    <path d="M0 0 C 9.8 -11.4, 26.2 -10.4, 41 0 Q 20.5 -2.8, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 20.5 -2.8, 41 0 C 26.2 6.5, 9.8 9.2, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 20.5 -2.8, 37.7 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(51.9 119.2) rotate(-69)">
+                    <path d="M0 0 C 8.9 -8.4, 23.7 -6.1, 37 0 Q 18.5 2.2, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 18.5 2.2, 37 0 C 23.7 9.2, 8.9 10.2, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 18.5 2.2, 34 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(52.5 101.6) rotate(-109.1)">
+                    <path d="M0 0 C 9.6 -11, 25.6 -10, 40 0 Q 20 -2.6, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 20 -2.6, 40 0 C 25.6 6.4, 9.6 9, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 20 -2.6, 36.8 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(56.2 84.1) rotate(-48.9)">
+                    <path d="M0 0 C 8.4 -8, 22.4 -5.8, 35 0 Q 17.5 2, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 17.5 2, 35 0 C 22.4 8.6, 8.4 9.6, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 17.5 2, 32.2 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(63.1 67.3) rotate(-86.3)">
+                    <path d="M0 0 C 9.1 -10.5, 24.3 -9.5, 38 0 Q 19 -2.4, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 19 -2.4, 38 0 C 24.3 6.1, 9.1 8.5, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 19 -2.4, 35 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(73.4 51.6) rotate(-28.4)">
+                    <path d="M0 0 C 7.9 -7.2, 21.1 -5.2, 33 0 Q 16.5 1.8, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 16.5 1.8, 33 0 C 21.1 7.7, 7.9 8.6, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 16.5 1.8, 30.4 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(84.9 39.3) rotate(-63.2)">
+                    <path d="M0 0 C 8.6 -9.4, 23 -8.5, 36 0 Q 18 -2, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 18 -2, 36 0 C 23 5.7, 8.6 7.8, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 18 -2, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(96.5 30.1) rotate(-12.7)">
+                    <path d="M0 0 C 7.2 -6.6, 19.2 -4.9, 30 0 Q 15 1.5, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M0 0 Q 15 1.5, 30 0 C 19.2 7, 7.2 7.8, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M1.5 0 Q 15 1.5, 27.6 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(110 22) rotate(-25.5)">
+                    <path d="M0 0 C 8.6 -9.2, 23 -8.1, 36 0 Q 18 -1.5, 0 0 Z" fill="url(#w2b-laurel-lit-l)" />
+                    <path d="M0 0 Q 18 -1.5, 36 0 C 23 6, 8.6 8, 0 0 Z" fill="url(#w2b-laurel-shade-l)" />
+                    <path d="M1.5 0 Q 18 -1.5, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Centered Eyebrow & Main Heading -->
+            <div class="w2b-recognition-emblem-center">
+              <div class="w2b-recognition-eyebrow">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="8" r="6"></circle>
+                  <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                </svg>
+                <span>AWARDS &amp; MEDIA RECOGNITION</span>
+              </div>
+
+              <h2 id="recognition-heading" class="w2b-recognition-title">Recognised for Innovation in AI &amp; Education</h2>
+            </div>
+
+            <!-- Right Metallic Golden Laurel Branch (exact symmetrical mirror) -->
+            <div class="w2b-recognition-laurel-col w2b-recognition-laurel-col--right" aria-hidden="true">
+              <svg class="w2b-recognition-laurel w2b-recognition-laurel--right" viewBox="0 0 156 236" fill="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="w2b-laurel-lit-r" x1="100%" y1="0%" x2="0%" y2="80%">
+                    <stop offset="0%" stop-color="#fff3bf" />
+                    <stop offset="35%" stop-color="#f2cc66" />
+                    <stop offset="75%" stop-color="#d8a338" />
+                    <stop offset="100%" stop-color="#b8801e" />
+                  </linearGradient>
+                  <linearGradient id="w2b-laurel-shade-r" x1="90%" y1="0%" x2="10%" y2="100%">
+                    <stop offset="0%" stop-color="#e0ad40" />
+                    <stop offset="55%" stop-color="#be8520" />
+                    <stop offset="100%" stop-color="#946010" />
+                  </linearGradient>
+                  <linearGradient id="w2b-laurel-stem-r" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#edd07a" />
+                    <stop offset="55%" stop-color="#c48b24" />
+                    <stop offset="100%" stop-color="#966212" />
+                  </linearGradient>
+                </defs>
+                <g class="w2b-laurel-branch" transform="translate(156 0) scale(-1 1)">
+                  <path d="M146 218 C 44 206, 14 72, 110 22" stroke="url(#w2b-laurel-stem-r)" stroke-width="1.85" stroke-linecap="round" />
+                  <g transform="translate(122.9 212.9) rotate(-185.5)">
+                    <path d="M0 0 C 7.4 -8.7, 19.8 -7.9, 31 0 Q 15.5 -2.2, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 15.5 -2.2, 31 0 C 19.8 4.9, 7.4 6.9, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 15.5 -2.2, 28.5 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(107.5 206.4) rotate(-126.5)">
+                    <path d="M0 0 C 7 -6.6, 18.6 -4.7, 29 0 Q 14.5 1.8, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 14.5 1.8, 29 0 C 18.6 7.2, 7 8, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 14.5 1.8, 26.7 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(91.8 196.2) rotate(-168)">
+                    <path d="M0 0 C 8.4 -9.8, 22.4 -9, 35 0 Q 17.5 -2.5, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 17.5 -2.5, 35 0 C 22.4 5.5, 8.4 7.8, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 17.5 -2.5, 32.2 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(78.4 183.7) rotate(-106.8)">
+                    <path d="M0 0 C 7.9 -7.5, 21.1 -5.4, 33 0 Q 16.5 2, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 16.5 2, 33 0 C 21.1 8.2, 7.9 9.1, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 16.5 2, 30.4 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(67.7 169.4) rotate(-148.9)">
+                    <path d="M0 0 C 9.4 -10.9, 25 -10, 39 0 Q 19.5 -2.8, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 19.5 -2.8, 39 0 C 25 6.1, 9.4 8.7, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 19.5 -2.8, 35.9 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(59.6 153.6) rotate(-87.3)">
+                    <path d="M0 0 C 8.6 -8.1, 23 -5.8, 36 0 Q 18 2.2, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 18 2.2, 36 0 C 23 8.9, 8.6 9.9, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 18 2.2, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(54.3 136.7) rotate(-129.7)">
+                    <path d="M0 0 C 9.8 -11.4, 26.2 -10.4, 41 0 Q 20.5 -2.8, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 20.5 -2.8, 41 0 C 26.2 6.5, 9.8 9.2, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 20.5 -2.8, 37.7 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(51.9 119.2) rotate(-69)">
+                    <path d="M0 0 C 8.9 -8.4, 23.7 -6.1, 37 0 Q 18.5 2.2, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 18.5 2.2, 37 0 C 23.7 9.2, 8.9 10.2, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 18.5 2.2, 34 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(52.5 101.6) rotate(-109.1)">
+                    <path d="M0 0 C 9.6 -11, 25.6 -10, 40 0 Q 20 -2.6, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 20 -2.6, 40 0 C 25.6 6.4, 9.6 9, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 20 -2.6, 36.8 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(56.2 84.1) rotate(-48.9)">
+                    <path d="M0 0 C 8.4 -8, 22.4 -5.8, 35 0 Q 17.5 2, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 17.5 2, 35 0 C 22.4 8.6, 8.4 9.6, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 17.5 2, 32.2 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(63.1 67.3) rotate(-86.3)">
+                    <path d="M0 0 C 9.1 -10.5, 24.3 -9.5, 38 0 Q 19 -2.4, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 19 -2.4, 38 0 C 24.3 6.1, 9.1 8.5, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 19 -2.4, 35 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(73.4 51.6) rotate(-28.4)">
+                    <path d="M0 0 C 7.9 -7.2, 21.1 -5.2, 33 0 Q 16.5 1.8, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 16.5 1.8, 33 0 C 21.1 7.7, 7.9 8.6, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 16.5 1.8, 30.4 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(84.9 39.3) rotate(-63.2)">
+                    <path d="M0 0 C 8.6 -9.4, 23 -8.5, 36 0 Q 18 -2, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 18 -2, 36 0 C 23 5.7, 8.6 7.8, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 18 -2, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(96.5 30.1) rotate(-12.7)">
+                    <path d="M0 0 C 7.2 -6.6, 19.2 -4.9, 30 0 Q 15 1.5, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M0 0 Q 15 1.5, 30 0 C 19.2 7, 7.2 7.8, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M1.5 0 Q 15 1.5, 27.6 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                  <g transform="translate(110 22) rotate(-25.5)">
+                    <path d="M0 0 C 8.6 -9.2, 23 -8.1, 36 0 Q 18 -1.5, 0 0 Z" fill="url(#w2b-laurel-lit-r)" />
+                    <path d="M0 0 Q 18 -1.5, 36 0 C 23 6, 8.6 8, 0 0 Z" fill="url(#w2b-laurel-shade-r)" />
+                    <path d="M1.5 0 Q 18 -1.5, 33.1 0" stroke="#fff4c4" stroke-width="0.55" stroke-linecap="round" opacity="0.62" />
+                  </g>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Decorative Curved Folded Golden Ribbon connecting both laurels -->
+            <div class="w2b-recognition-ribbon-wrap" aria-hidden="true">
+              <svg class="w2b-recognition-ribbon" viewBox="0 0 460 66" fill="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="w2b-ribbon-main" x1="0%" y1="50%" x2="100%" y2="50%">
+                    <stop offset="0%" stop-color="#9e6612" />
+                    <stop offset="10%" stop-color="#d79d2f" />
+                    <stop offset="24%" stop-color="#f7dc84" />
+                    <stop offset="38%" stop-color="#d29729" />
+                    <stop offset="50%" stop-color="#fce9a3" />
+                    <stop offset="62%" stop-color="#d29729" />
+                    <stop offset="76%" stop-color="#f7dc84" />
+                    <stop offset="90%" stop-color="#d79d2f" />
+                    <stop offset="100%" stop-color="#9e6612" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-vert" x1="50%" y1="0%" x2="50%" y2="100%">
+                    <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.55" />
+                    <stop offset="18%" stop-color="#ffffff" stop-opacity="0" />
+                    <stop offset="78%" stop-color="#7c4b08" stop-opacity="0.14" />
+                    <stop offset="100%" stop-color="#5a3404" stop-opacity="0.34" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-tail-l" x1="0%" y1="30%" x2="100%" y2="70%">
+                    <stop offset="0%" stop-color="#e8b84c" />
+                    <stop offset="42%" stop-color="#f8df8a" />
+                    <stop offset="78%" stop-color="#bf841d" />
+                    <stop offset="100%" stop-color="#7d4d0a" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-tail-r" x1="100%" y1="30%" x2="0%" y2="70%">
+                    <stop offset="0%" stop-color="#e8b84c" />
+                    <stop offset="42%" stop-color="#f8df8a" />
+                    <stop offset="78%" stop-color="#bf841d" />
+                    <stop offset="100%" stop-color="#7d4d0a" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-fold-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#7c4a08" />
+                    <stop offset="100%" stop-color="#472803" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-fold-r" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#7c4a08" />
+                    <stop offset="100%" stop-color="#472803" />
+                  </linearGradient>
+                  <linearGradient id="w2b-ribbon-sheen" x1="0%" y1="0%" x2="100%" y2="25%">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                    <stop offset="42%" stop-color="#fff8d6" stop-opacity="0.58" />
+                    <stop offset="58%" stop-color="#ffffff" stop-opacity="0.72" />
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                  </linearGradient>
+                  <clipPath id="w2b-ribbon-band-clip">
+                    <path d="M90 12 C 140 24, 185 27, 230 27 C 275 27, 320 24, 370 12 C 378 24, 378 39, 370 48 C 320 58, 275 60, 230 60 C 185 60, 140 58, 90 48 C 82 39, 82 24, 90 12 Z" />
+                  </clipPath>
+                </defs>
+                <!-- Soft ground shadow beneath ribbon -->
+                <ellipse cx="230" cy="60" rx="145" ry="4.5" fill="#7c5310" opacity="0.14" />
+                <!-- Left swallowtail ribbon end -->
+                <path d="M108 32 C 80 34, 52 30, 24 20 L 42 36 L 18 51 C 48 58, 82 58, 114 53 Z" fill="url(#w2b-ribbon-tail-l)" />
+                <path d="M24 20 C 52 30, 80 34, 108 32" stroke="#fff2bc" stroke-width="0.9" opacity="0.75" />
+                <!-- Right swallowtail ribbon end -->
+                <path d="M352 32 C 380 34, 408 30, 436 20 L 418 36 L 442 51 C 412 58, 378 58, 346 53 Z" fill="url(#w2b-ribbon-tail-r)" />
+                <path d="M436 20 C 408 30, 380 34, 352 32" stroke="#fff2bc" stroke-width="0.9" opacity="0.75" />
+                <!-- Left & right 3D fold shadows -->
+                <path d="M88 45 L 118 54 L 114 37 Z" fill="url(#w2b-ribbon-fold-l)" />
+                <path d="M372 45 L 342 54 L 346 37 Z" fill="url(#w2b-ribbon-fold-r)" />
+                <!-- Main curved metallic gold banner band -->
+                <path d="M90 12 C 140 24, 185 27, 230 27 C 275 27, 320 24, 370 12 C 378 24, 378 39, 370 48 C 320 58, 275 60, 230 60 C 185 60, 140 58, 90 48 C 82 39, 82 24, 90 12 Z" fill="url(#w2b-ribbon-main)" />
+                <path d="M90 12 C 140 24, 185 27, 230 27 C 275 27, 320 24, 370 12 C 378 24, 378 39, 370 48 C 320 58, 275 60, 230 60 C 185 60, 140 58, 90 48 C 82 39, 82 24, 90 12 Z" fill="url(#w2b-ribbon-vert)" />
+                <!-- Subtle top & bottom specular gold rims -->
+                <path d="M92 14 C 141 25.5, 185 28.5, 230 28.5 C 275 28.5, 319 25.5, 368 14" stroke="#fff6cf" stroke-width="1.1" stroke-linecap="round" opacity="0.82" />
+                <path d="M92 46.5 C 141 56.5, 185 58.5, 230 58.5 C 275 58.5, 319 56.5, 368 46.5" stroke="#804f0b" stroke-width="0.9" stroke-linecap="round" opacity="0.45" />
+                <!-- Single entrance metallic light-sweep highlight -->
+                <g clip-path="url(#w2b-ribbon-band-clip)">
+                  <rect class="w2b-ribbon-sheen-bar" x="-110" y="0" width="110" height="66" fill="url(#w2b-ribbon-sheen)" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <p class="w2b-recognition-subtitle">The Times of India — AI Quotient Awards 2026</p>
+          <p class="w2b-recognition-desc">
+            Way2Better Technologies Private Limited is proud to be officially nominated for the TOI AI Quotient Awards 2026 under the category of <strong>AI in Education &amp; Learning (EdTech)</strong>, reflecting our commitment to advancing AI-powered education, career development, and student employability.
+          </p>
+        </div>
+
+        <div class="w2b-recognition-grid">
+          <!-- Block 1: Official Nomination Certificate -->
+          <article class="w2b-recognition-card w2b-recognition-card--certificate">
+            <button type="button" class="w2b-recognition-media-btn" data-recognition-view="certificate" aria-label="Open high-resolution TOI AI Quotient Awards 2026 Nomination Certificate viewer">
+              <img
+                src="/assets/images/recognition/toi-ai-quotient-2026-nomination-certificate.jpeg"
+                width="1130"
+                height="1600"
+                loading="lazy"
+                decoding="async"
+                class="w2b-recognition-cert-img"
+                alt="Official Certificate of Nomination for Way2Better Technologies Private Limited at the TOI AI Quotient Awards 2026 under AI in Education &amp; Learning (EdTech)"
+              >
+            </button>
+            <div class="w2b-recognition-card-body">
+              <span class="w2b-recognition-kicker">Nomination Certificate</span>
+              <h3 class="w2b-recognition-card-title">Certificate of Nomination</h3>
+              <p class="w2b-recognition-card-meta">The Times of India · AI Quotient Awards 2026</p>
+              <p class="w2b-recognition-card-text">
+                Official nomination documentation certifying Way2Better Technologies Private Limited in AI in Education &amp; Learning (EdTech) (10/09/2026, Mumbai).
+              </p>
+            </div>
+            <div class="w2b-recognition-card-footer">
+              <button type="button" class="w2b-recognition-btn w2b-recognition-btn--primary" data-recognition-view="certificate">
+                <span>View Certificate</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"></path>
+                  <path d="M10 14 21 3"></path>
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- Block 3: Native Article -->
+          <article class="w2b-recognition-card w2b-recognition-card--article">
+            <div class="w2b-recognition-editorial-box">
+              <div class="w2b-recognition-masthead">
+                <span class="w2b-recognition-masthead-name">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"></path>
+                    <path d="M18 14h-8"></path>
+                    <path d="M15 18h-5"></path>
+                    <path d="M10 6h8v4h-8V6Z"></path>
+                  </svg>
+                  <span>The Times of India</span>
+                </span>
+                <span class="w2b-recognition-masthead-tag">Native Article</span>
+              </div>
+              <h4 class="w2b-recognition-article-headline">
+                Beyond the Degree: How Way2Better Is Using AI to Make Career Guidance More Accessible
+              </h4>
+              <p class="w2b-recognition-article-disclosure">
+                Featured on The Times of India — AI Leaders · Native Article
+              </p>
+            </div>
+            <div class="w2b-recognition-card-body">
+              <span class="w2b-recognition-kicker">Featured on The Times of India</span>
+              <h3 class="w2b-recognition-card-title">AI Leaders Native Feature</h3>
+              <p class="w2b-recognition-card-meta">aiq.timesofindia.com · Native Article</p>
+              <p class="w2b-recognition-card-text">
+                Highlights how Way2Better uses AI tutoring (Agent Knott), multilingual audio learning, mock interview simulations, and institutional intelligence to make career guidance accessible beyond metro hubs.
+              </p>
+            </div>
+            <div class="w2b-recognition-card-footer">
+              <a
+                href="https://aiq.timesofindia.com/ai-leaders/beyond-the-degree-how-way2better-is-using-ai-to-make-career-guidance-more-accessible/articleshow/135047702.cms"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w2b-recognition-btn w2b-recognition-btn--primary"
+              >
+                <span>Read Full Article</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- High-resolution Native <dialog> Viewer for Certificate -->
+    <dialog id="w2b-recognition-viewer" class="w2b-viewer-dialog" closedby="any" aria-labelledby="w2b-viewer-title">
+      <div class="w2b-viewer-toolbar">
+        <div class="w2b-viewer-title-group">
+          <h2 id="w2b-viewer-title" class="w2b-viewer-title no-dual">
+            <span class="w2b-viewer-title-main">Certificate of Nomination</span><span class="w2b-viewer-title-sep"> — </span><span class="w2b-viewer-title-sub">TOI AI Quotient Awards 2026</span>
+          </h2>
+        </div>
+        <div class="w2b-viewer-controls" role="toolbar" aria-label="Certificate zoom and view controls">
+          <div class="w2b-viewer-zoom-group">
+            <button type="button" id="w2b-viewer-zoom-out" class="w2b-viewer-ctrl-btn w2b-viewer-ctrl-btn--icon" aria-label="Zoom out">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+              </svg>
+            </button>
+            <span id="w2b-viewer-zoom-label" class="w2b-viewer-zoom-label" aria-live="polite">100%</span>
+            <button type="button" id="w2b-viewer-zoom-in" class="w2b-viewer-ctrl-btn w2b-viewer-ctrl-btn--icon" aria-label="Zoom in">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14"></path>
+                <path d="M5 12h14"></path>
+              </svg>
+            </button>
+          </div>
+          <span class="w2b-viewer-divider" aria-hidden="true"></span>
+          <div class="w2b-viewer-action-group">
+            <button type="button" id="w2b-viewer-reset" class="w2b-viewer-ctrl-btn" aria-label="Reset zoom">
+              <svg class="w2b-viewer-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span class="w2b-viewer-btn-text">Reset</span>
+            </button>
+            <button type="button" id="w2b-viewer-fullscreen" class="w2b-viewer-ctrl-btn" aria-label="Toggle fullscreen">
+              <svg class="w2b-viewer-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+                <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+                <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+                <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+              </svg>
+              <span class="w2b-viewer-btn-text">Fullscreen</span>
+            </button>
+          </div>
+        </div>
+        <button type="button" id="w2b-viewer-close" class="w2b-viewer-ctrl-btn w2b-viewer-close-btn" aria-label="Close certificate preview" autofocus>
+          <svg class="w2b-viewer-close-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+          <span class="w2b-viewer-btn-text">Close</span>
+        </button>
+      </div>
+      <div id="w2b-viewer-stage" class="w2b-viewer-stage">
+        <img id="w2b-viewer-img" class="w2b-viewer-img" src="" alt="" draggable="false">
+      </div>
+      <div id="w2b-viewer-caption" class="w2b-viewer-caption"></div>
+      <div class="w2b-viewer-mobile-hint" aria-hidden="true">Pinch to zoom · Drag to explore</div>
+    </dialog>
+  </section>
+
+  <!-- ================= SECTION 5: FINAL CTA (LIGHT BACKGROUND) ================= -->
+  <section class="content-visibility-auto py-24 px-6 bg-white bg-light-theme relative overflow-hidden">
+    <div class="absolute top-[20%] left-[20%] w-[350px] h-[350px] rounded-full bg-[#16382D]/5 blur-[100px] pointer-events-none z-0"></div>
 
     <div class="max-w-4xl mx-auto text-center relative z-10 reveal-on-scroll">
-      <div class="inline-flex items-center mb-6 px-4 py-1.5 rounded-full bg-emerald-950/40 border border-primary-300/20 text-primary-300 text-xs font-semibold uppercase tracking-widest">
+      <div class="inline-flex items-center mb-6 px-4 py-1.5 rounded-full bg-[#16382D]/10 border border-[#16382D]/20 text-[#16382D] text-xs font-semibold uppercase tracking-widest">
         Join us
       </div>
-      <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-6 tracking-tight">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-[#0A1A14] mb-6 tracking-tight">
         Join the Career Intelligence Revolution
       </h2>
-      <p class="text-slate-400 text-base md:text-lg mb-10 max-w-xl mx-auto font-light">
+      <p class="text-[#4A635B] text-base md:text-lg mb-10 max-w-xl mx-auto font-light">
         Equip yourself, your institution, or your enterprise with data-driven career forecasting today.
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <button onclick="openContactModal(true)" class="btn-glow px-8 py-4 bg-primary-300 text-slate-950 rounded-full font-bold text-base transition-all hover:bg-primary-400 hover:scale-[1.02]">
+      <div class="flex flex-row items-center justify-center gap-2.5 sm:gap-4 max-w-sm sm:max-w-none mx-auto w-full">
+        <button onclick="window.location.assign('/contact')" class="flex-1 sm:flex-initial sm:min-w-[170px] min-w-0 px-4 py-2.5 sm:px-7 sm:py-3.5 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full font-bold text-xs sm:text-sm transition-all shadow-md shadow-blue-900/30 border border-white/20 hover:scale-[1.02] active:scale-95 cursor-pointer text-center inline-flex items-center justify-center whitespace-nowrap">
           Schedule a Demo
         </button>
-        <button onclick="openContactModal(false)" class="px-8 py-4 bg-white/5 border border-white/10 text-white rounded-full font-bold text-base transition-all hover:bg-white/10 hover:border-white/20">
+        <button onclick="window.location.assign('/contact')" class="flex-1 sm:flex-initial sm:min-w-[170px] min-w-0 px-4 py-2.5 sm:px-7 sm:py-3.5 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 border border-white/15 text-white rounded-full font-bold text-xs sm:text-sm transition-all hover:from-slate-800 hover:to-slate-900 shadow-md active:scale-95 cursor-pointer text-center inline-flex items-center justify-center whitespace-nowrap">
           Contact Us
         </button>
       </div>
@@ -1169,7 +1668,7 @@
         <!-- Company Info -->
         <div class="lg:col-span-3">
           <a href="/" class="flex items-center group mb-6 cursor-pointer transition-opacity">
-            <img src="logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300" alt="W Logo">
+            <img src="/logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300" alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow" decoding="async" loading="lazy">
             <span class="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
           </a>
           <p class="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
@@ -1181,27 +1680,28 @@
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6 font-sans">Product</h4>
           <ul class="space-y-3 font-sans">
-            <li><a href="/pricing.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
-            <li><a href="/security-privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
-            <li><a href="/how-it-works.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
+            <li><a href="/pricing" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
+            <li><a href="/security-privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
+            <li><a href="/how-it-works" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6 font-sans">Company</h4>
           <ul class="space-y-3 font-sans">
-            <li><a href="/about.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
-            <li><a href="/contact.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
+            <li><a href="/about" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
+            <li><a href="/contact" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
           </ul>
         </div>
 
         <div class="lg:col-span-2">
           <h4 class="font-semibold text-white mb-6 font-sans">Legal</h4>
           <ul class="space-y-3 font-sans">
-            <li><a href="/privacy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
-            <li><a href="/terms.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
-            <li><a href="/refund-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
-            <li><a href="/communication-policy.html" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
+            <li><a href="/privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
+            <li><a href="/terms" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
+            <li><a href="/refund-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
+            <li><a href="/communication-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
+            <li><a href="/copyright" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Copyright Policy</a></li>
           </ul>
         </div>
               <!-- Newsletter Column -->
@@ -1219,7 +1719,7 @@
             <button
               type="submit"
               id="newsletter-btn"
-              class="p-4 bg-[#70ad12] hover:bg-[#5d900f] text-white rounded-[20px] flex items-center justify-center transition flex-shrink-0 cursor-pointer"
+              class="p-4 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full flex items-center justify-center transition flex-shrink-0 cursor-pointer shadow-md border border-white/20"
               aria-label="Subscribe"
             >
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -1243,7 +1743,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8 font-sans">
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-map-marker-alt text-lg text-primary-400/70"></i>
-          <span>116, 4th Floor, Kasi Arcade, Thiyagaraya Nagar<br />Chennai, Tamilnadu, India-600017</span>
+          <span>Suite No. 1, 6th Floor, Kasi Arcade, 116, Thyagarayanagar,<br />Chennai - 600017, Tamil Nadu</span>
         </div>
         <div class="flex items-center gap-3 text-sm text-slate-400">
           <i class="fas fa-envelope text-lg text-primary-400/70"></i>
@@ -1262,19 +1762,14 @@
         </p>
 
         <div class="flex gap-6">
-          <a href="#twitter" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="Twitter">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84"></path>
-            </svg>
-          </a>
-          <a href="#linkedin" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="LinkedIn">
+          <a href="https://www.linkedin.com/company/way2better-technologies/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="LinkedIn">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path>
             </svg>
           </a>
-          <a href="#github" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="GitHub">
+          <a href="https://www.instagram.com/way2better_technologies?igsh=OXlpeGx4M2Q4NGVj" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="Instagram">
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path>
+              <path fill-rule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" clip-rule="evenodd"></path>
             </svg>
           </a>
         </div>
@@ -1340,19 +1835,19 @@
             placeholder="How can our Platform support you?"></textarea>
         </div>
         <button type="submit" id="contact-submit-btn"
-          class="btn-glow w-full bg-primary-300 text-slate-950 font-bold py-3 rounded-xl transition hover:bg-primary-400 hover:scale-[1.01] flex items-center justify-center gap-2 text-sm mt-2">
+          class="w-full bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white font-bold py-3 rounded-full transition shadow-lg shadow-blue-900/30 border border-white/20 hover:scale-[1.01] flex items-center justify-center gap-2 text-sm mt-2">
           <span>Send Request</span>
         </button>
       </form>
       
       <!-- Success Message Container -->
       <div id="contact-success" class="hidden text-center py-6">
-        <div class="w-16 h-16 bg-primary-300/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-primary-300/30">
-          <i class="fas fa-check text-2xl text-primary-300"></i>
+        <div class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-500/30">
+          <i class="fas fa-check text-2xl text-blue-400"></i>
         </div>
         <h3 class="text-xl font-bold text-white mb-2">Message Sent!</h3>
         <p class="text-slate-400 text-xs mb-6 px-4">Thank you for reaching out. We have sent a confirmation email to your inbox.</p>
-        <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-full border border-white/10 text-white text-xs hover:bg-white/5 transition">
+        <button onclick="resetContactForm()" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 border border-white/15 text-white text-xs hover:from-slate-800 hover:to-slate-900 shadow-md transition">
           Send Another Message
         </button>
       </div>
@@ -1361,7 +1856,7 @@
 
   <script>
     const BACKEND_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-      ? 'http://localhost:5500/api'
+      ? '/api'
       : '/api';
 
     function handleNewsletterSubscribe(event, form) {
@@ -1432,8 +1927,28 @@
       });
     }
 
+    let aboutContactSecurity = null;
+    window.addEventListener('DOMContentLoaded', () => {
+      const cf = document.getElementById('contact-form');
+      if (cf && window.W2BFormSecurity) {
+        aboutContactSecurity = window.W2BFormSecurity.attach(cf, {
+          formType: 'contact',
+          requireOtp: true,
+          emailInput: document.getElementById('contact-email'),
+          nameInput: document.getElementById('contact-first-name')
+        });
+      }
+    });
+
     function handleContactSubmit(event, form) {
       event.preventDefault();
+      if (aboutContactSecurity) {
+        const ready = aboutContactSecurity.isReadyForSubmit();
+        if (!ready.ok) {
+          alert(ready.message);
+          return;
+        }
+      }
       
       const firstName = document.getElementById('contact-first-name').value;
       const lastName = document.getElementById('contact-last-name').value;
@@ -1442,6 +1957,7 @@
       const company = document.getElementById('contact-company').value;
       const message = document.getElementById('contact-message').value;
       const btn = document.getElementById('contact-submit-btn');
+      const secPayload = aboutContactSecurity ? aboutContactSecurity.getSecurityPayload() : {};
       
       btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
       btn.disabled = true;
@@ -1450,7 +1966,8 @@
       fetch(`${BACKEND_URL}/contact`, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json'
+          'Content-Type': 'application/json',
+          ...(secPayload.sessionId ? { 'X-W2B-Session': secPayload.sessionId } : {})
         },
         body: JSON.stringify({
           first_name: firstName,
@@ -1458,14 +1975,16 @@
           email: email,
           phone: phone,
           company: company,
-          message: message
+          message: message,
+          ...secPayload
         })
       })
       .then(response => response.json().then(data => ({ status: response.status, body: data })))
       .then(({ status, body }) => {
-        if (status === 200) {
+        if (status === 200 || status === 202) {
           form.classList.add('hidden');
           document.getElementById('contact-success').classList.remove('hidden');
+          if (aboutContactSecurity) aboutContactSecurity.resetAfterSubmit();
         } else {
           let errorMsg = body.message || 'An error occurred. Please try again.';
           if (body.errors && body.errors.length > 0) {
@@ -1497,19 +2016,8 @@
     const modalSubheading = document.getElementById('modal-subheading');
     const modalSubmitBtnSpan = document.querySelector('#contact-submit-btn span');
 
-    function openContactModal(isDemo = false) {
-      resetContactForm();
-      if (isDemo) {
-        modalHeading.textContent = "Schedule a Demo";
-        modalSubheading.textContent = "Coordinate a personal tour of the Career Intelligence platform.";
-        if (modalSubmitBtnSpan) modalSubmitBtnSpan.textContent = "Schedule Demo";
-      } else {
-        modalHeading.textContent = "Get in Touch";
-        modalSubheading.textContent = "Questions about scaling or custom products? Send us a message.";
-        if (modalSubmitBtnSpan) modalSubmitBtnSpan.textContent = "Send Message";
-      }
-      contactModal.classList.remove('hidden');
-      contactModal.classList.add('flex');
+    function openDemoModal() {
+      window.location.assign('/contact');
     }
 
     function closeContactModal() {
@@ -1553,20 +2061,6 @@
       cursorGlow.style.left = e.clientX + 'px';
       cursorGlow.style.top = e.clientY + 'px';
     });
-
-    /* Mobile Menu */
-    const menuToggle = document.getElementById('menu-toggle');
-    const menuClose = document.getElementById('menu-close');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuBack = document.getElementById('menu-backdrop');
-    const menuSidebar = document.getElementById('menu-sidebar');
-
-    function openMenu() { mobileMenu.classList.remove('hidden'); setTimeout(() => menuSidebar.classList.remove('translate-x-full'), 10); }
-    function closeMenu() { menuSidebar.classList.add('translate-x-full'); setTimeout(() => mobileMenu.classList.add('hidden'), 300); }
-
-    if (menuToggle) menuToggle.addEventListener('click', openMenu);
-    if (menuClose) menuClose.addEventListener('click', closeMenu);
-    if (menuBack) menuBack.addEventListener('click', closeMenu);
 
     /* Canvas Particles on Hero Section (Career Network Visualization) */
     const heroCanvas = document.getElementById('network-canvas-hero');
@@ -1669,7 +2163,7 @@
       errorMsg.classList.add('hidden');
       
       const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-        ? 'http://localhost:5500/api' 
+        ? '/api' 
         : '/api';
         
       try {

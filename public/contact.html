@@ -2,35 +2,29 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/assets/css/navigation.css">
+  <script src="/assets/js/navigation.js" defer></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preload" as="image" href="/logo.png" fetchpriority="high">
   <title>Contact Us | Way2Better</title>
   <meta name="description" content="Get in touch with Way2Better Technologies Pvt Ltd. Support email, corporate address, business hours, and inquiry form.">
   <link rel="manifest" href="/manifest.json">
-  <meta name="theme-color" content="#bef264">
+  <meta name="theme-color" content="#07152e">
   <script src="/assets/js/pwa-manager.js" defer></script>
   <script src="/assets/js/config.js"></script>
+  <script src="/assets/js/form-security.js" defer></script>
+  <link rel="stylesheet" href="/assets/css/scroll-reveal.css">
+  <link rel="stylesheet" href="/assets/css/brand-theme.css">
+  <link rel="stylesheet" href="/assets/css/tailwind.min.css">
+  <link rel="stylesheet" href="/assets/css/navbar-theme.css">
+  <link rel="stylesheet" href="/assets/css/mobile-nav.css?v=a621bac277b5">
+  <script src="/assets/js/scroll-reveal.js" defer></script>
+  <script src="/assets/js/navbar-theme.js" defer></script>
+  <script src="/assets/js/mobile-nav.js?v=a621bac277b5" defer></script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'">
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            primary: { 300: '#bef264', 400: '#a3e635' },
-            slate: { 900: '#0B100C', 950: '#050805' }
-          },
-          fontFamily: { 
-            sans: ['Roboto', 'ui-sans-serif', 'system-ui', 'sans-serif']
-          }
-        }
-      }
-    }
-  </script>
 
   <style>
     body {
@@ -44,7 +38,7 @@
       color: #ffffff;
     }
     .gradient-text {
-      background: linear-gradient(90deg, #34d399, #bef264, #3b82f6, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #67e8f9, #3b82f6, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -52,7 +46,7 @@
       animation: gradientFlow 4s linear infinite;
     }
     .text-gradient-premium {
-      background: linear-gradient(90deg, #34d399, #3b82f6, #818cf8, #34d399);
+      background: linear-gradient(90deg, #22d3ee, #3b82f6, #818cf8, #22d3ee);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
@@ -66,21 +60,30 @@
     }
     .navbar {
       position: fixed;
-      top: 20px;
+      top: 8px;
       left: 50%;
       transform: translateX(-50%);
-      width: 90%;
+      width: 95%;
       max-width: 1200px;
       z-index: 100;
       background: rgba(255, 255, 255, 0.03);
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 999px;
-      padding: 10px 24px;
+      border-radius: 9999px;
+      padding: 6px 16px;
       transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+    @media (min-width: 768px) {
+      .navbar {
+        top: 20px;
+        width: 90%;
+        padding: 10px 24px;
+      }
     }
     .navbar.scrolled {
       background: rgba(5, 8, 5, 0.85);
@@ -140,7 +143,7 @@
       border-radius: 4px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #bef264;
+      background: #67e8f9;
     }
     .grid-bg {
       background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
@@ -148,6 +151,8 @@
       background-size: 40px 40px;
     }
   </style>
+  <link rel="stylesheet" href="/assets/css/brand-theme.css">
+  <link rel="stylesheet" href="/assets/css/dual-heading-theme.css">
 </head>
 
 <body class="dark bg-[#050805]">
@@ -156,18 +161,27 @@
   <!-- NAVBAR -->
   <header id="navbar" class="navbar">
     <a href="/" class="flex items-center group">
-      <img src="logo.png" alt="Way2Better Logo" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]">
-      <span class="text-2xl pt-1 -ml-1 font-bold text-gradient-premium">ay2Better</span>
+      <img src="/logo.png" alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow" class="w-7 h-7 md:w-10 md:h-10 object-contain transform group-hover:scale-105 transition duration-[300ms]" fetchpriority="high" decoding="sync" width="36" height="36">
+      <span class="text-lg md:text-2xl pt-1 -ml-1 font-bold text-gradient-premium brand-gradient-text">ay2Better</span>
     </a>
-    <nav class="hidden lg:flex items-center gap-8 text-slate-400 font-bold mb-1">
+    <nav class="hidden md:flex items-center gap-8 text-slate-400 font-bold mb-1">
       <a href="/" class="group relative py-1 hover:text-white">Home</a>
-      <a href="/products.html" class="group relative py-1 hover:text-white">Products</a>
-      <a href="/pricing.html" class="group relative py-1 hover:text-white">Pricing</a>
-      <a href="/about.html" class="group relative py-1 hover:text-white">About Us</a>
+      <a href="/features" class="group relative py-1 hover:text-white">Features</a>
+      <a href="/pricing" class="group relative py-1 hover:text-white">Pricing</a>
+      <a href="/about" class="group relative py-1 hover:text-white">About Us</a>
     </nav>
-    <div class="flex items-center gap-6">
-      <a href="/index.html?page=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
-      <a href="/index.html?page=register" class="hidden md:block nav-btn-white">Get Started</a>
+    <div class="flex items-center gap-4 md:gap-6">
+      <a href="/request-access?source=login" class="hidden sm:block text-slate-400 hover:text-white transition text-sm font-semibold">Log in</a>
+      <a href="/request-access?source=get-started" class="hidden md:block nav-btn-white">Get Started</a>
+      <!-- Hamburger Toggle -->
+      <button id="menu-toggle" aria-label="Open mobile menu"
+        class="md:hidden p-2 rounded-full transition-colors text-white hover:bg-white/10">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
     </div>
   </header>
 
@@ -215,9 +229,9 @@
               <div>
                 <h4 class="font-bold text-white text-xs uppercase text-slate-500 tracking-wider">Registered Office</h4>
                 <p class="mt-1 text-slate-300">
-                  116, 4th Floor, Kasi Arcade,<br>
-                  Thiyagaraya Nagar, Chennai,<br>
-                  Tamilnadu, India-600017
+                  Suite No. 1, 6th Floor, Kasi Arcade,<br>
+                  116, Thyagarayanagar, Chennai - 600017,<br>
+                  Tamil Nadu
                 </p>
               </div>
             </div>
@@ -253,7 +267,7 @@
         <div class="glass-card-premium p-8 shadow-xl">
           <h2 class="text-xl font-bold text-white mb-6 border-b border-white/5 pb-3">Send a Message</h2>
           
-          <form id="contact-form" class="space-y-6">
+          <form aria-label="Contact and demo enquiry" id="contact-form" class="space-y-6">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="first_name" class="block text-xs font-semibold uppercase text-slate-400 mb-2 tracking-wide">First Name</label>
@@ -283,11 +297,11 @@
             <div class="flex items-start gap-3">
               <input type="checkbox" id="consent" required class="mt-1 accent-primary-300">
               <label for="consent" class="text-xs text-slate-400 font-light">
-                I agree to the <a href="/privacy.html" class="text-primary-300 hover:underline transition">Privacy Policy</a> and consent to being contacted by Way2Better via email.
+                I agree to the <a href="/privacy" class="text-primary-300 hover:underline transition">Privacy Policy</a> and consent to being contacted by Way2Better via email.
               </label>
             </div>
 
-            <button type="submit" id="submit-btn" class="w-full bg-[#65a30d] hover:bg-[#54870a] text-white rounded-xl py-3 text-sm font-bold transition-all shadow-[0_0_20px_rgba(101,163,13,0.15)] hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2">
+            <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full py-3.5 text-sm font-bold transition-all shadow-lg shadow-blue-900/30 border border-white/20 hover:scale-[1.01] active:scale-95 flex items-center justify-center gap-2">
               <span>Send Enquiry</span> <i class="fas fa-paper-plane text-xs"></i>
             </button>
           </form>
@@ -298,17 +312,120 @@
     </div>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/10 bg-[#020402] pt-16 pb-8 relative overflow-hidden">
-    <div class="w-full max-w-6xl mx-auto px-6 text-center">
-      <p class="text-sm text-slate-500 mb-4">&copy; 2026 Way2Better Technologies Pvt Ltd. All rights reserved.</p>
-      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
-        <a href="/about.html" class="hover:text-primary-300">About Us</a>
-        <a href="/privacy.html" class="hover:text-primary-300">Privacy Policy</a>
-        <a href="/terms.html" class="hover:text-primary-300">Terms & Conditions</a>
-        <a href="/refund-policy.html" class="hover:text-primary-300">Refund Policy</a>
-        <a href="/communication-policy.html" class="hover:text-primary-300">Communication Policy</a>
-        <a href="/contact.html" class="hover:text-primary-300">Contact Us</a>
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/10 bg-[#020402] pt-20 pb-10 relative overflow-hidden z-[90]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-primary-900/10 via-transparent to-transparent pointer-events-none"></div>
+
+    <div class="w-full mx-auto px-6 sm:px-10 lg:px-16 relative z-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-16">
+
+        <!-- Company Info -->
+        <div class="lg:col-span-3">
+          <a href="/" class="flex items-center group mb-6 cursor-pointer transition-opacity">
+            <img src="/logo.png" class="w-10 h-10 object-contain transform group-hover:scale-105 transition duration-300" alt="Way2Better stylized emerald and cyan letter W emblem with upward career growth arrow" decoding="async" loading="lazy">
+            <span class="text-2xl pt-1 -ml-1 text-gradient-premium font-black tracking-tight">ay2Better</span>
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed mb-8 pr-4">
+            AI-powered Career Intelligence Platform helping students, colleges, and institutions build career readiness, bridge skill gaps, and improve employability.
+          </p>
+        </div>
+
+        <!-- Links Columns -->
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Product</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/pricing" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Pricing</a></li>
+            <li><a href="/security-privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Security & Privacy</a></li>
+            <li><a href="/how-it-works" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">How It Works</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Company</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/about" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">About Us</a></li>
+            <li><a href="/contact" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2">
+          <h4 class="font-semibold text-white mb-6 font-sans">Legal</h4>
+          <ul class="space-y-3 font-sans">
+            <li><a href="/privacy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Privacy Policy</a></li>
+            <li><a href="/terms" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Terms & Conditions</a></li>
+            <li><a href="/refund-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Refund Policy</a></li>
+            <li><a href="/communication-policy" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Communication Policy</a></li>
+            <li><a href="/copyright" class="text-sm text-slate-400 hover:text-primary-300 transition-colors duration-200">Copyright Policy</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div class="lg:col-span-3">
+          <h4 class="font-semibold text-white mb-6">Subscribe to our newsletter</h4>
+          
+          <form id="newsletter-form" class="flex gap-2 max-w-sm mb-4">
+            <input
+              type="email"
+              required
+              placeholder="Enter your email"
+              id="newsletter-email"
+              class="w-full px-5 py-3 bg-[#0a100a] text-white border border-white/10 rounded-full placeholder-slate-500 focus:outline-none focus:border-blue-400/50 text-sm transition"
+            />
+            <button
+              type="submit"
+              id="newsletter-btn"
+              class="p-4 bg-gradient-to-r from-blue-700 via-blue-600 to-sky-600 hover:from-blue-800 hover:via-blue-700 hover:to-sky-700 text-white rounded-full flex items-center justify-center transition flex-shrink-0 cursor-pointer shadow-md shadow-blue-900/30 border border-white/20"
+              aria-label="Subscribe"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+              </svg>
+            </button>
+          </form>
+          
+          <p class="text-xs text-slate-400 leading-normal">
+            Get the latest career insights and platform updates.
+          </p>
+
+          <p id="newsletter-success" class="text-xs text-green-400 mt-2 font-medium hidden">Successfully subscribed to our newsletter!</p>
+          <p id="newsletter-error" class="text-xs text-red-400 mt-2 font-medium hidden">Subscription failed. Please try again.</p>
+        </div>
+      </div>
+
+      <!-- Contact Info Row -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 py-8 border-t border-white/10 mb-8 font-sans">
+        <div class="flex items-center gap-3 text-sm text-slate-400">
+          <i class="fas fa-map-marker-alt text-lg text-primary-400/70"></i>
+          <span>Suite No. 1, 6th Floor, Kasi Arcade, 116, Thyagarayanagar,<br />Chennai - 600017, Tamil Nadu</span>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-slate-400">
+          <i class="fas fa-envelope text-lg text-primary-400/70"></i>
+          <a href="mailto:info@way2better.com" class="hover:text-primary-300 transition-colors">info@way2better.com</a>
+        </div>
+        <div class="flex items-center gap-3 text-sm text-slate-400">
+          <i class="fas fa-phone text-lg text-primary-400/70"></i>
+          <a href="tel:+917869868867" class="hover:text-primary-300 transition-colors">Ph:+91-78698 68867</a>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 font-sans">
+        <p class="text-sm text-slate-500">
+          &copy; 2026 Way2Better Technologies, Inc. All rights reserved.
+        </p>
+
+        <div class="flex gap-6">
+          <a href="https://www.linkedin.com/company/way2better-technologies/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="LinkedIn">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path>
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/way2better_technologies?igsh=OXlpeGx4M2Q4NGVj" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-primary-300 transition-colors duration-200" aria-label="Instagram">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" clip-rule="evenodd"></path>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </footer>
@@ -320,46 +437,70 @@
       cursor.style.top = e.clientY + 'px';
     });
 
-    // Form submission logic
+    // Form submission logic with centralized Email OTP + Turnstile + Honeypot protection
     const form = document.getElementById('contact-form');
     const submitBtn = document.getElementById('submit-btn');
     const responseBox = document.getElementById('form-response');
+    responseBox.setAttribute('role', 'status');
+    const intent = new URLSearchParams(window.location.search).get('intent');
+    const inquiryTypes = { demo: 'I would like to request an institutional demo.', pilot: 'I would like to request a campus pilot.', audit: 'I would like to request a campus audit.', review: 'I would like to book an institutional review.', sales: 'I would like to contact sales about institutional plans.' };
+    if (inquiryTypes[intent]) document.getElementById('message').value = inquiryTypes[intent];
+
+    let contactSecurity = null;
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.W2BFormSecurity) {
+        contactSecurity = window.W2BFormSecurity.attach(form, {
+          formType: 'contact',
+          requireOtp: true,
+          emailInput: document.getElementById('email'),
+          nameInput: document.getElementById('first_name')
+        });
+      }
+    });
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
+      if (contactSecurity) {
+        const ready = contactSecurity.isReadyForSubmit();
+        if (!ready.ok) {
+          responseBox.innerText = ready.message;
+          responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-red-950/30 border border-red-500/30 text-red-400';
+          return;
+        }
+      }
+
       submitBtn.disabled = true;
       submitBtn.innerHTML = 'Sending... <i class="fas fa-spinner animate-spin"></i>';
       responseBox.className = 'hidden';
 
+      const secPayload = contactSecurity ? contactSecurity.getSecurityPayload() : {};
       const payload = {
         first_name: document.getElementById('first_name').value,
         last_name: document.getElementById('last_name').value,
         email: document.getElementById('email').value,
         phone: document.getElementById('phone').value,
-        message: document.getElementById('message').value
+        message: document.getElementById('message').value,
+        ...secPayload
       };
 
       try {
-        // Backend API base URL discovery
-        const backendUrl = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-          ? 'http://localhost:5500/api/contact' 
-          : '/api/contact';
-
-        const response = await fetch(backendUrl, {
+        const response = await fetch('/api/contact', {
           method: 'POST',
           headers: {
-            'Content-Type': 'application/json'
+            'Content-Type': 'application/json',
+            ...(secPayload.sessionId ? { 'X-W2B-Session': secPayload.sessionId } : {})
           },
           body: JSON.stringify(payload)
         });
 
         const data = await response.json();
 
-        if (response.ok) {
+        if (response.ok && data.success !== false) {
           responseBox.innerText = data.message || 'Thank you for your enquiry. We will contact you soon!';
           responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-emerald-950/30 border border-emerald-500/30 text-emerald-400';
           form.reset();
+          if (contactSecurity) contactSecurity.resetAfterSubmit();
         } else {
           responseBox.innerText = data.errors ? data.errors.map(e => e.message).join(', ') : (data.message || 'An error occurred.');
           responseBox.className = 'mt-6 p-4 rounded-xl text-center text-sm font-medium bg-red-950/30 border border-red-500/30 text-red-400';
@@ -374,6 +515,18 @@
     });
   </script>
   <script>
+    let newsletterSecurity = null;
+    window.addEventListener('DOMContentLoaded', () => {
+      const nlForm = document.getElementById('newsletter-form');
+      if (nlForm && window.W2BFormSecurity) {
+        newsletterSecurity = window.W2BFormSecurity.attach(nlForm, {
+          formType: 'newsletter',
+          requireOtp: false,
+          emailInput: document.getElementById('newsletter-email')
+        });
+      }
+    });
+
     document.getElementById('newsletter-form')?.addEventListener('submit', async function(e) {
       e.preventDefault();
       const emailInput = document.getElementById('newsletter-email');
@@ -382,29 +535,37 @@
       const errorMsg = document.getElementById('newsletter-error');
       
       if (!emailInput || !emailInput.value) return;
+      if (newsletterSecurity) {
+        const ready = newsletterSecurity.isReadyForSubmit();
+        if (!ready.ok) {
+          errorMsg.textContent = ready.message;
+          errorMsg.classList.remove('hidden');
+          return;
+        }
+      }
       
       const email = emailInput.value;
       btn.disabled = true;
       successMsg.classList.add('hidden');
       errorMsg.classList.add('hidden');
-      
-      const API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-        ? 'http://localhost:5500/api' 
-        : '/api';
+      const secPayload = newsletterSecurity ? newsletterSecurity.getSecurityPayload() : {};
         
       try {
-        const response = await fetch(`${API_BASE}/subscribe`, {
+        const response = await fetch('/api/subscribe', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
+            ...(secPayload.sessionId ? { 'X-W2B-Session': secPayload.sessionId } : {})
           },
-          body: JSON.stringify({ email }),
+          body: JSON.stringify({ email, ...secPayload }),
         });
         
         const data = await response.json();
         if (response.ok && data.success) {
+          successMsg.textContent = data.message || 'Please check your inbox to confirm your newsletter subscription!';
           successMsg.classList.remove('hidden');
           emailInput.value = '';
+          if (newsletterSecurity) newsletterSecurity.resetAfterSubmit();
         } else {
           errorMsg.textContent = data.message || 'Subscription failed. Please try again.';
           errorMsg.classList.remove('hidden');
